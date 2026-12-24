@@ -1,0 +1,12 @@
+Alphapraxis scoring rules v4 (frozen copy, saved 23 Dec 2026 before the machine list and hold-out test)
+Theory and terms: Kiyotaka (author). Scoring rules written by Claude [Suggestion], accepted for use.
+Scores 0/1/2; NT = not tested; 1? = shown at 1, level-2 test not done.
+Function: P = 0.
+Zero point: S = 2, P = 2, E = 2, T1 = 2, and T2 + T3 + T4 >= 4.
+Patterned observer: everything else.
+Two runs: NT/1? counted low (0/1) and high (2). Same verdict = firm; different = provisional, deciding test named.
+Level (zero points only): Sig = 2 or Rec = 2 -> Level 2 (M 0-1 low, 2-3 middle, 4 high); else Level 1.
+T1 = 2: copying across channels, mirror self-recognition, self-loop used for 2+ goals, or a one-purpose cross-channel self-loop that re-adapts when the loop is changed (#65).
+E: 0 none, 1 local response tied to one behaviour, 2 whole-system state shifting many behaviours or memory (#72). Reward signal alone = action weight, not E.
+External records re-read as input (notes, transcripts, files) are input, not storage.
+Brightness (states): 3 awake, 2.5 lucid, 2 dim/ordinary dream, 1 dimmest, 0 out (irreversible loss only, #67). Brightness never changes the structural verdict.

@@ -1,0 +1,7 @@
+A uses to reach strength .5: low 4 high 1
+B end value: gradual 0.45 spike 0.24; jump at spike 1.56; largest gradual step 0.013
+C overconfidence after 50/200: 0.27 0.10; theory 0.27 0.10; mastery 0.85
+D relief at quiet start: stress 0.59 quiet 0.07; boredom starts at t=26 vs 0; formula 26.8
+E steps to recover: normal 29 slow 181 none None
+F recall at 0/50/80/100% lost: 1.00 1.00 0.95 0.02
+Robustness over 2000 random settings (%): emotion speeds storage, relief larger after stress, boredom later after stress, band narrower after stress, overconfidence ends below mastery = [100. 100. 100. 100. 100.]
