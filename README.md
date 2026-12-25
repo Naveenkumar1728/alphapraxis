@@ -1,6 +1,6 @@
 # Alphapraxis: scoring matrix, rules and code
 
-Supplementary material for the paper *Alphapraxis: consciousness as a self earned through action* by Naveen kumar Palani.
+Supplementary material for the paper *Alphapraxis: consciousness as a self earned through action* by Naveen kumar Palani. Preprint: https://doi.org/10.5281/zenodo.25638112
 
 Alphapraxis is a hypothesis about consciousness. It names four conditions that a system must meet together: learned storage, whole-system emotion, a self-loop that re-adapts when it is changed, and rich recall wiring. This repository lets you check every score, change one and see what happens, and re-run the rules and the simulation.
 
@@ -14,7 +14,7 @@ Alphapraxis is a hypothesis about consciousness. It names four conditions that a
 | `scoring/holdout/` | The 24-system test: accepted statuses written and hashed before scoring, and the results |
 | `simulation/` | The simulation (Figure 6), the diagrams (Figures 1 to 5 and 7) and the printed checks |
 | `paper/` | LaTeX source and PDF |
-| `demo/` | Interactive demo and video (to come) |
+| `demo/` | Interactive demo and video tour |
 
 ## Run it
 

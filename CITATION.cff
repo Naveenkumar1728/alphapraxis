@@ -1,8 +1,20 @@
 cff-version: 1.2.0
-message: "If you use this material, please cite the paper. A DOI will be added when the preprint is posted."
+message: "If you use this material, please cite the paper."
 title: "Alphapraxis: consciousness as a self earned through action (scoring matrix, rules and code)"
 type: dataset
 authors:
   - given-names: "Naveen kumar"
     family-names: "Palani"
 version: "1.0.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/Naveenkumar1728/alphapraxis"
+preferred-citation:
+  type: article
+  title: "Alphapraxis: consciousness as a self earned through action"
+  authors:
+    - given-names: "Naveen kumar"
+      family-names: "Palani"
+  year: 2026
+  publisher:
+    name: "Zenodo"
+  doi: 10.5281/zenodo.25638112
