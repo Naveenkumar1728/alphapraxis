@@ -1,8 +1,20 @@
-# Alphapraxis: scoring matrix, rules and code
+# Alphapraxis: consciousness as a self earned through action
 
-Supplementary material for the paper *Alphapraxis: consciousness as a self earned through action* by Naveen kumar Palani. Preprint: https://doi.org/10.5281/zenodo.25638112
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25638112.svg)](https://doi.org/10.5281/zenodo.25638112)
 
-Alphapraxis is a hypothesis about consciousness. It names four conditions that a system must meet together: learned storage, whole-system emotion, a self-loop that re-adapts when it is changed, and rich recall wiring. This repository lets you check every score, change one and see what happens, and re-run the rules and the simulation.
+Naveen kumar Palani · Preprint, version 1, December 2026 · not peer reviewed
+
+**[Read the paper (PDF)](paper/Alphapraxis-paper.pdf)** · [Zenodo record](https://doi.org/10.5281/zenodo.25638112) · [Demo video (2:53)](demo/S5-demo-video.mp4) · [Interactive demo](demo/S4-interactive-demo.html)
+
+[![Clips from the demo video: a glowing thread of past moments, with patterns, rings of control and recall wiring](demo/demo-preview.gif)](demo/S5-demo-video.mp4)
+
+*Clips from the demo video. It is a visual model of the hypothesis, not data. To use the interactive demo, download the HTML file and open it in any browser.*
+
+Alphapraxis is a hypothesis about consciousness. It pictures a system's life as a thread: single observations joined by memory, with recurring stretches stored as patterns that carry an action and an emotion. Consciousness is the zero point, the present moment of that thread. Four conditions must be met together: learned storage, whole-system emotion, a self-loop that re-adapts when it is changed, and rich recall wiring.
+
+![The thread, its rings of control and the self band](paper/figures/fig1-thread.png)
+
+This repository lets you check every score, change one and see what happens, and re-run the rules and the simulation.
 
 ## What is here
 
@@ -41,6 +53,23 @@ In the spreadsheet the verdicts are formulas, so changing a score updates the ve
 - The Evidence tab says how each source was checked. Some were matched to their bibliographic record only, without re-reading the full text.
 - Simulation parameters were chosen by hand and are not fitted to data.
 - Numbers such as #65 refer to the author's internal decision log.
+
+## How to cite
+
+> Palani, N. k. (2026). *Alphapraxis: consciousness as a self earned through action* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25638112
+
+```bibtex
+@misc{palani2026alphapraxis,
+  author    = {Palani, Naveen kumar},
+  title     = {Alphapraxis: consciousness as a self earned through action},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0},
+  doi       = {10.5281/zenodo.25638112}
+}
+```
+
+Independent scoring, criticism and tests of the predictions are welcome: open an issue here, or write to the address in the paper.
 
 ## Licence
 
