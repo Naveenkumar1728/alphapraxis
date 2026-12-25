@@ -38,43 +38,50 @@ for i in range(0,n-1,3):
     xs,ys=pr(T[i],R[i]*np.cos(th),R[i]*np.sin(th)); ax.plot(xs,ys,color=GOLD,lw=1.5,alpha=.085,zorder=2)
 for a in np.linspace(0,2*np.pi,12,endpoint=False): ax.plot(*pr(T,R*np.cos(a),R*np.sin(a)),color=GOLD,lw=.8,alpha=.45,zorder=3)
 ring(ax,0,R[-1],GOLD,2.4,1,z=7)
-tx,ty=pr(T,y,z); ax.plot(tx,ty,color=BLUE,lw=1.7,zorder=5); ax.plot(tx[::22],ty[::22],"o",color=BLUE,ms=3.1,zorder=5)
+tx,ty=pr(T,y,z); # no string between them: beads placed side by side are the line
+s=np.r_[0,np.cumsum(np.hypot(np.diff(tx),np.diff(ty)))]; sb=np.arange(s[-1]-.2,0,-.098)[::-1]
+ax.scatter(np.interp(sb,s,tx),np.interp(sb,s,ty),s=36,c=BLUE,ec="white",lw=.55,zorder=5)
+# the three axes, meeting at the present moment
+AX="#6f6f6f"
+def axis(p,q,lab,off,ha="center"):
+    p,q=(tuple(map(float,pr(*v))) for v in (p,q)); ax.annotate("",q,p,annotation_clip=False,arrowprops=dict(arrowstyle="-|>",color=AX,lw=1.4,mutation_scale=14,shrinkA=0,shrinkB=0),zorder=4); ax.plot(*zip(p,q),alpha=0)
+    ax.text(q[0]+off[0],q[1]+off[1],lab,color=AX,fontsize=12.3,ha=ha,va="center",weight="semibold")
+axis((-L-.6,0,0),(2.1,0,0),"time",(.12,.1),"left"); axis((0,-2.3,0),(0,2.75,0),"state A",(0,.2)); axis((0,0,2.6),(0,0,-3.1),"state B",(.12,0),"left")
+for v in (-2,-1,1,2):
+    for p,q in (((-.09,v,0),(.09,v,0)),((-.09,0,v),(.09,0,v))): ax.plot(*np.array([tuple(map(float,pr(*p))),tuple(map(float,pr(*q)))]).T,color=AX,lw=1.1,zorder=4)
+for x in range(-10,0,2): ax.plot(*np.array([tuple(map(float,pr(x,-.1,0))),tuple(map(float,pr(x,.1,0)))]).T,color=AX,lw=1.1,zorder=4)
 ax.plot(tx[-1],ty[-1],"o",color=INK,ms=10,zorder=9)
-def note(p,t,s,ha="center",c=INK,va="center"): ax.annotate(s,p,t,ha=ha,va=va,fontsize=10.5,color=c,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8,shrinkB=1),zorder=10)
+def note(p,t,s,ha="center",c=INK,va="center"): ax.annotate(s,p,t,ha=ha,va=va,fontsize=12.3,color=c,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8,shrinkB=1),zorder=10)
 def at(t): return np.argmin(abs(T-t))
 def edge(t,s): i=at(t); return tuple(map(float,pr(T[i],s*R[i],0)))
-i=at(-9.05); note((tx[i],ty[i]),(-8.6,-2.85),"thread: dots joined by memory")
+i=at(-9.05); note((tx[i],ty[i]),(-8.6,-2.85),"the thread: zero points,\none after another")
 note(edge(-7.6,1),(-8.3,1.15),"self band: a continuous sleeve",c="#9a6f00")
 i=at(-4.4); note((tx[i],ty[i]),(-4.6,-2.75),"sudden spike\nleaves the sleeve")
 note(edge(-3.3,-1),(-1.9,-2.7),"sleeve narrows\nafter chaos",c="#9a6f00")
-note((tx[-1],ty[-1]),(1.6,-2.4),"zero point (now)",ha="center")
+note((tx[-1],ty[-1]),(1.3,-2.55),"zero point (now)",ha="center")
 for (nm,r,c),lab in zip(PIPE,PIPE):
-    p=pr(0,r*np.cos(.62),-r*np.sin(.62)); q=(1.75,-.35+.62*PIPE.index((nm,r,c)))
-    ax.annotate(nm,(float(p[0]),float(p[1])),q,fontsize=10,color=c,va="center",ha="left",weight="semibold",arrowprops=dict(arrowstyle="-",color=c,lw=.7),zorder=10)
+    p=pr(0,r*np.cos(.62),-r*np.sin(.62)); q=(2.45,.95+.5*PIPE.index((nm,r,c)))
+    ax.annotate(nm,(float(p[0]),float(p[1])),q,fontsize=12,color=c,va="center",ha="left",weight="semibold",arrowprops=dict(arrowstyle="-",color=c,lw=.7),zorder=10)
 a0,a1=pr(-L,-2.35,0),pr(-1.2,-2.35,0)
 ax.set_aspect("equal"); ax.axis("off")
 ax.text(.0,1.0,"a",transform=ax.transAxes,weight="bold",fontsize=14,va="top"); 
-t0,t1=pr(-5.2,2.5,0),pr(-2.9,2.5,0); ax.annotate("",tuple(map(float,t1)),tuple(map(float,t0)),arrowprops=dict(arrowstyle="->",color=SEC,lw=1.1)); ax.text(float(t0[0])-.1,float(t0[1])+.02,"time",color=SEC,ha="right",va="center")
 # zoom
-Yk=[.10,.28,.16,-.10,-.22,-.05,.14]; rk=[.86,.9,.93,.95,.93,.9,.87]
-xs=np.arange(7)*.62; xf=np.linspace(-.35,xs[-1]+.35,300)
-yy=np.interp(xf,xs,Yk); from numpy.polynomial import polynomial as P_
-co=np.polyfit(xs,Yk,5); yy=np.polyval(co,np.clip(xf,xs[0],xs[-1])); rr=np.interp(xf,xs,rk)
-bx.fill_between(xf,-rr,rr,color=GOLD,alpha=.13,lw=0); bx.plot(xf,rr,color=GOLD,lw=1.2); bx.plot(xf,-rr,color=GOLD,lw=1.2)
-for x,r,yv in zip(xs,rk,Yk):
-    bx.add_patch(Ellipse((x,0),.62,2*r,fc="none",ec=GOLD,lw=1.7)); bx.plot(x,np.polyval(co,x),"o",color=BLUE,ms=8,zorder=5)
-bx.plot(xf[(xf>=xs[0])&(xf<=xs[-1])],yy[(xf>=xs[0])&(xf<=xs[-1])],color=BLUE,lw=1.8,zorder=4)
-bx.annotate("each dot is\none observation",(xs[1],np.polyval(co,xs[1])),(.35,1.62),ha="center",fontsize=10.5,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8))
-bx.annotate("each dot has\nits own ring",(xs[5]+.12,.80),(3.1,1.62),ha="center",fontsize=10.5,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8))
-bx.text(xs[3],-1.2,"together, the rings form the sleeve",ha="center",va="top",fontsize=10.5)
-bx.set_xlim(-2.6,6.3); bx.set_ylim(-1.6,2.2); bx.set_aspect("equal"); bx.axis("off"); bx.text(0,1,"b",transform=bx.transAxes,weight="bold",fontsize=14,va="top"); bx.text(.035,.985,"zoomed in",transform=bx.transAxes,color=SEC,va="top",fontsize=10.5)
+m=15; d=.3; xs=np.arange(m)*d; yv=.26*np.sin(1.75*xs+.35); rk=.9+.05*np.sin(1.1*xs)
+bx.fill_between(xs,-rk,rk,color=GOLD,alpha=.13,lw=0)
+for k,(x,r_,v) in enumerate(zip(xs,rk,yv)):
+    bx.add_patch(Ellipse((x,0),.42,2*r_,fc="none",ec=GOLD,lw=1.3,alpha=.8)); bx.add_patch(Circle((x,v),.157,fc=INK if k==m-1 else BLUE,ec="white",lw=.9,zorder=5))
+bx.annotate("each bead is the zero point\nat one moment",(xs[3],yv[3]),(.2,1.6),ha="center",fontsize=12.3,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8),zorder=6)
+bx.annotate("each bead has\nits own ring",(xs[11]+.1,rk[11]*.88),(3.9,1.6),ha="center",fontsize=12.3,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8))
+bx.annotate("now",(xs[-1]+.15,yv[-1]),(5.1,yv[-1]),ha="left",va="center",fontsize=12.3,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8))
+bx.text(xs[7],-1.16,"No string joins them. The beads themselves form the line,\nand their rings form the sleeve.",ha="center",va="top",fontsize=12.3)
+bx.set_xlim(-2.6,6.3); bx.set_ylim(-1.6,2.2); bx.set_aspect("equal"); bx.axis("off"); bx.text(0,1,"b",transform=bx.transAxes,weight="bold",fontsize=14,va="top"); bx.text(.035,.42,"zoomed in",transform=bx.transAxes,color=SEC,va="center",fontsize=12.3)
 save(f,"fig1-thread.png")
 
 # ---------- Figure 2: recall wiring at the zero point ----------
-f,ax=plt.subplots(figsize=(9.6,5.9)); rng=np.random.default_rng(4)
+f=plt.figure(figsize=(9.6,9.3)); ax=f.add_axes([0,.38,1,.62]); bx=f.add_axes([0,0,1,.36]); rng=np.random.default_rng(4)
 for nm,r,c in PIPE[::-1]:
     ax.add_patch(Circle((0,0),r,fc=c,alpha=.055,ec="none")); ax.add_patch(Circle((0,0),r,fc="none",ec=c,lw=1.5,alpha=.85))
-for nm,r,c in PIPE: ax.text(0,-(r-.17),nm,color=c,ha="center",va="center",fontsize=9.5,weight="semibold",zorder=8,bbox=dict(fc="white",ec="none",pad=1.2,alpha=.85))
+for nm,r,c in PIPE: ax.text(0,-(r-.17),nm,color=c,ha="center",va="center",fontsize=11,weight="semibold",zorder=8,bbox=dict(fc="white",ec="none",pad=1.2,alpha=.85))
 N=[]
 for k,(r0,r1) in enumerate([(.2,.44),(.58,.92),(1.08,1.42),(1.58,1.9)]):
     m=[5,8,11,13][k]
@@ -87,7 +94,7 @@ for i,p in enumerate(N):
 ax.add_collection(LineCollection([[N[i],N[j]] for i,j in E],colors="#9a9a9a",lw=.7,alpha=.6)); ax.plot(*N.T,"o",color="#8d8d8d",ms=4)
 A,B,H=N[np.argmin(np.hypot(N[:,0]+1.45,N[:,1]-.85))],N[np.argmin(np.hypot(N[:,0]-.72,N[:,1]-.35))],None
 def patt(x0,y0,c,fn,lab,w,sub):
-    u=np.linspace(0,1,120); ax.plot(x0+1.35*u,y0+.26*fn(u),color=c,lw=w,solid_capstyle="round"); ax.text(x0+.67,y0+.43,lab,ha="center",color=INK,fontsize=10.5,weight="semibold"); ax.text(x0+.67,y0-.44,sub,ha="center",va="center",color=SEC,fontsize=9.5)
+    u=np.linspace(0,1,120); ax.plot(x0+1.35*u,y0+.26*fn(u),color=c,lw=w,solid_capstyle="round"); ax.text(x0+.67,y0+.43,lab,ha="center",color=INK,fontsize=12.3,weight="semibold"); ax.text(x0+.67,y0-.44,sub,ha="center",va="center",color=SEC,fontsize=11)
 patt(2.75,1.05,"#8a5bd6",lambda u:np.sin(np.pi*u)*np.sin(3*np.pi*u+.4),"pattern 1",5,"strong: fires")
 patt(2.75,-.65,"#2aa198",lambda u:.8*np.sin(2*np.pi*u),"pattern 2",2,"weaker: competes")
 ax.plot(0,0,"o",color=INK,ms=12,zorder=9)
@@ -95,10 +102,25 @@ ax.plot(*A,"o",color="#d64545",ms=11,zorder=9)
 way=[A,N[np.argmin(np.hypot(N[:,0]+.7,N[:,1]-.5))],(0,0)]
 ax.plot(*np.array(way).T,color="#d64545",lw=2.2,zorder=7)
 arr(ax,(.09,.05),(2.68,1.08),"#8a5bd6",2.4,-.12); arr(ax,(.09,-.03),(2.68,-.62),"#2aa198",1.4,.10,)
-ax.annotate("1. a trigger is observed",A,(-2.75,2.25),ha="center",fontsize=10.5,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8))
-ax.annotate("2. it reaches the\nzero point (now)",(-.05,.04),(-3.0,-1.5),ha="center",va="center",fontsize=10.5,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8),zorder=10)
-ax.text(3.42,1.98,"3. the wiring leads to stored\npatterns, and one is chosen",ha="center",fontsize=10.5)
-ax.set_xlim(-4.1,4.8); ax.set_ylim(-2.15,2.65); ax.set_aspect("equal"); ax.axis("off"); save(f,"fig2-recall-wiring.png")
+ax.annotate("1. a trigger is observed",A,(-2.75,2.25),ha="center",fontsize=12.3,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8))
+ax.annotate("2. it reaches the\nzero point (now)",(-.05,.04),(-3.0,-1.5),ha="center",va="center",fontsize=12.3,arrowprops=dict(arrowstyle="-",color=SEC,lw=.8),zorder=10)
+ax.text(3.42,1.98,"3. the wiring leads to stored\npatterns, and one is chosen",ha="center",fontsize=12.3)
+ax.set_xlim(-4.1,4.8); ax.set_ylim(-2.15,2.65); ax.set_aspect("equal"); ax.axis("off"); ax.text(0,1,"a",transform=ax.transAxes,weight="bold",fontsize=14,va="top")
+# b: step 4, the zero point follows the pattern that fired
+V="#8a5bd6"; u=np.linspace(0,1,600); px=.3+7.6*u; base=lambda u:.62*np.sin(np.pi*u)**.6*np.sin(3*np.pi*u+.4); py=base(u)
+bx.plot(px,py,color=V,lw=15,alpha=.20,solid_capstyle="round",zorder=1)
+qy=py+.13*np.sin(2*np.pi*u*1.4)*u   # the present bends the path a little
+s=np.r_[0,np.cumsum(np.hypot(np.diff(px),np.diff(qy)))]; e=np.interp(.66,u,s); sb=np.arange(e,-.01,-.155)
+X,Yq=np.interp(sb,s,px),np.interp(sb,s,qy)
+bx.scatter(X[1:],Yq[1:],s=95,c=BLUE,ec="white",lw=.9,zorder=4); bx.plot(X[0],Yq[0],"o",color=INK,ms=14,zorder=6)
+w=(u>.69); bx.plot(px[w],qy[w],color=V,lw=2,ls=(0,(3,2.5)),zorder=3); bx.annotate("",(px[-1]+.12,qy[-1]),(px[-8],qy[-8]),arrowprops=dict(arrowstyle="-|>",color=V,lw=2,mutation_scale=15))
+A=dict(arrowstyle="-",color=SEC,lw=.8)
+bx.annotate("pattern 1, as stored",(px[95],py[95]+.1),(1.25,1.32),ha="center",fontsize=12.3,color=V,arrowprops=A)
+bx.annotate("the path already lived:\neach bead is a move and\nan observation together",(X[21],Yq[21]),(2.9,-1.38),ha="center",va="center",fontsize=12.3,arrowprops=A)
+bx.annotate("zero point (now)",(X[0],Yq[0]),(5.35,-1.3),ha="center",va="center",fontsize=12.3,arrowprops=A)
+bx.annotate("where the pattern\npulls it next",(px[490],qy[490]),(7.55,1.2),ha="center",va="center",fontsize=12.3,arrowprops=A)
+bx.text(4.25,1.62,"4. the zero point follows the chosen pattern, observing as it goes",ha="center",fontsize=12.3)
+bx.set_xlim(-.5,8.7); bx.set_ylim(-1.8,1.95); bx.axis("off"); bx.text(0,1,"b",transform=bx.transAxes,weight="bold",fontsize=14,va="top"); save(f,"fig2-recall-wiring.png")
 
 # ---------- Figure 3: two dials ----------
 f,ax=plt.subplots(figsize=(7.6,5.2))

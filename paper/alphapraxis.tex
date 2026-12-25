@@ -1,0 +1,989 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,textcomp}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,enumitem,caption,xcolor}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Alphapraxis: consciousness as a self earned through action},pdfauthor={Naveen kumar Palani},pdfkeywords={consciousness, self, agency, memory, emotion, animal consciousness, machine consciousness, metacognition, falsifiability}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\setlength{\parskip}{.45em plus .1em}\setlength{\parindent}{0pt}
+\setlist{itemsep=.25em,topsep=.3em,parsep=0pt}
+\renewcommand{\arraystretch}{1.18}
+\renewcommand{\floatpagefraction}{.75}\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.08}
+\newenvironment{refs}{\begin{list}{}{\small\setlength{\leftmargin}{1.6em}\setlength{\itemindent}{-1.6em}\setlength{\itemsep}{.25em}\setlength{\parsep}{0pt}}\sloppy}{\end{list}}
+\setlength{\emergencystretch}{2em}\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
+
+\title{\textbf{Alphapraxis:\\consciousness as a self earned through action}}
+\author{Naveen kumar Palani\\[2pt]\normalsize Independent researcher\\\normalsize\href{mailto:naveennk1728@gmail.com}{naveennk1728@gmail.com}}
+\date{Preprint, version 1, December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Theories of consciousness are usually built on the adult human brain and then stretched to infants, animals and machines. Alphapraxis starts from a system that is not yet anyone and asks what it must do to become someone. The theory represents a system's life as a thread: single observations joined by memory, with recurring stretches stored as patterns that carry both an action and an emotion. Consciousness is identified with the zero point, the present moment of the thread, when incoming observation is influenced by the system's own stored patterns through sufficiently rich recall wiring. Four conditions are required together: learned storage, an emotional state that spreads through the whole system, a self-loop that re-adapts when it is changed, and a minimum richness of recall wiring. Brightness (how conscious) and level of self (how deep control over oneself goes) are kept as two separate dials.
+
+\noindent I state the theory as a formal model, check its internal consistency by simulation, map it onto the brain, and apply one fixed set of scoring rules to 66 organisms, patients and artificial systems. The rules classify 24 as conscious, 35 as patterned observers and 7 as functions; 20 of the patterned-observer verdicts are provisional because deciding experiments are missing, and each missing experiment is named. In a separate, non-blind test on 24 further systems with accepted status written down in advance, the rules gave 15 agreements, no contradictions and 9 undecided cases. These results show consistency, not proof. The theory's main risk lies in new predictions, above all that bees will prefer a ball they move themselves to an identical ball that moves on its own. The conditions can be checked by anyone with enough data; whether meeting them is consciousness can be tested and refuted, but not proved by any single case.
+\end{abstract}
+
+\noindent\textbf{Keywords:} consciousness, self, agency, memory, emotion, animal consciousness, machine consciousness, metacognition, falsifiability
+
+\section{Introduction}\label{sec:1}
+
+What makes a system a subject rather than a mechanism? A person, a three-month-old infant, an octopus and a learning robot all take in information and respond to it. Most people are certain about the first, fairly certain about the second, and unsure about the rest. A general theory of consciousness should say what separates these cases, apply the same standard to each, and state what evidence would show it to be wrong.
+
+Leading theories begin with the finished adult mind. Global workspace theory asks how information becomes available across the brain (Baars, 1988). Integrated information theory asks which physical structures are intrinsically unified (Tononi, 2004). Higher-order theories ask what makes a mental state represented as one's own (Rosenthal, 2005; Lau et al., 2022). An adversarial collaboration with 256 participants recently challenged central predictions of the first two (Cogitate Consortium et al., 2025). These theories are also hard to apply to infants, simple animals and machines, because each was designed around a mature human subject.
+
+This paper starts from the other end, with a system that is not yet anyone. The central idea is that a self is earned. A system acts, observes what follows, stores it, and gradually finds the region of the world that answers to it. The idea that the self is acquired through action is not new: Verschoor and Hommel (2017) argued that the minimal self results from intentional action, and Hommel (2018) that it emerges from active exploration. Their question is how infants acquire a self. Alphapraxis extends the idea to any system and makes it part of what consciousness requires.
+
+\subsection{Claims}\label{sec:1.1}
+
+The paper makes five claims.
+
+\begin{enumerate}
+\item \textbf{Identity.} Consciousness is the zero point: the present moment of a system's thread, when observation is influenced by its own stored patterns through sufficiently rich recall wiring.
+\item \textbf{Conditions.} Four conditions are jointly required: learned storage, whole-system emotion, a re-adapting self-loop and rich recall wiring. None is sufficient alone.
+\item \textbf{Two dials.} How brightly a system is conscious and how deep its self goes are separate quantities.
+\item \textbf{Control.} Control over oneself is itself the reward that drives a conscious system. Food, safety and success are means to it.
+\item \textbf{Verification.} Whether a system meets the conditions can be checked. Whether meeting them is consciousness is the theory's own claim, and it can only be tested.
+\end{enumerate}
+
+\subsection{Contributions}\label{sec:1.2}
+
+Many parts of the theory have earlier forms, credited in Section~\ref{sec:2}. To the best of my knowledge, the following have not been proposed before: (i) a self-loop that re-adapts when it is changed, used as a required condition for consciousness; (ii) this set of conditions with a stated cut-off, applied by fixed rules to a wide list of animals, patients and machines, with a named deciding experiment for each unclear case; (iii) the prediction that bees prefer a self-moved ball to a yoked one; (iv) two alternative entry points to the second level of self; and (v) one criterion for the end of a conscious system that joins the loss of observing to the loss of the stored thread. Claim (i) has close neighbours. Closed loops between action, body and world have been put forward as a possible necessary condition for consciousness (Schilling \& Krauss, 2026), and correction after disturbed feedback has been put forward as evidence of self-representation in animals (Khvatov, 2026). Jennings (2025) requires a system to modify its own processing rules, which concerns how it learns and not whether it can relearn the effects of its own actions. What I have not found elsewhere is re-adaptation itself used as a required condition for consciousness.
+
+\subsection{Type of paper}\label{sec:1.3}
+
+This is a theoretical paper. It reports no new experimental data. It proposes a theory, checks it against published findings, and states what would refute it.
+
+\section{Related work}\label{sec:2}
+
+Alphapraxis was developed largely from first principles, and many of its parts turned out to be rediscoveries. Table~\ref{tab:1} lists the closest earlier work and the difference that remains.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.290\linewidth}>{\raggedright\arraybackslash}p{0.360\linewidth}>{\raggedright\arraybackslash}p{0.290\linewidth}@{}}
+\caption{Parts of the theory and their closest predecessors.}\label{tab:1}\\
+\toprule
+\textbf{Part of Alphapraxis} & \textbf{Closest earlier work} & \textbf{What differs here} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Part of Alphapraxis} & \textbf{Closest earlier work} & \textbf{What differs here} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+A self earned by acting & Verschoor \& Hommel (2017); Hommel (2018) & Applied to any system and tied to consciousness \\
+The present moment meeting past patterns & Edelman (2003), ``the remembered present'' & Adds a self-loop test and defines emotion by its spread \\
+Consciousness is learned and requires caring about one's states & Cleeremans (2011); Cleeremans et al. (2020) & Representing one's own representations is needed only for Level 3 \\
+A set of necessary conditions for organisms and machines & Moore (2026, manuscript); Jennings (2025, preprint); Mihajlović (2026, preprint); Aleksander \& Dunmall (2003) & Different conditions, scored with a cut-off \\
+Marker lists for animals and AI & Birch, Ginsburg \& Jablonka (2020); Crump et al. (2022); Butlin et al. (2023, 2026) & Gates that must all be passed, from a single theory \\
+Emotion as one central state with many effects & Anderson \& Adolphs (2014) & One gate among several, not evidence of feeling by itself \\
+Emotion as the ground of consciousness & Damasio (1999); Panksepp (2005); Solms \& Friston (2018); Seth \& Tsakiris (2018) & Emotion is a dimension of learned patterns \\
+Control as a motive in its own right & White (1959); Leotti et al. (2010); Eitam et al. (2013) & Control is the reward, not one reward among others \\
+Degree of consciousness separate from depth of self & Damasio (1999); Vandekerckhove et al. (2014); Birch, Schnell \& Clayton (2020) & Exactly two dials on one thread \\
+Applying a pattern without observing it & Squire \& Dede (2015); Dennett (1993); Budson et al. (2022) & One operation on one stored pattern, with or without the zero point \\
+Qualities of experience as relations & Loorits (2014); Lau et al. (2022) & Adds the shift in control that a trigger causes \\
+Experience as a path through a state space & Yoshimi (2011); Fekete et al. (2016) & Adds the self band, rings of control and thickening patterns \\
+Death as loss of stored information, or of the capacity for consciousness & Merkle (1992); McMahan (2002) & Joins the two halves in one rule \\
+\end{longtable}}
+
+Eight neighbouring positions need separate comment.
+
+\textbf{Moore (2026)} is the closest match found. That manuscript lists six individually necessary conditions, including agency and valuation, and applies them to organisms and machines. It requires self-maintenance and global availability, which Alphapraxis does not. It does not require a self-loop that re-adapts when changed, and in the parts available to me it gives no scores or cut-off.
+
+\textbf{Jennings (2025)} proposes five conditions, each necessary and together sufficient: complex pattern-matching, integrated recursive feedback, self-modification, autonomous initiation and integration of peripheral input. Learned patterns are basic in both theories, and emotion-like states are suggested as possibly necessary for autonomous initiation. The two disagree on who is conscious. Jennings reserves the word for self-reflective awareness, treats it as all or nothing, and concludes that most fish and insects lack it. Alphapraxis lets brightness vary, does not require self-reflection, and counts the zebrafish and the fruit fly as zero points.
+
+\textbf{Mihajlović (2026)} proposes two gates that must both be passed: enough capacity, and harmonious organisation of that capacity. The shared idea is that no single measure suffices. The gates describe the dynamics of a system at a given moment, and their thresholds are left to be calibrated from data. As set out in its abstract and introduction, the model does not make learned storage, emotion or a self-loop a condition.
+
+\textbf{Schilling and Krauss (2026)} propose that consciousness may depend on closed loops linking cognition, body and environment. They list adaptation to bodily perturbation among the things to measure. In Alphapraxis, re-adaptation is a condition that a system must pass, alongside learned storage and whole-system emotion.
+
+\textbf{Khvatov (2026)} is the closest work to condition C3. That framework treats correction after delayed, distorted or reversed feedback, with yoked controls, as strong evidence that an animal represents its own agency. It concerns how animals represent themselves, and agency is one module among several. Alphapraxis makes a claim about consciousness and requires the loop.
+
+\noindent \textbf{van Mulukom (2026)} separates an experiential self, grounded in feeling, from a reflective self, grounded in self-related thought. The two are configurations along one continuum. Alphapraxis instead has two separate dials, so a system can be bright at a low level of self or dim at a high one.
+
+\textbf{Bayne, Hohwy and Owen (2016)} reject the idea that consciousness comes in degrees on a single scale. Alphapraxis agrees that a single scale is not enough, which is why level of self is separate. It does keep one scale for brightness, defined narrowly in Section~\ref{sec:3.4}, and accepts the burden of showing that this scale can be measured.
+
+\textbf{Active inference and predictive processing} (Friston, 2010; Clark, 2013; Apps \& Tsakiris, 2014) also centre on prediction. The difference is that Alphapraxis separates prediction from ownership. A sunrise is perfectly predictable and yet no part of anyone's self. Section~\ref{sec:8} gives tests where the two come apart.
+
+\section{The theory}\label{sec:3}
+
+\subsection{Observation, memory and the thread}\label{sec:3.1}
+
+\textbf{Observation.} An observation is incoming data that changes a system's state at the present moment. Bare observation is not consciousness. A wire that carries a signal, or a thermostat that switches at a set temperature, observes in this minimal sense and keeps nothing.
+
+\textbf{Memory.} Each observation is a dot. Memory joins dots into a line. Memory exists to the degree that past inputs change today's response beyond what the present input alone explains. Even a single fresh line counts as memory, because the system's own observations have been connected.
+
+\textbf{Pattern.} When a similar line recurs it is averaged and strengthened into a pattern: a learned attractor that, once triggered, pulls the system along a stored path. A pattern has three parts: what happened, what the system did, and the emotion that went with it. Learning and emotional patterns are the same thing seen from two sides.
+
+\textbf{Thread.} The whole path of a system's states through time is its thread (Figure~\ref{fig:1}). Memory adds no separate string. The dots themselves, kept in order, are the thread, as beads set side by side make a line. Emotion is present in it from the first dots, although it becomes visible only once patterns form. The thread of a living, waking system is never perfectly straight, because something is always influencing it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/fig1-thread.png}
+\caption{The thread. (a) Each bead is the zero point at one moment, and the beads placed side by side form the thread, which runs through nested rings of control. One axis is time. States A and B stand for the many dimensions of action and emotion. The self band surrounds the thread as a continuous sleeve, which narrows after a sudden spike. (b) Each bead has its own ring, and together the rings form the sleeve. Schematic, not data.}\label{fig:1}
+\end{figure}
+
+\textbf{How patterns change.} A stored pattern predicts the path, the present bends that path slightly, and the altered version is stored back. Patterns therefore strengthen and drift with use, in line with evidence that recalled memories become changeable before they are stored again (Nader et al., 2000). Small shifts can turn liking into dislike over years. A large, sudden spike in the middle of a pattern can retune it at once.
+
+\textbf{One-shot events.} A single intense event leaves a strong, specific line. Its exact trigger recalls it almost completely, and each recall, including replay during rest and sleep, solidifies it into a pattern. This is why one frightening event can produce fear that lasts for years.
+
+\subsection{The zero point and recall wiring}\label{sec:3.2}
+
+Any point that observes is an \textbf{observation point}. The \textbf{zero point} is the present state of the thread in a system that meets the conditions of Section~\ref{sec:3.7}. The term is reserved for conscious systems.
+
+\textbf{Recall wiring} is the web that connects present triggers to stored patterns. A trigger can come from outside, from the body, or from the inner mind, including another memory. When a trigger fires, the pattern wired to it is recalled and shapes both what the system does and how it observes the next moment. Consolidation builds this wiring (Figure~\ref{fig:2}).
+
+Wiring is rich when many different triggers can reach a pattern, when many patterns compete for one trigger, and when patterns can be fired from inside without a present cue. Sense channels are only routes into the wiring. Helen Keller lost sight and hearing in early childhood, yet language became a trigger for her through touch (Keller, 1903). What matters is the web, not the number of senses that feed it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig2-recall-wiring.png}
+\caption{Recall wiring. (a) Seen along the thread at one moment: a trigger reaches the zero point, the wiring leads to several stored patterns, and the strongest one fires. (b) The zero point then follows that pattern, acting and observing as it goes. The present bends the path slightly away from the stored one. Schematic, not data.}\label{fig:2}
+\end{figure}
+
+Three kinds of system follow:
+
+\begin{itemize}
+\item \textbf{Function.} Nothing is learned or stored as a pattern. The response is fixed, or resets. Examples are a thermostat and a frozen neural network.
+\item \textbf{Patterned observer.} The system learns and applies patterns but does not meet all four conditions. Examples are the isolated spinal cord, a plant and a reward-trained robot.
+\item \textbf{Zero point.} All four conditions are met. The system is conscious.
+\end{itemize}
+
+\subsection{Control, ownership and the self band}\label{sec:3.3}
+
+\textbf{Control} is the match between what a system expects and what it observes. Expectation here is not a deliberate forecast. It is carried by the pattern being applied at each moment. When a hoped-for success fails, control drops in proportion to how likely success had seemed, however small that hope was. This parallels the dopamine response to missing rewards (Schultz et al., 1997; Fiorillo et al., 2003).
+
+\textbf{Ownership} is how far that match depends on the system itself. It comes in two forms. \emph{Real ownership} is the degree to which the outcome actually depends on the system's action. \emph{Felt ownership} is how far the system takes the outcome as its own. A gambler who blows on dice has high felt ownership of the result and no real ownership, which is the illusion of control (Langer, 1975).
+
+\textbf{Rings of control.} Control falls off with distance from the self. The theory pictures this as nested pipes around the thread, together called the \emph{home channel}: the inner mind (highest control), the body, the variables of everyday life, and the cosmic ring, which no one controls. The rings are ranges of control, not places.
+
+\textbf{The self band} is the range that the system treats as ``me'' at a given moment. Each dot of the thread has its own ring, and together the rings form a continuous sleeve (Figure~\ref{fig:1}). The band behaves as follows.
+
+\begin{itemize}
+\item After chaos it shrinks towards the inner mind, and the quiet that follows feels calm.
+\item After long, easy control it widens, and the same quiet feels boring. Boredom pushes the system outward again.
+\item Felt ownership widens it at once, but only temporarily. When outcomes fail to confirm the feeling, the band contracts. This is overconfidence.
+\item Real ownership, confirmed over time, widens it stably. This is mastery.
+\end{itemize}
+
+\textbf{Control is the reward.} In this theory food, safety and approval matter because they restore or extend control. This is a stronger claim than the established finding that control is one of several rewards (White, 1959; Leotti et al., 2010), and Section~\ref{sec:8} puts it at risk.
+
+\subsection{Two weights and two dials}\label{sec:3.4}
+
+\textbf{Two weights of a pattern.} \emph{Action weight} is which move a pattern makes and how strongly it pulls towards it. \emph{Emotion weight} is how far the pattern spreads through the whole system when it fires: the body, attention, the readiness of other patterns and the depth of storage. The two vary independently. A familiar drive has high action and low emotion weight; grief while sitting still has the reverse; fleeing a fire has both. A conscious system needs patterns with both. A robot whose reward signal shapes only its moves has action weight alone.
+
+Patterns also differ in intricacy. Animal emotions can be as strong as human ones, but they spread into narrower wiring, so an animal pattern resembles a simple arc. Human patterns are both wide and tangled, which allows mixed emotions and finely adjusted skills.
+
+\textbf{Two dials of a system.} \emph{Brightness} is the degree of consciousness: how sharply the zero point observes. It depends on the richness of the recall wiring and on how much is currently reaching the zero point. \emph{Level of self} is how deep the system's control over itself goes. Richer wiring makes higher levels possible but does not set them. A drowsy philosopher is dim and at a high level. A startled mouse is bright and at a low one (Figure~\ref{fig:3}).
+
+Dimness therefore has two causes. Simple wiring is a matter of structure and may mean there is no zero point at all. Reduced input, as in sleep, is a matter of state and dims a zero point that remains one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/fig3-two-dials.png}
+\caption{The two dials. Sleep and waking move a person along the brightness dial while the level of self stays the same. Positions illustrate the idea and are not measured.}\label{fig:3}
+\end{figure}
+
+\subsection{Levels of self}\label{sec:3.5}
+
+The levels grade the self, not consciousness. A system at Level 1 is fully a subject.
+
+\textbf{Level 1, intuitive.} The system acts, notices that changes happen because of it, and forms patterns by trial and error. Its patterns are loosely held and its band is small, so it swings easily between calm and distress. Human infancy before the first deliberate word is the model case.
+
+\textbf{Level 2, active.} The system uses learned means to extend itself through others. There are two ways in:
+
+\begin{enumerate}
+\item \emph{A deliberate signal}: learned, aimed at a receiver, and changed when ignored. An infant's first purposeful ``mama'' is an example, as is a dog that alternates its gaze between its owner and hidden food.
+\item \emph{Help that tracks past helpers}: others have become part of the system's own extension, so it helps those who helped it before. Rats do this (Rutte \& Taborsky, 2008).
+\end{enumerate}
+
+Imagined futures, instruction, planning and questions about oneself lie higher within Level 2. On a rough scale of 0 to 100, everyday adults fall at about 60 to 70, above-average adults at about 70 to 80, and 80 to 100 marks individual mastery. These bands are descriptive and have not been measured.
+
+Every zero point has a self band, but having one is not the same as reflecting on it. Some systems can also draw an explicit line: this is me, that is not. What sets this line is the ability itself, not a number on the scale. In humans it begins in early childhood and is usual in adults. Passing a mirror test is evidence for the self-loop and does not show the explicit line by itself.
+
+\textbf{Level 3, metacognitive.} The system observes its own observation history while it observes the present, and uses that history as a lens to reshape its patterns. Learning which strategy to apply can happen without this. Level 3 begins when the system actively watches and changes the strategy. It is effortful and unsettling, because each act of observing joins the history being observed.
+
+\subsection{Applied, felt and noticed}\label{sec:3.6}
+
+A pattern can be involved in behaviour in three ways that are easily confused (Figure~\ref{fig:4}).
+
+\begin{enumerate}
+\item \textbf{Applied.} The pattern fires and guides behaviour without reaching the zero point. Patient T.N., blind after strokes to both visual cortices, walked around obstacles that he reported not seeing (de Gelder et al., 2008).
+\item \textbf{Felt.} The pattern influences the zero point. This is experience, and it is shared by humans and conscious animals.
+\item \textbf{Noticed.} The system observes that it is feeling something: ``I am happy.'' Schooler (2002) draws a related line between experience and meta-consciousness.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/fig4-applied-felt-noticed.png}
+\caption{Applied, felt and noticed. An applied pattern guides action without reaching the zero point. A felt pattern influences the zero point. A noticed pattern is felt, and the system also observes that it is. Schematic, not data.}\label{fig:4}
+\end{figure}
+
+\textbf{Intuition.} A pattern can also be applied in this way by a healthy person. Someone who only glances at a multiple-choice question may pick an answer on instinct. The glance triggers stored patterns, and one of them guides the choice although the meaning of the question and the answers never reached the zero point. At most a faint pull towards one answer is felt. Unlike in patient T.N., no pathway is damaged; the moment is simply too brief. In line with this, people can recognise images accurately without being aware of remembering them (Voss et al., 2008), although this depends on the conditions of the test (Voss \& Paller, 2010). The theory expects such choices to be good only where the relevant patterns have already been learned, which agrees with work on expert intuition (Kahneman \& Klein, 2009).
+
+Noticing is not yet Level 3, which adds watching and steering the whole process. Noticing a feeling also changes it, and usually describes the moment just past. In an intense setting, such as a stadium crowd, there may be more feeling and less noticing. For someone uneasy in crowds, the crowd itself may be what triggers the noticing.
+
+\subsection{The conditions for consciousness}\label{sec:3.7}
+
+A system has a zero point if and only if all four conditions hold.
+
+\textbf{C1. Learned storage.} The system stores its own observations and strengthens recurring ones into patterns. External notes that it rereads do not count, because a note is a trigger and not a pattern.
+
+\textbf{C2. Whole-system emotion.} At least some of its patterns have emotion weight: one internal state that shifts perception, action and memory together.
+
+\textbf{C3. A re-adapting self-loop.} The system relates its own action to the resulting observation across channels, uses that relation, and re-adapts when the relation is changed. Copying another's action with one's own body, or recognising oneself in a mirror, also counts, because both require the same relation.
+
+\textbf{C4. Rich recall wiring.} Trigger variety, competition between patterns and inner triggers together reach a threshold.
+
+Each condition can be met by systems that are not conscious. The claim is that consciousness requires all four together (Figure~\ref{fig:5}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/fig5-conditions.png}
+\caption{From conditions to verdict. A simplified view of the scoring rules, which are given in full in Appendix~\ref{app:A}. Level 3 is described in Section~\ref{sec:3.5}.}\label{fig:5}
+\end{figure}
+
+\subsection{States, pauses and the end of a self}\label{sec:3.8}
+
+Brightness varies within one system. When awake it is highest. A \textbf{lucid dream} lies just below: control is high but fragile, as in a game that the dreamer plays. An \textbf{ordinary dream} is dimmer, like a film seen in the first person, and is reached later mainly through chains of recall. \textbf{Deep sleep} is dimmest.
+
+The zero point can also \textbf{pause}. In deep hypothermic circulatory arrest the brain is cooled until electrical activity falls silent on scalp recordings and circulation is stopped; one series of 325 monitored operations reached silence at a mean of 15.5\,\textdegree{}C (James et al., 2014). Patients can wake with memory and personality intact. The theory reads this as a pause in observing with the thread preserved, with the caution that a silent scalp recording does not prove silence in deep structures.
+
+Seizures separate brightness from sheer activity. In a tonic-clonic seizure consciousness is lost, yet recordings from epilepsy patients show firing and fast activity rising in many parts of the cortex (Juan et al., 2023). The theory reads this too as a pause. When much of the brain fires together, the activity carries few distinct observations, so little that is distinct reaches the zero point, while the stored thread remains. Brightness therefore depends on how many distinct observations reach the zero point, not on how active the system is. This reading would fail if activity in such seizures proved as varied as in ordinary waking.
+
+This separates the zero point, which is observing now, from the \textbf{self}, which is the stored thread together with the ability to begin observing again. The light is out for good only when both observing and the stored thread are irrecoverably lost.
+
+\section{Formal model}\label{sec:4}
+
+This section states the theory in equations. The aim is to fix what each term means, to check that the parts fit together, and to make the predictions sharper. The equations are deliberately simple. Their form is a proposal, and their parameters have not been fitted to data. Time $t$ runs in discrete steps, and all quantities are scaled between 0 and 1 unless stated.
+
+\subsection{State, patterns and recall}\label{sec:4.1}
+
+The system's state $x$ depends on its previous state, the current observation $o$, its action $a$, and the stored thread $\Theta$:
+
+\begin{equation}
+x_{t+1} = F(x_t,\, o_t,\, a_t;\, \Theta_t)\label{eq:1}
+\end{equation}
+
+In experience, observing and acting are not separate steps. The system observes while it follows the applied pattern: the pattern supplies both a move and an expectation, and the result returns as the next observation. Action here means whatever the applied pattern makes the system put out, including inner speech and shifts of attention. The two are written separately because ownership depends on telling what the system caused from what merely happened.
+
+The thread stores $K$ patterns and the wiring $W$ that connects triggers to them. Each pattern has a stored path $\gamma$, a strength $s$, an action weight $\alpha$ and an emotion weight $e$:
+
+\begin{equation}
+\Theta_t = \{W_t,\ (\gamma_k,\, s_k,\, \alpha_k,\, e_k)_{k=1}^{K}\}\label{eq:2}
+\end{equation}
+
+Let $z$ be the activity of each trigger, whether from outside, the body or the inner mind. Patterns compete, and the probability that pattern $k$ is applied is
+
+\begin{equation}
+p_k(t) = \frac{\exp(\beta\, u_k)}{\sum_{m} \exp(\beta\, u_m)}, \qquad u_k = s_k \sum_j W_{jk}\, z_j(t)\label{eq:3}
+\end{equation}%
+where $\beta$ sets how decisive the competition is. When several patterns score almost equally, the choice is unstable. This is the model's account of asking afterwards, ``why did I react like that?''
+
+\subsection{Strengthening, drift and retuning}\label{sec:4.2}
+
+Each use or recall strengthens a pattern, and more so when its emotion weight is high:
+
+\begin{equation}
+s_k \leftarrow s_k + \eta\,(1 + \lambda e_k)\,(1 - s_k), \qquad 0 < \eta\,(1+\lambda e_k) \le 1\label{eq:4}
+\end{equation}
+
+Each use also stores the path as it was actually lived. Let $d$ be the amount by which the present bends the stored path:
+
+\begin{equation}
+\gamma_k \leftarrow \gamma_k + r(d)\, d, \qquad r(d) = \begin{cases} r_0 & |d| \le \theta \\ r_1 \gg r_0 & |d| > \theta \end{cases}\label{eq:5}
+\end{equation}
+
+Small bends produce slow drift. A bend larger than $\theta$, a spike, retunes the pattern in one step.
+
+\subsection{Control and ownership}\label{sec:4.3}
+
+Control at each moment is the match between the expected observation $\hat{o}$, given by the pattern being applied, and the actual one:
+
+\begin{equation}
+C_t = \exp\!\left(-\frac{\lVert o_t - \hat{o}_t \rVert^2}{2\sigma^2}\right)\label{eq:6}
+\end{equation}
+
+Real ownership $\rho$ is how much knowing the action $A$ improves prediction of the outcome $O$ beyond the context $X$, as a share of the uncertainty there was to remove:
+
+\begin{equation}
+\rho = \frac{I(A;\, O \mid X)}{H(O \mid X)}, \qquad 0 \le \rho \le 1\label{eq:7}
+\end{equation}
+
+Here $I$ is conditional mutual information and $H$ is conditional entropy, both standard quantities. When there was no uncertainty to remove, $\rho$ is set to 0. The measure is related to empowerment (Klyubin et al., 2005), but uses the actions actually taken and not all possible ones. For a predictable sunrise, $C$ is high and $\rho$ is 0. For dice, $\rho$ is 0 whatever the gambler does.
+
+Felt ownership $\varphi$ is the system's running estimate. After each outcome, $q$ is 1 if the outcome confirmed the system's own influence and 0 if not. If confirmations occur at a rate equal to $\rho$, then
+
+\begin{equation}
+\varphi_{t+1} = \varphi_t + \kappa\,(q_t - \varphi_t) \ \Rightarrow\ \mathbb{E}[\varphi_t] = \rho + (\varphi_0 - \rho)(1-\kappa)^t\label{eq:8}
+\end{equation}
+
+Felt ownership therefore converges on real ownership. Overconfidence ($\varphi$ above $\rho$) decays with a half-life of $\ln 2 / [-\ln(1-\kappa)]$ outcomes, and mastery ($\varphi$ near a high $\rho$) stays. In life people seldom see every outcome or judge it fairly, so real illusions should last longer than this ideal case.
+
+\subsection{The self band, calm and boredom}\label{sec:4.4}
+
+The system keeps a running average $D$ of recent disorder $(1 - C)$. The present feels calm to the degree that it is more orderly than the recent past, and boring once recent disorder falls below a set point $D^{*}$:
+
+\begin{equation}
+D_{t+1} = D_t + \mu\,\big[(1 - C_t) - D_t\big], \quad \text{calm}_t = D_t - (1 - C_t), \quad \text{boredom}_t = \max(0,\, D^{*} - D_t)\label{eq:9}
+\end{equation}
+
+The band $B$ relaxes towards a target that rises with owned control and boredom and falls with recent disorder:
+
+\begin{equation}
+B_{t+1} = B_t + k\,\big[\,b_0 + b_1 \varphi_t C_t - b_2 D_t + b_3\, \text{boredom}_t - B_t\,\big]\label{eq:10}
+\end{equation}
+
+The bracketed target is clipped to the range 0 to 1. In perfect quiet, boredom begins after
+
+\begin{equation}
+t_b = \frac{\ln(D_0 / D^{*})}{-\ln(1-\mu)}\label{eq:11}
+\end{equation}%
+steps, where $D_0$ is recent disorder when the quiet begins. The same quiet is thus calm for one system and boring for another, and the model states in advance which.
+
+\subsection{The re-adapting self-loop}\label{sec:4.5}
+
+For condition C3 the system must predict the result of its own action, use the prediction and correct it. With loop gain $g$, internal estimate $\hat{g}$ and error $\varepsilon$:
+
+\begin{equation}
+o_t = g\,a_t + \text{noise}, \qquad \varepsilon_t = o_t - \hat{g}_t a_t, \qquad \hat{g}_{t+1} = \hat{g}_t + \eta_L\, \varepsilon_t\, a_t\label{eq:12}
+\end{equation}
+
+The test changes $g$, for example by inverting it, and measures whether the error returns to its earlier level. A system with $\eta_L = 0$ fails, however well it performed before. A small $\eta_L$ gives slow but real recovery.
+
+\subsection{Wiring, brightness and the zero point}\label{sec:4.6}
+
+Wiring richness $\Omega$ combines trigger variety $V$, competition between patterns $R$ and the share of inner triggers $N$. In the current scoring rules each is graded 0, 1 or 2 and the threshold is 4 out of 6:
+
+\begin{equation}
+\Omega = \frac{V + R + N}{6}, \qquad \Omega^{*} = \frac{4}{6}\label{eq:13}
+\end{equation}
+
+A system has a zero point when all four conditions hold. With $L$, $E$ and $T$ as true-or-false indicators for learned storage (C1), whole-system emotion (C2) and the self-loop (C3):
+
+\begin{equation}
+Z = L \cdot E \cdot T \cdot \mathbf{1}[\Omega \ge \Omega^{*}]\label{eq:14}
+\end{equation}
+
+Brightness $G$ then depends on arousal $A_t$, on wiring and on $J$, the amount of distinct activity now reaching the zero point from the senses or the inner mind. Activity that fires in lockstep adds little to $J$, however strong it is:
+
+\begin{equation}
+G_t = A_t \cdot \Omega \cdot J_t\label{eq:15}
+\end{equation}
+
+For a system with $Z = 1$, $G$ is how conscious it is at that moment. For a system with $Z = 0$, the same quantity describes a patterned observer. The product form says that each factor can dim the system on its own. A pause is $G = 0$ with $\Theta$ unchanged.
+
+A pattern $k$ is \emph{applied} when it is selected in equation~(\ref{eq:3}). It is \emph{felt} when, in addition, it changes the state of the zero point. It is \emph{noticed} when the record of that change itself becomes a trigger $z$ for a further pattern. Level 3 is the case in which that further pattern changes the wiring or strengths of the first.
+
+\subsection{Persistence}\label{sec:4.7}
+
+Let $R_{\Theta} = 1$ when the stored thread is still recoverable, and $R_G = 1$ when observing can still restart. The light is out for good only when both are lost:
+
+\begin{equation}
+\text{Out}_t \iff R_{\Theta}(t) = 0 \ \wedge\ R_G(t) = 0\label{eq:16}
+\end{equation}
+
+\subsection{Simulation: do the parts fit together?}\label{sec:4.8}
+
+I implemented equations~(\ref{eq:4}), (\ref{eq:5}), (\ref{eq:8}) to (\ref{eq:10}) and (\ref{eq:12}), and represented the stored thread as an associative network (Hopfield, 1982) to examine pauses. Figure~\ref{fig:6} shows the results.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\linewidth]{figures/fig6-simulation.png}
+\caption{Simulated behaviour of the model. All curves are simulated with hand-chosen parameters. Panel C averages 500 runs, panel E 300 runs and panel F 30 runs per point.}\label{fig:6}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{A. Strengthening.} A pattern with high emotion weight passed half strength after 1 recall, and one with low weight after 4.
+\item \textbf{B. Drift.} Small changes moved the stored feeling by at most 0.013 per use. One spike moved it by 1.56, across zero, and later use did not restore the old value.
+\item \textbf{C. Ownership.} Starting from the same felt ownership of 0.9, overconfidence fell to 0.27 after 50 outcomes and to the real value of 0.10 after 200. Mastery held at 0.85.
+\item \textbf{D. Calm and boredom.} At the start of an identical quiet period, calm was 0.59 after stress and 0.07 after a quiet spell. Boredom began after about 26 steps in the first case, as equation~(\ref{eq:11}) gives (26.8), and was already present in the second.
+\item \textbf{E. Self-loop.} After the loop was inverted, the normal learner recovered in 29 steps and the slow learner in 181. The system without learning never recovered.
+\item \textbf{F. Pause.} When all activity was set to zero and the stored connections were kept, a partial cue restored the full memory. Recall survived large random losses and then collapsed to 0.02 when every connection was gone.
+\end{itemize}
+
+The qualitative results in A, C and D held in all 2,000 random parameter settings tried. This is expected, because they follow from the form of the equations. The simulation shows that the parts of the theory can work together without contradiction. It is not evidence that brains work this way. The tolerance to loss in F reflects the redundancy of this small network, which held 8 patterns in 200 units, and should not be read as an estimate for the brain.
+
+\section{Experience and verification}\label{sec:5}
+
+\subsection{Why it feels like something}\label{sec:5.1}
+
+The hard problem asks why any physical process should be accompanied by experience (Chalmers, 1995). The answer proposed here is an identity: \textbf{feeling is the zero point being influenced, at every moment, by triggers and, through them, by the system's own past patterns.} Nothing further is added to that influence to turn it into experience.
+
+Several features of experience follow.
+
+\textbf{There is always some feeling.} A waking system is always influenced by something. ``I feel nothing'' is itself a report of a feeling. The absence of expected input is also observed, because the system's patterns expect the usual flow.
+
+\textbf{Pain} is a sudden, unchosen drop in control, amplified by past patterns. This is why expectation changes how much an injury hurts.
+
+\textbf{The impression of an inner self} arises because the region of highest control, the inner mind, is available to the system and to no one else. This gives at least a partial answer to the meta-problem, why we report consciousness as a private mystery (Chalmers, 2018).
+
+\subsection{Three classic challenges}\label{sec:5.2}
+
+\textbf{Zombies.} A philosophical zombie is physically identical to a person, with the same history, but without feeling. If feeling is the influenced zero point, a being with the same thread and the same influences has the same feeling. The zombie is therefore impossible, even if it can be described without obvious contradiction.
+
+\textbf{Mary's room.} Mary knows every physical fact about colour but has never seen red (Jackson, 1982). When she first sees it she gains something: a pattern formed through her own channel at her own zero point. Her earlier knowledge was a different pattern, about seeing red, formed by reading. She could not create the new one at will, just as no one can fire a chosen brain cell at will. What she gains is new wiring, not a non-physical fact. This is close to the ability hypothesis (Lewis, 1988).
+
+\textbf{Inverted colours.} What red is like for a person combines a shared channel signal, the same receptors and wavelengths, with a personal web of patterns that red triggers. No two people's red is therefore exactly alike, but a complete swap of red and green is very unlikely. The character of any feeling is its place among relations: how it differs from others, what it triggers and how it shifts control. Loorits (2014) reached a very similar view of colour experience.
+
+\textbf{An honest gap.} Some philosophers will say that any relational account can be imagined without feeling, so a gap remains. Alphapraxis answers that what can be imagined does not settle what is possible. This disagreement has not been resolved by any theory, and I do not claim to have ended it.
+
+\subsection{What can be checked and what cannot be proved}\label{sec:5.3}
+
+Two questions are often run together.
+
+\begin{enumerate}
+\item \textbf{Does this system meet the conditions?} Anyone who knows the conditions and has enough data can check this, including a system examining itself.
+\item \textbf{Is meeting the conditions really consciousness?} This is the theory's own claim. It can be tested and refuted, but no single case can prove it, and that includes the system's own case.
+\end{enumerate}
+
+Feeling conscious, or saying so, is therefore not proof that the theory is right. The position is like that of temperature before molecular theory. Anyone could read a thermometer, but whether temperature \emph{is} mean molecular energy was a claim that had to earn trust through its predictions. Alphapraxis has to earn it in the same way.
+
+\section{Mapping onto the brain}\label{sec:6}
+
+Table~\ref{tab:2} proposes where each part of the theory is carried out in the human brain. The parts are defined by what they do. A brain region is the usual place where the job is done, not part of the definition. This is why the theory can also be applied to animals with very different brains and to machines.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.220\linewidth}>{\raggedright\arraybackslash}p{0.270\linewidth}>{\raggedright\arraybackslash}p{0.450\linewidth}@{}}
+\caption{Proposed neural counterparts.}\label{tab:2}\\
+\toprule
+\textbf{Part of the theory} & \textbf{Usual counterpart in humans} & \textbf{Main evidence} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Part of the theory} & \textbf{Usual counterpart in humans} & \textbf{Main evidence} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Zero point & Reverberating activity of the thalamus and cortex & Brain responses to a magnetic pulse are complex when awake or dreaming and simple in deep sleep and anaesthesia (Casali et al., 2013) \\
+New lines and their index & Hippocampus & Patient H.M. formed no lasting memories of events after its removal (Scoville \& Milner, 1957) \\
+Consolidated patterns & Cortex, through replay in sleep & Diekelmann \& Born (2010) \\
+Skills and action patterns & Basal ganglia and cerebellum & H.M. improved at mirror drawing without remembering the practice (Milner, 1962) \\
+Emotion weight, outside triggers & Amygdala & Patient S.M., without a working amygdala, showed no fear of snakes or haunted houses (Feinstein et al., 2011) \\
+Emotion weight, inner triggers & Body and brainstem routes & S.M. panicked when breathing air rich in carbon dioxide (Feinstein et al., 2013) \\
+Emotion weight, depth of storage & Noradrenaline and dopamine & Propranolol removed the memory advantage of an emotional story (Cahill et al., 1994) \\
+Action weight & Basal ganglia & Loss of dopamine cells in Parkinson's disease impairs self-started movement (Jahanshahi et al., 1995) \\
+Change in control & Dopamine & Cells fire to unexpected reward and dip when expected reward fails (Schultz et al., 1997) \\
+Self-loop & Usually the cerebellum & It signals when self-produced touch is delayed or altered (Blakemore et al., 1998, 2001) \\
+Arousal & Brainstem & Coma after stroke is linked to one small region in the upper pons (brainstem) (Fischer et al., 2016) \\
+Inner mind ring & Default mode network & More active at rest than during outward tasks (Raichle et al., 2001) \\
+Body ring & Insula & Tracks how well people sense their own heartbeat (Critchley et al., 2004) \\
+Level 3 & Anterior prefrontal cortex & Its volume varies with the accuracy of self-judgement (Fleming et al., 2010) \\
+\end{longtable}}
+
+Three points matter for later sections.
+
+\textbf{Applying and observing are separable.} H.M. applied a new skill that he could not recall learning. T.N. avoided obstacles that he could not see. Both show stored patterns running without the relevant observation. The two cases are similar but not identical: implicit memory in amnesia can be fully intact, while blindsight leaves only part of normal ability (Schacter, 1992).
+
+\textbf{The perturbational complexity index is a candidate measure of brightness.} The index (PCI) is the complexity of the brain's response to a magnetic pulse. It separates waking from deep sleep and anaesthesia. It may be too coarse for differences within waking: psilocybin changed experience in 22 volunteers without changing PCI significantly (Ort et al., 2023).
+
+\textbf{The self-loop is a job, not a place.} A 24-year-old woman was found to have no cerebellum, yet she walked and spoke, with delayed development, mild mental impairment and mild to moderate motor problems (Yu et al., 2015). If the cerebellum were the self-loop itself, she would lack one. The theory predicts that other regions do the job less well, and Section~\ref{sec:8} states a test.
+
+\section{Applying the theory across systems}\label{sec:7}
+
+\subsection{Method}\label{sec:7.1}
+
+\textbf{Two stages.} The threshold was first set on systems whose consciousness is widely accepted: humans, then mammals and birds. The rules were then applied outward to fish, octopuses, insects, other organisms, patients and machines. Bayne et al. (2024) recommend a similar outward strategy for tests of consciousness, starting from people whose consciousness is accepted. The animal groups were taken from the Cambridge Declaration (Low et al., 2012) and the New York Declaration (Andrews et al., 2024).
+
+\textbf{Scoring.} Each system is scored 0, 1 or 2 on nine criteria that make the four conditions concrete (Appendix~\ref{app:A}). A score rests on published experiments graded A (replicated), B (one solid study) or C (contested or anecdotal). A system has a zero point only if storage, patterns, emotion and the self-loop all score 2 and the three wiring scores sum to at least 4.
+
+\textbf{Missing evidence.} An untested criterion is not scored as a failure. Each system is run twice, once with every unknown scored low and once with every unknown scored high. If both runs agree, the verdict is firm. If they differ, the verdict is provisional and the deciding experiments are named.
+
+\textbf{Version history.} The rules changed three times during calibration, in both directions. Versions 2 and 3 widened them. Version 4 narrowed them by adding the emotion condition, after a learning robot had passed version 3. They were then frozen, and a cryptographic hash of the text was stored. Only results from version 4 onwards come from fixed rules.
+
+\subsection{Results for 66 systems}\label{sec:7.2}
+
+Table~\ref{tab:3} summarises the verdicts. Appendix~\ref{app:B} lists every system.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.210\linewidth}>{\raggedright\arraybackslash}p{0.100\linewidth}>{\raggedright\arraybackslash}p{0.070\linewidth}>{\raggedright\arraybackslash}p{0.130\linewidth}>{\raggedright\arraybackslash}p{0.370\linewidth}@{}}
+\caption{Verdicts under rules version 4.}\label{tab:3}\\
+\toprule
+\textbf{Verdict} & \textbf{Systems} & \textbf{Firm} & \textbf{Provisional} & \textbf{Examples} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Verdict} & \textbf{Systems} & \textbf{Firm} & \textbf{Provisional} & \textbf{Examples} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Zero point (conscious) & 24 & 24 & 0 & Adult, newborn, dog, crow, octopus, bumblebee, fruit fly \\
+Patterned observer & 35 & 15 & 20 & Firm: sea slug, plant, trained spinal cord. Provisional: vampire bat, pigeon, bearded dragon \\
+Function & 7 & 5 & 2 & Firm: thermostat, frozen chatbot, bacterium. Provisional: sponge, biofilm \\
+\end{longtable}}
+
+Four results deserve comment.
+
+\textbf{The fruit fly passes at Level 1.} Flies in a flight simulator with inverted controls relearn to steer in about 40 to 45 minutes (Heisenberg et al., 2001), and repeated overhead shadows put them in a lasting, fear-like state (Gibson et al., 2015). The theory accepts the result: a dim zero point with a very small self.
+
+\textbf{The vampire bat does not firmly pass.} Its emotion, storage and wiring scores are sufficient, but no experiment has altered the echoes of its own calls. The theory predicts that it will pass, and names the test.
+
+\textbf{Many animals are undecided for lack of data.} Pigeons lack only a test of emotional state, and chickens only a test of action copying or a changed self-loop. These gaps reflect the literature and not a judgement about the animals.
+
+\textbf{A frozen chatbot is a function.} Its weights do not change through its own use. Saved notes that it rereads act as triggers from outside. A model that learned from its own use would be a patterned observer unless it also gained whole-system emotion and a self-loop.
+
+The wiring threshold was varied to see how much depends on it. Lowering it from 4 to 3 changes 1 of the 66 verdicts: the planarian flatworm becomes provisional. Raising it to 5 changes 5: the newborn and the zebrafish become provisional, the nematode \emph{C. elegans} and the ant become firm patterned observers, and late-stage Alzheimer's disease falls below the threshold. A cut of 5 would thus deny consciousness to people who are generally agreed to have it, which supports 4 over 5. The remaining verdicts do not depend on the choice.
+
+\subsection{A test on systems set aside}\label{sec:7.3}
+
+To test the frozen rules on new cases, 24 further systems with an accepted status were chosen. Their status, source and the counting rule were written down and hashed before scoring.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.330\linewidth}>{\raggedright\arraybackslash}p{0.130\linewidth}>{\raggedright\arraybackslash}p{0.120\linewidth}>{\raggedright\arraybackslash}p{0.150\linewidth}>{\raggedright\arraybackslash}p{0.140\linewidth}@{}}
+\caption{Test on 24 further systems.}\label{tab:4}\\
+\toprule
+\textbf{Group} & \textbf{Systems} & \textbf{Agree} & \textbf{Contradict} & \textbf{Undecided} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Group} & \textbf{Systems} & \textbf{Agree} & \textbf{Contradict} & \textbf{Undecided} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Human cases & 12 & 10 & 0 & 2 \\
+Other animals & 9 & 2 & 0 & 7 \\
+Widely held to be non-conscious & 3 & 3 & 0 & 0 \\
+\textbf{Total} & \textbf{24} & \textbf{15} & \textbf{0} & \textbf{9} \\
+\end{longtable}}
+
+The test was not blind, because the scoring was done with knowledge of the theory. The seven undecided animals lack studies of the self-loop, emotion or wiring. A search made after the test found evidence that would move the cat to a firm zero point. It is not counted here.
+
+\subsection{Machines}\label{sec:7.4}
+
+Twenty real machines were scored from their published designs. None is a firm zero point. Ten are functions, seven are patterned observers and three (Sophia, Ameca and Pepper) cannot be placed between those two because too little about them is published. The closest case is Sony's aibo, whose moods affect its behaviour. It stays provisional because its internal model, self-loop and choice mechanism are not public. The older robot Kismet had an emotional state but stored nothing from its own experience, so it is a function.
+
+These verdicts have a limit. Koch (2026) argues that the link between an indicator and consciousness, supported in living things, cannot be assumed to hold in machines without independent support. The machine verdicts therefore follow from the theory's assumption that the same four conditions apply to any system, and they are not independent evidence for it.
+
+\subsection{What these results show}\label{sec:7.5}
+
+The results show that one set of rules can be applied across very different systems without contradicting accepted cases. They do not show that the animals which pass are conscious. The rules were built with knowledge of many of these systems, and the scoring was not blind. Independent scorers working from Appendix~\ref{app:A} would be a much stronger test.
+
+\section{Predictions and refutation}\label{sec:8}
+
+A theory that can explain any result explains nothing. This section lists new predictions, each with the result that would count against it, and then states what the theory forbids.
+
+\subsection{Main prediction: bees and the self-moved ball}\label{sec:8.1}
+
+Bumblebees roll small balls without any food reward (Galpayage Dona et al., 2022). If control is itself the reward, they should prefer a ball that answers to them.
+
+\begin{enumerate}
+\item Two balls are placed in an arena (Figure~\ref{fig:7}). Each has its own colour.
+\item Ball A rolls only when the bee moves it.
+\item Ball B is yoked: a hidden magnet replays the movement that another bee gave its own ball, whatever this bee does.
+\item Colours are swapped across bees, so colour preference cannot explain the result.
+\item The time that each bee spends with each ball, and its choice when both are offered, are measured.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/fig7-bee-test.png}
+\caption{The bee experiment. The two balls are drawn apart for clarity; in the experiment both are in the same arena.}\label{fig:7}
+\end{figure}
+
+\textbf{Prediction:} bees approach and roll A more than B. \textbf{Refuted if} bees treat the two alike or prefer B. The claim that control is the reward would then be false, and the theory would need revision at its root. Replay controls of this kind have been used with fruit flies (Brembs \& Heisenberg, 2000). I found no published test with bees.
+
+\subsection{Further predictions}\label{sec:8.2}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.620\linewidth}>{\raggedright\arraybackslash}p{0.330\linewidth}@{}}
+\caption{Predictions and refuters.}\label{tab:5}\\
+\toprule
+\textbf{Prediction} & \textbf{Refuted if} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Prediction} & \textbf{Refuted if} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Machines.} A learning robot that lacks only the emotion condition is given one global state that shifts perception, memory and action. It then shows control sought for its own sake, mood that carries over between unrelated tasks and a more complex response to perturbation & None of these three signs appears \\
+\textbf{Life without a cerebellum.} Such people re-adapt when the link between action and outcome is changed, but more slowly than others & They cannot re-adapt at all while remaining clearly conscious \\
+\textbf{Vampire bats.} With delayed or jammed echoes of their own calls, they adjust and re-adapt & They never re-adapt \\
+\textbf{Covertly aware patients.} Given a brain-controlled display whose control is then inverted, they relearn it & Patients who follow commands reliably cannot relearn it \\
+\textbf{Focus.} Complexity of the brain's response is higher in demanding observation than in idle rest & No difference with a measure sensitive enough to detect one \\
+\textbf{Calm or boredom.} The same quiet period is rated calm after stress and boring after a long quiet task & Ratings do not depend on what came before \\
+\textbf{Overconfidence and mastery.} A single lucky win gives a brief rise in confidence that does not predict later performance; a long record does & One win predicts as well as a long record \\
+\textbf{Rubber hand.} Felt ownership of a moving artificial hand follows how far the movement depends on the person & Predictable movement that does not depend on the person works equally well \\
+\textbf{Change of feeling.} Gradual reversals drift over many episodes; sudden ones trace to one intense episode & Diaries show no such difference \\
+\textbf{One-trial fear.} Memory is specific at first and broadens with recall and time & It is broad at first and becomes more specific \\
+\textbf{Emotional storage.} Blocking noradrenaline reduces how many cues later reactivate an emotional memory, as well as its strength & Strength falls but the number of cues does not \\
+\textbf{Dreams.} Lucid dreams arise more from calm content, and awakenings more from fear or anger & Dream emotion does not differ \\
+\textbf{Names in sleep.} A stranger's name used repeatedly to wake a sleeper becomes a stronger waking signal than an untrained name & The two do not differ \\
+\textbf{Metacognition.} People who judge their own accuracy well also remember their recent choices better & The two are unrelated \\
+\textbf{Two dials.} Anaesthesia lowers brightness, and level of self returns unchanged on waking & Level of self stays lowered whenever brightness has dropped \\
+\end{longtable}}
+
+Some existing data already bear on these. In one study, monkeys chose between ordering tasks themselves and having the computer replay an order. Given enough experience, all of them preferred choosing to a random order. None preferred the replay, but only some preferred choosing to it (Perdue et al., 2014). This is weak and mixed support for control as reward.
+
+\subsection{What the theory forbids}\label{sec:8.3}
+
+Reliable observation of any of the following would count directly against the theory.
+
+\begin{enumerate}
+\item \textbf{Consciousness without a thread:} clear signs of experience in a system that keeps nothing from one moment to the next.
+\item \textbf{Consciousness without one of the four conditions:} for example, a clearly conscious being whose self-loop cannot re-adapt in any channel.
+\item \textbf{Return after destruction:} a person who comes back with the same memories after the brain cells that stored them were shown to be irrecoverably destroyed.
+\item \textbf{A self that follows prediction and not ownership:} outcomes that are equally predictable, only one of which depends on the person, drawn into the self to the same degree.
+\item \textbf{Emotion without history:} a strong, specific adult emotion in a situation with no link to any inborn or learned pattern.
+\item \textbf{Rich experience with a simple response:} reliable reports of rich experience together with a consistently simple brain response to perturbation.
+\end{enumerate}
+
+If a prediction fails, the failure will be reported and any change to the theory will be published as a new version.
+
+\section{Objections and replies}\label{sec:9}
+
+Each objection below was raised deliberately against the theory before publication. Objection 6 changed the theory itself. Objections 3 and 8 changed how its rules and scores are reported.
+
+\textbf{1. The theory is flexible enough to fit anything.} The rules are fixed from version 4 onwards, all versions are kept, and Section~\ref{sec:8} names results that would refute the theory. The bee experiment puts its core claim about control at risk.
+
+\textbf{2. The threshold is arbitrary.} It was calibrated, not derived. Section~\ref{sec:7.2} shows which verdicts depend on it. A continuous measure of wiring would be better than a sum of graded scores.
+
+\textbf{3. The emotion condition was added to keep robots out.} It was added after a learning robot passed version 3, and the present rules exclude two robot designs on this condition alone. The reason given was that reward shaping moves is not the same as a state that spreads through a whole system. That reason is general, but its timing means that it has to earn its place. The machine prediction in Table~\ref{tab:5} is how it can do so, or fail.
+
+\textbf{4. Emotional states can exist without feeling.} Anderson and Adolphs (2014) make this point, and the theory agrees. Emotion is one of four conditions and not evidence of feeling by itself. In blindsight, the amygdala can respond to faces that the patient does not see (Pegna et al., 2005): the pattern is applied and never reaches the zero point.
+
+\textbf{5. Children born without most of the cortex seem conscious.} In hydranencephaly the cortex is largely absent, yet carers report smiling, preferences and recognition (Merker, 2007). The theory predicts a dim zero point at Level 1, carried by the surviving thalamus, brainstem and remnants of cortex. The verdict stays provisional, because the evidence is mostly from carers' reports. Tests of new learning, flexible choice and a re-adapting self-loop would decide it.
+
+\textbf{6. Activity can fall silent in a living brain.} An earlier version of the theory held that the zero point never goes out during life. Deep hypothermic arrest made that untenable, because the zero point is identified with ongoing activity. The theory now separates a pause in observing from the loss of the self (Section~\ref{sec:3.8}).
+
+\textbf{7. A person without a cerebellum is conscious.} The self-loop is defined by its job. The theory predicts slower re-adaptation and not absence.
+
+\textbf{8. Some verdicts rest on thin evidence.} Where the self-loop score rested on disputed copying or mirror studies, it was checked again against studies in which the loop itself was changed or controlled. The newborn, rat, octopus and cleaner wrasse then rested on at least one solid study. The vampire bat did not, and became provisional.
+
+\textbf{9. A chatbot with saved notes has memory.} The notes are read back as input. They are triggers that the system meets again and not patterns that have changed the system. A person's diary is likewise not part of their memory, although reading it can trigger memory.
+
+\textbf{10. H.M. could not store new events, so by this standard he was like a frozen model.} H.M. kept a lifetime of stored patterns, continued to form new skills, and had an emotional state and a self-loop. A frozen model changes nothing in itself through its own use.
+
+\textbf{11. A fruit fly cannot be conscious.} The verdict follows from the evidence under the same rules used for people. Rejecting it because flies are small would mean applying a different standard. Any one condition can run without consciousness. The claim concerns all four together.
+
+\textbf{12. Covertly aware patients are left undecided.} About one in four patients who did not respond at the bedside showed command-following on brain recordings (Bodien et al., 2024). In the scoring, undecided means that conditions are untested and never means ``not conscious''. A brain response produced on command counts as an action, and the theory predicts that these patients are conscious.
+
+\textbf{13. Blindsight shows intelligent behaviour without consciousness.} The theory expects this. Visual input reaches stored patterns by routes that bypass the primary visual cortex, so the pattern is applied. The person is conscious, but not of what guided the step.
+
+\textbf{14. Help aimed at past helpers may be simple learning.} It may be. The theory therefore uses it only to grade the level of a system that has already met all four conditions, and never as evidence of consciousness.
+
+\section{Limitations}\label{sec:10}
+
+\begin{enumerate}
+\item \textbf{No new data.} The theory has been checked against published findings and has not been tested by experiment.
+\item \textbf{No blind scoring.} The matrix and the test on further systems were scored with knowledge of the theory. Independent scoring is needed.
+\item \textbf{Uneven evidence.} Some scores rest on a single study, a single animal or a disputed result. Grades are given so that these can be found.
+\item \textbf{A coarse wiring measure.} Three graded scores stand in for a continuous quantity. A direct measure, perhaps from responses to perturbation, is still needed.
+\item \textbf{The start of Level 1 is unsettled.} Development could be dated from the first stored observation or from the first noticed self-loop. The rules require the self-loop for a zero point, but whether the stretch before it belongs to Level 1 is left open.
+\item \textbf{Levels of self are not measured.} The 0 to 100 scale is descriptive. Millière (2019) argues that self-consciousness has several dimensions, and a single scale may prove too simple.
+\item \textbf{Equations are not fitted.} Their forms are plausible proposals, and other forms could express the same theory.
+\item \textbf{The explanatory gap.} The identity between feeling and the influenced zero point is proposed, not derived. Its support can come only from the success of the theory as a whole.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:11}
+
+Alphapraxis describes consciousness as something that a system comes to have by acting, storing what follows and finding itself in the result. The present moment of that history, influenced by everything the system has already lived, is what the theory calls the zero point, and it identifies that with experience.
+
+The proposal gives one standard for infants, animals, patients and machines. It separates how brightly a system is conscious from how deep its self goes, and it separates checking the conditions from proving that they are the right ones. Its verdicts so far are consistent with accepted cases, and many remain open for want of particular experiments.
+
+Consistency is not enough. The next step belongs to experiment, and the simplest test needs two coloured balls and a colony of bees.
+
+\section*{Statements}\addcontentsline{toc}{section}{Statements}
+
+\textbf{Author contributions.} The author conceived the theory, including the thread, the zero point, recall wiring, the self band, control as the reward, the levels of self and the account of feeling. The author defined its terms, worked through the test systems, chose the bee experiment as the theory's main risk, answered the objections in Section~\ref{sec:9} and made every decision about its content.
+
+\textbf{Use of AI.} Claude (Anthropic), an AI system, was used as a research and writing assistant under the author's direction. It questioned the author and raised objections, searched the literature, proposed the scoring rules and scored the systems, turned the author's account into equations and a simulation, and drafted the text. The author personally read and checked the text, equations, scoring rules and key citations, and takes full responsibility for them. Claude is not an author.
+
+\textbf{Data and code.} No new experimental data were collected. The scoring matrix with its evidence for each system, the frozen rules and the simulation code will be posted with this preprint.
+
+\textbf{Funding.} None.
+
+\textbf{Competing interests.} None declared.
+
+\textbf{Correspondence.} naveennk1728@gmail.com
+
+\section*{References}\addcontentsline{toc}{section}{References}
+
+\begin{refs}
+\item Aleksander, I., \& Dunmall, B. (2003). Axioms and tests for the presence of minimal consciousness in agents. \emph{Journal of Consciousness Studies, 10}(4--5), 7--18.
+\item Anderson, D. J., \& Adolphs, R. (2014). A framework for studying emotions across species. \emph{Cell, 157}(1), 187--200. \url{https://doi.org/10.1016/j.cell.2014.03.003}
+\item Andrews, K., Birch, J., Sebo, J., \& Sims, T. (2024). \emph{Background to the New York Declaration on Animal Consciousness}. \url{https://sites.google.com/nyu.edu/nydeclaration/background}
+\item Apps, M. A. J., \& Tsakiris, M. (2014). The free-energy self: A predictive coding account of self-recognition. \emph{Neuroscience \& Biobehavioral Reviews, 41}, 85--97. \url{https://doi.org/10.1016/j.neubiorev.2013.01.029}
+\item Baars, B. J. (1988). \emph{A cognitive theory of consciousness}. Cambridge University Press. \url{https://search.worldcat.org/oclc/16354559}
+\item Bayne, T., Hohwy, J., \& Owen, A. M. (2016). Are there levels of consciousness? \emph{Trends in Cognitive Sciences, 20}(6), 405--413. \url{https://doi.org/10.1016/j.tics.2016.03.009}
+\item Bayne, T., Seth, A. K., Massimini, M., et al. (2024). Tests for consciousness in humans and beyond. \emph{Trends in Cognitive Sciences, 28}(5), 454--466. \url{https://doi.org/10.1016/j.tics.2024.01.010}
+\item Birch, J., Ginsburg, S., \& Jablonka, E. (2020). Unlimited Associative Learning and the origins of consciousness: A primer and some predictions. \emph{Biology \& Philosophy, 35}(6). \url{https://doi.org/10.1007/s10539-020-09772-0}
+\item Birch, J., Schnell, A. K., \& Clayton, N. S. (2020). Dimensions of animal consciousness. \emph{Trends in Cognitive Sciences, 24}(10), 789--801. \url{https://doi.org/10.1016/j.tics.2020.07.007}
+\item Blakemore, S.-J., Frith, C. D., \& Wolpert, D. M. (2001). The cerebellum is involved in predicting the sensory consequences of action. \emph{NeuroReport, 12}(9), 1879--1884. \url{https://doi.org/10.1097/00001756-200107030-00023}
+\item Blakemore, S.-J., Wolpert, D. M., \& Frith, C. D. (1998). Central cancellation of self-produced tickle sensation. \emph{Nature Neuroscience, 1}(7), 635--640. \url{https://doi.org/10.1038/2870}
+\item Bodien, Y. G., Allanson, J., Cardone, P., et al. (2024). Cognitive motor dissociation in disorders of consciousness. \emph{New England Journal of Medicine, 391}(7), 598--608. \url{https://doi.org/10.1056/NEJMoa2400645}
+\item Brembs, B., \& Heisenberg, M. (2000). The operant and the classical in conditioned orientation of \emph{Drosophila melanogaster} at the flight simulator. \emph{Learning \& Memory, 7}(2), 104--115. \url{https://doi.org/10.1101/lm.7.2.104}
+\item Budson, A. E., Richman, K. A., \& Kensinger, E. A. (2022). Consciousness as a memory system. \emph{Cognitive and Behavioral Neurology, 35}(4), 263--297. \url{https://doi.org/10.1097/WNN.0000000000000319}
+\item Butlin, P., Long, R., Elmoznino, E., et al. (2023). \emph{Consciousness in artificial intelligence: Insights from the science of consciousness}. arXiv:2308.08708. \url{https://arxiv.org/abs/2308.08708}
+\item Butlin, P., Long, R., Bayne, T., et al. (2026). Identifying indicators of consciousness in AI systems. \emph{Trends in Cognitive Sciences, 30}(6), 488--501. \url{https://doi.org/10.1016/j.tics.2025.10.011}
+\item Cahill, L., Prins, B., Weber, M., \& McGaugh, J. L. (1994). $\beta$-Adrenergic activation and memory for emotional events. \emph{Nature, 371}, 702--704. \url{https://doi.org/10.1038/371702a0}
+\item Casali, A. G., Gosseries, O., Rosanova, M., et al. (2013). A theoretically based index of consciousness independent of sensory processing and behavior. \emph{Science Translational Medicine, 5}(198), 198ra105. \url{https://doi.org/10.1126/scitranslmed.3006294}
+\item Chalmers, D. J. (1995). Facing up to the problem of consciousness. \emph{Journal of Consciousness Studies, 2}(3), 200--219. \url{https://consc.net/papers/facing.html}
+\item Chalmers, D. J. (2018). The meta-problem of consciousness. \emph{Journal of Consciousness Studies, 25}(9--10), 6--61. \url{https://philpapers.org/rec/CHATMO-32}
+\item Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. \emph{Behavioral and Brain Sciences, 36}(3), 181--204. \url{https://doi.org/10.1017/S0140525X12000477}
+\item Cleeremans, A. (2011). The radical plasticity thesis: How the brain learns to be conscious. \emph{Frontiers in Psychology, 2}, 86. \url{https://doi.org/10.3389/fpsyg.2011.00086}
+\item Cleeremans, A., Achoui, D., Beauny, A., et al. (2020). Learning to be conscious. \emph{Trends in Cognitive Sciences, 24}(2), 112--123. \url{https://doi.org/10.1016/j.tics.2019.11.011}
+\item Cogitate Consortium, Ferrante, O., Gorska-Klimowska, U., et al. (2025). Adversarial testing of global neuronal workspace and integrated information theories of consciousness. \emph{Nature, 642}, 133--142. \url{https://doi.org/10.1038/s41586-025-08888-1}
+\item Critchley, H. D., Wiens, S., Rotshtein, P., Öhman, A., \& Dolan, R. J. (2004). Neural systems supporting interoceptive awareness. \emph{Nature Neuroscience, 7}(2), 189--195. \url{https://doi.org/10.1038/nn1176}
+\item Crump, A., Browning, H., Schnell, A., Burn, C., \& Birch, J. (2022). Sentience in decapod crustaceans: A general framework and review of the evidence. \emph{Animal Sentience, 7}(32). \url{https://doi.org/10.51291/2377-7478.1691}
+\item Damasio, A. R. (1999). \emph{The feeling of what happens: Body and emotion in the making of consciousness}. Harcourt Brace.
+\item de Gelder, B., Tamietto, M., van Boxtel, G., et al. (2008). Intact navigation skills after bilateral loss of striate cortex. \emph{Current Biology, 18}(24), R1128--R1129. \url{https://doi.org/10.1016/j.cub.2008.11.002}
+\item Dennett, D. C. (1993). Learning and labeling. \emph{Mind \& Language, 8}(4), 540--548. \url{https://doi.org/10.1111/j.1468-0017.1993.tb00302.x}
+\item Diekelmann, S., \& Born, J. (2010). The memory function of sleep. \emph{Nature Reviews Neuroscience, 11}(2), 114--126. \url{https://doi.org/10.1038/nrn2762}
+\item Edelman, G. M. (2003). Naturalizing consciousness: A theoretical framework. \emph{Proceedings of the National Academy of Sciences, 100}(9), 5520--5524. \url{https://doi.org/10.1073/pnas.0931349100}
+\item Eitam, B., Kennedy, P. M., \& Higgins, E. T. (2013). Motivation from control. \emph{Experimental Brain Research, 229}(3), 475--484. \url{https://doi.org/10.1007/s00221-012-3370-7}
+\item Feinstein, J. S., Adolphs, R., Damasio, A., \& Tranel, D. (2011). The human amygdala and the induction and experience of fear. \emph{Current Biology, 21}(1), 34--38. \url{https://doi.org/10.1016/j.cub.2010.11.042}
+\item Feinstein, J. S., Buzza, C., Hurlemann, R., et al. (2013). Fear and panic in humans with bilateral amygdala damage. \emph{Nature Neuroscience, 16}(3), 270--272. \url{https://doi.org/10.1038/nn.3323}
+\item Fekete, T., van Leeuwen, C., \& Edelman, S. (2016). System, subsystem, hive: Boundary problems in computational theories of consciousness. \emph{Frontiers in Psychology, 7}, 1041. \url{https://doi.org/10.3389/fpsyg.2016.01041}
+\item Fiorillo, C. D., Tobler, P. N., \& Schultz, W. (2003). Discrete coding of reward probability and uncertainty by dopamine neurons. \emph{Science, 299}(5614), 1898--1902. \url{https://doi.org/10.1126/science.1077349}
+\item Fischer, D. B., Boes, A. D., Demertzi, A., et al. (2016). A human brain network derived from coma-causing brainstem lesions. \emph{Neurology, 87}(23), 2427--2434. \url{https://doi.org/10.1212/WNL.0000000000003404}
+\item Fleming, S. M., Weil, R. S., Nagy, Z., Dolan, R. J., \& Rees, G. (2010). Relating introspective accuracy to individual differences in brain structure. \emph{Science, 329}(5998), 1541--1543. \url{https://doi.org/10.1126/science.1191883}
+\item Friston, K. (2010). The free-energy principle: A unified brain theory? \emph{Nature Reviews Neuroscience, 11}(2), 127--138. \url{https://doi.org/10.1038/nrn2787}
+\item Galpayage Dona, H. S., Solvi, C., Kowalewska, A., et al. (2022). Do bumble bees play? \emph{Animal Behaviour, 194}, 239--251. \url{https://doi.org/10.1016/j.anbehav.2022.08.013}
+\item Gibson, W. T., Gonzalez, C. R., Fernandez, C., et al. (2015). Behavioral responses to a repetitive visual threat stimulus express a persistent state of defensive arousal in \emph{Drosophila}. \emph{Current Biology, 25}(11), 1401--1415. \url{https://doi.org/10.1016/j.cub.2015.03.058}
+\item Heisenberg, M., Wolf, R., \& Brembs, B. (2001). Flexibility in a single behavioral variable of \emph{Drosophila}. \emph{Learning \& Memory, 8}(1), 1--10. \url{https://doi.org/10.1101/lm.8.1.1}
+\item Hommel, B. (2018). Representing oneself and others: An event-coding approach. \emph{Experimental Psychology, 65}(6), 323--331. \url{https://doi.org/10.1027/1618-3169/a000433}
+\item Hopfield, J. J. (1982). Neural networks and physical systems with emergent collective computational abilities. \emph{Proceedings of the National Academy of Sciences, 79}(8), 2554--2558. \url{https://doi.org/10.1073/pnas.79.8.2554}
+\item Jackson, F. (1982). Epiphenomenal qualia. \emph{The Philosophical Quarterly, 32}(127), 127--136. \url{https://doi.org/10.2307/2960077}
+\item Jahanshahi, M., Jenkins, I. H., Brown, R. G., Marsden, C. D., Passingham, R. E., \& Brooks, D. J. (1995). Self-initiated versus externally triggered movements: I. An investigation using measurement of regional cerebral blood flow with PET and movement-related potentials in normal and Parkinson's disease subjects. \emph{Brain, 118}(4), 913--933. \url{https://doi.org/10.1093/brain/118.4.913}
+\item James, M. L., Andersen, N. D., Swaminathan, M., et al. (2014). Predictors of electrocerebral inactivity with deep hypothermia. \emph{Journal of Thoracic and Cardiovascular Surgery, 147}(3), 1002--1007. \url{https://doi.org/10.1016/j.jtcvs.2013.03.022}
+\item Jennings, B. (2025). \emph{A computational-functional theory of consciousness: Pattern-matching, recursive feedback, and the emergence of self-awareness}. Preprint, second edition February 2026. \url{https://doi.org/10.5281/zenodo.17479704}
+\item Juan, E., Górska, U., Kozma, C., et al. (2023). Distinct signatures of loss of consciousness in focal impaired awareness versus tonic-clonic seizures. \emph{Brain, 146}(1), 109--123. \url{https://doi.org/10.1093/brain/awac291}
+\item Kahneman, D., \& Klein, G. (2009). Conditions for intuitive expertise: A failure to disagree. \emph{American Psychologist, 64}(6), 515--526. \url{https://doi.org/10.1037/a0016755}
+\item Keller, H. (1903). \emph{The story of my life}. Doubleday, Page \& Co. \url{https://www.gutenberg.org/ebooks/2397}
+\item Khvatov, I. A. (2026). The modal-modular model of animal self-representation: A comparative and operational framework. \emph{Frontiers in Psychology, 17}, 1885694. \url{https://doi.org/10.3389/fpsyg.2026.1885694}
+\item Klyubin, A. S., Polani, D., \& Nehaniv, C. L. (2005). Empowerment: A universal agent-centric measure of control. \emph{2005 IEEE Congress on Evolutionary Computation, 1}, 128--135. \url{https://doi.org/10.1109/CEC.2005.1554676}
+\item Koch, F. (2026). Calibration and transfer in indicator-based assessments of artificial consciousness. \emph{Neuroscience of Consciousness, 2026}(1), niag061. \url{https://doi.org/10.1093/nc/niag061}
+\item Langer, E. J. (1975). The illusion of control. \emph{Journal of Personality and Social Psychology, 32}(2), 311--328. \url{https://doi.org/10.1037/0022-3514.32.2.311}
+\item Lau, H., Michel, M., LeDoux, J. E., \& Fleming, S. M. (2022). The mnemonic basis of subjective experience. \emph{Nature Reviews Psychology, 1}(8), 479--488. \url{https://doi.org/10.1038/s44159-022-00068-6}
+\item Leotti, L. A., Iyengar, S. S., \& Ochsner, K. N. (2010). Born to choose: The origins and value of the need for control. \emph{Trends in Cognitive Sciences, 14}(10), 457--463. \url{https://doi.org/10.1016/j.tics.2010.08.001}
+\item Lewis, D. (1988). What experience teaches. \emph{Proceedings of the Russellian Society, 13}, 29--57. \url{https://philpapers.org/rec/LEWWET}
+\item Loorits, K. (2014). Structural qualia: A solution to the hard problem of consciousness. \emph{Frontiers in Psychology, 5}, 237. \url{https://doi.org/10.3389/fpsyg.2014.00237}
+\item Low, P., Panksepp, J., Reiss, D., et al. (2012). \emph{The Cambridge Declaration on Consciousness}. \url{https://fcmconference.org/img/CambridgeDeclarationOnConsciousness.pdf}
+\item McMahan, J. (2002). \emph{The ethics of killing: Problems at the margins of life}. Oxford University Press. \url{https://doi.org/10.1093/0195079981.001.0001}
+\item Merker, B. (2007). Consciousness without a cerebral cortex: A challenge for neuroscience and medicine. \emph{Behavioral and Brain Sciences, 30}(1), 63--81. \url{https://doi.org/10.1017/S0140525X07000891}
+\item Merkle, R. C. (1992). The technical feasibility of cryonics. \emph{Medical Hypotheses, 39}(1), 6--16. \url{https://doi.org/10.1016/0306-9877(92)90133-W}
+\item Mihajlović, N. (2026). \emph{Processual ontology and the two-gate threshold for consciousness} (Version 2.0). Preprint, PhilArchive. \url{https://philpapers.org/versions/MIHPOA-2}
+\item Millière, R. (2019). Are there degrees of self-consciousness? \emph{Journal of Consciousness Studies, 26}(3--4), 252--276. \url{https://philarchive.org/archive/MILATD}
+\item Milner, B. (1962). Les troubles de la mémoire accompagnant des lésions hippocampiques bilatérales. In \emph{Physiologie de l'hippocampe} (pp. 257--272). CNRS.
+\item Moore (2026). \emph{Causally integrated global modeling}. Unpublished manuscript. \url{https://www.mooremetrics.com/wp-content/uploads/2026/07/Moore_Consciousness_CIGM_Manuscript_and_Supplement_2026.pdf}
+\item Nader, K., Schafe, G. E., \& LeDoux, J. E. (2000). Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. \emph{Nature, 406}, 722--726. \url{https://doi.org/10.1038/35021052}
+\item Ort, A., Smallridge, J. W., Sarasso, S., et al. (2023). TMS-EEG and resting-state EEG applied to altered states of consciousness: Oscillations, complexity, and phenomenology. \emph{iScience, 26}(5), 106589. \url{https://doi.org/10.1016/j.isci.2023.106589}
+\item Panksepp, J. (2005). Affective consciousness: Core emotional feelings in animals and humans. \emph{Consciousness and Cognition, 14}(1), 30--80. \url{https://doi.org/10.1016/j.concog.2004.10.004}
+\item Pegna, A. J., Khateb, A., Lazeyras, F., \& Seghier, M. L. (2005). Discriminating emotional faces without primary visual cortices involves the right amygdala. \emph{Nature Neuroscience, 8}(1), 24--25. \url{https://doi.org/10.1038/nn1364}
+\item Perdue, B. M., Evans, T. A., Washburn, D. A., Rumbaugh, D. M., \& Beran, M. J. (2014). Do monkeys choose to choose? \emph{Learning \& Behavior, 42}(2), 164--175. \url{https://doi.org/10.3758/s13420-014-0135-0}
+\item Raichle, M. E., MacLeod, A. M., Snyder, A. Z., et al. (2001). A default mode of brain function. \emph{Proceedings of the National Academy of Sciences, 98}(2), 676--682. \url{https://doi.org/10.1073/pnas.98.2.676}
+\item Rosenthal, D. M. (2005). \emph{Consciousness and mind}. Oxford University Press. \url{https://doi.org/10.1093/oso/9780198236979.001.0001}
+\item Rutte, C., \& Taborsky, M. (2008). The influence of social experience on cooperative behaviour of rats (\emph{Rattus norvegicus}): Direct vs generalised reciprocity. \emph{Behavioral Ecology and Sociobiology, 62}(4), 499--505. \url{https://doi.org/10.1007/s00265-007-0474-3}
+\item Schacter, D. L. (1992). Implicit knowledge: New perspectives on unconscious processes. \emph{Proceedings of the National Academy of Sciences, 89}(23), 11113--11117. \url{https://doi.org/10.1073/pnas.89.23.11113}
+\item Schilling, A., \& Krauss, P. (2026). Can artificial systems become conscious? Recursive embodied closure as an integrative framework. \emph{Frontiers in Psychology, 17}, 1950309. \url{https://doi.org/10.3389/fpsyg.2026.1950309}
+\item Schooler, J. W. (2002). Re-representing consciousness: Dissociations between experience and meta-consciousness. \emph{Trends in Cognitive Sciences, 6}(8), 339--344. \url{https://doi.org/10.1016/S1364-6613(02)01949-6}
+\item Schultz, W., Dayan, P., \& Montague, P. R. (1997). A neural substrate of prediction and reward. \emph{Science, 275}(5306), 1593--1599. \url{https://doi.org/10.1126/science.275.5306.1593}
+\item Scoville, W. B., \& Milner, B. (1957). Loss of recent memory after bilateral hippocampal lesions. \emph{Journal of Neurology, Neurosurgery \& Psychiatry, 20}(1), 11--21. \url{https://doi.org/10.1136/jnnp.20.1.11}
+\item Seth, A. K., \& Tsakiris, M. (2018). Being a beast machine: The somatic basis of selfhood. \emph{Trends in Cognitive Sciences, 22}(11), 969--981. \url{https://doi.org/10.1016/j.tics.2018.08.008}
+\item Solms, M., \& Friston, K. (2018). How and why consciousness arises: Some considerations from physics and physiology. \emph{Journal of Consciousness Studies, 25}(5--6), 202--238. \url{https://discovery-pp.ucl.ac.uk/10057681/1/Friston_Paper.pdf}
+\item Squire, L. R., \& Dede, A. J. O. (2015). Conscious and unconscious memory systems. \emph{Cold Spring Harbor Perspectives in Biology, 7}(3), a021667. \url{https://doi.org/10.1101/cshperspect.a021667}
+\item Tononi, G. (2004). An information integration theory of consciousness. \emph{BMC Neuroscience, 5}, 42. \url{https://doi.org/10.1186/1471-2202-5-42}
+\item Vandekerckhove, M., Bulnes, L. C., \& Panksepp, J. (2014). The emergence of primary anoetic consciousness in episodic memory. \emph{Frontiers in Behavioral Neuroscience, 7}, 210. \url{https://doi.org/10.3389/fnbeh.2013.00210}
+\item van Mulukom, V. (2026). The experiential self-state as affective salience: A dual-self states framework for consciousness and self-transcendence. \emph{Neuroscience of Consciousness, 2026}(1), niag033. \url{https://doi.org/10.1093/nc/niag033}
+\item Verschoor, S. A., \& Hommel, B. (2017). Self-by-doing: The role of action for self-acquisition. \emph{Social Cognition, 35}(2), 127--145. \url{https://doi.org/10.1521/soco.2017.35.2.127}
+\item Voss, J. L., Baym, C. L., \& Paller, K. A. (2008). Accurate forced-choice recognition without awareness of memory retrieval. \emph{Learning \& Memory, 15}(6), 454--459. \url{https://doi.org/10.1101/lm.971208}
+\item Voss, J. L., \& Paller, K. A. (2010). What makes recognition without awareness appear to be elusive? Strategic factors that influence the accuracy of guesses. \emph{Learning \& Memory, 17}(9), 460--468. \url{https://doi.org/10.1101/lm.1896010}
+\item White, R. W. (1959). Motivation reconsidered: The concept of competence. \emph{Psychological Review, 66}(5), 297--333. \url{https://doi.org/10.1037/h0040934}
+\item Yoshimi, J. (2011). Phenomenology and connectionism. \emph{Frontiers in Psychology, 2}, 288. \url{https://doi.org/10.3389/fpsyg.2011.00288}
+\item Yu, F., Jiang, Q., Sun, X., \& Zhang, R. (2015). A new case of complete primary cerebellar agenesis: Clinical and imaging findings in a living patient. \emph{Brain, 138}(6), e353. \url{https://doi.org/10.1093/brain/awu239}
+\end{refs}
+
+\clearpage\appendix
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+
+\section{Scoring rules, version 4}\label{app:A}\setcounter{table}{0}
+
+Each criterion is scored 0 (absent), 1 (partial) or 2 (present).
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.070\linewidth}>{\raggedright\arraybackslash}p{0.200\linewidth}>{\raggedright\arraybackslash}p{0.120\linewidth}>{\raggedright\arraybackslash}p{0.520\linewidth}@{}}
+\caption{Criteria.}\label{tab:A1}\\
+\toprule
+\textbf{Code} & \textbf{Criterion} & \textbf{Condition} & \textbf{A score of 2 requires} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Code} & \textbf{Criterion} & \textbf{Condition} & \textbf{A score of 2 requires} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+S & Storage & C1 & The system's own past inputs change later responses across episodes \\
+P & Pattern & C1 & Repetition strengthens a stored response, or a single event is stored and later applied \\
+E & Emotion weight & C2 & One internal state that shifts many behaviours or memory. A reward signal alone is not enough \\
+T1 & Self-loop & C3 & Copying an action across channels, mirror self-recognition, a self-loop used for two or more goals, or a cross-channel loop with one purpose that re-adapts when changed \\
+T2 & Trigger variety & C4 & Triggers from different channels, or abstract cues, fire the same pattern \\
+T3 & Competing patterns & C4 & Flexible choice between patterns, for example after reversal or devaluation \\
+T4 & Inner triggers & C4 & Acting from stored patterns with no present cue \\
+Sig & Deliberate signal & Level & Learned, aimed at a receiver and changed when ignored \\
+Rec & Help aimed at past helpers & Level & Helping depends on who helped before \\
+\end{longtable}}
+
+\textbf{Verdict.} P = 0 gives a function. S = P = E = T1 = 2 together with T2 + T3 + T4 of at least 4 gives a zero point. Anything else is a patterned observer.
+
+\textbf{Level.} A zero point with Sig = 2 or Rec = 2 is at Level 2, and otherwise at Level 1. Within Level 2, a count M from 0 to 4 of further abilities (including helping others, planning ahead and combining signals) gives a low (0 to 1), middle (2 to 3) or high (4) band.
+
+\textbf{Unknowns.} An untested criterion (NT), or one tested only to level 1 (1?), is run once low and once high. Different verdicts make the result provisional.
+
+\textbf{External records.} Notes, transcripts or trails that are read again as input count as input and not as storage.
+
+\section{Verdicts for all 66 systems}\label{app:B}\setcounter{table}{0}
+
+Scores are listed in the order S\textperiodcentered{}P\textperiodcentered{}E\textperiodcentered{}T1\textperiodcentered{}T2\textperiodcentered{}T3\textperiodcentered{}T4. A dash means not tested.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.460\linewidth}>{\raggedright\arraybackslash}p{0.240\linewidth}>{\raggedright\arraybackslash}p{0.200\linewidth}@{}}
+\caption{Zero points (24, all firm).}\label{tab:B1}\\
+\toprule
+\textbf{System} & \textbf{Scores} & \textbf{Level of self} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{System} & \textbf{Scores} & \textbf{Level of self} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Human adult & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, high \\
+Human infant, 12 to 14 months & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1 & 2, low \\
+Human newborn & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}-- & 1 \\
+Chimpanzee & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, high \\
+Bottlenose dolphin & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1 & 2, high \\
+Dog & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, low \\
+Rat & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, middle \\
+Crows and jays & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, middle \\
+African grey parrot & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1 & 2, middle \\
+Lab mouse & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 1 (provisional) \\
+Asian elephant & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 1 (provisional) \\
+Cleaner wrasse & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1 & 1 (provisional) \\
+Zebrafish & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}2 & 1 \\
+Octopus & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1\textperiodcentered{}2\textperiodcentered{}2 & 1 \\
+Honeybee & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 1 (provisional) \\
+Bumblebee & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1 & 1 \\
+Fruit fly & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1 & 1 \\
+Split-brain patient & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, high \\
+Locked-in syndrome & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, high \\
+Severe amnesia (H.M.) & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1 & 2, high \\
+Deafblind from early childhood (Helen Keller) & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, high \\
+Blindsight (T.N.) & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, high \\
+Anton syndrome & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & 2, high \\
+Late-stage Alzheimer's disease & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1\textperiodcentered{}1 & 2, low \\
+\end{longtable}}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\linewidth}>{\raggedright\arraybackslash}p{0.240\linewidth}>{\raggedright\arraybackslash}p{0.260\linewidth}@{}}
+\caption{Provisional patterned observers (20). Each would become a zero point if the criteria in the last column were tested and scored 2.}\label{tab:B2}\\
+\toprule
+\textbf{System} & \textbf{Scores} & \textbf{Criteria to test} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{System} & \textbf{Scores} & \textbf{Criteria to test} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Vampire bat & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1?\textperiodcentered{}1\textperiodcentered{}2\textperiodcentered{}2 & T1 \\
+Domestic chicken & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1?\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & T1 \\
+Cuttlefish & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}1\textperiodcentered{}2\textperiodcentered{}2 & T1 \\
+Pigeon & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}1 & E \\
+Portia jumping spider & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}2 & E, T2 \\
+Poison frog and toad & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}1\textperiodcentered{}2\textperiodcentered{}2 & E, T1 \\
+Ant (single worker) & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}1?\textperiodcentered{}2\textperiodcentered{}1\textperiodcentered{}1 & E, T1 \\
+Great tit & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}-- & E, T2, T4 \\
+Archerfish & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}1\textperiodcentered{}--\textperiodcentered{}-- & E, T3, T4 \\
+Red-footed tortoise & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}1?\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}1 & E, T1, T3 \\
+Crayfish & 2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}1\textperiodcentered{}-- & T1, T2, T4 \\
+\emph{C. elegans} & 2\textperiodcentered{}2\textperiodcentered{}1?\textperiodcentered{}--\textperiodcentered{}1\textperiodcentered{}1\textperiodcentered{}-- & E, T1, T4 \\
+Bearded dragon & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}-- & E, T2, T3, T4 \\
+Anole lizard & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}-- & E, T1, T2, T4 \\
+Grouper and coral trout & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}2\textperiodcentered{}-- & E, T1, T2, T4 \\
+Hermit crab & 2\textperiodcentered{}2\textperiodcentered{}1?\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}1\textperiodcentered{}-- & E, T1, T2, T4 \\
+Child born without most of the cortex & 2\textperiodcentered{}1?\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}1\textperiodcentered{}--\textperiodcentered{}-- & P, T1, T3, T4 \\
+Lemon shark & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}1?\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}-- & E, T1 to T4 \\
+Box jellyfish & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}1?\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}-- & E, T1 to T4 \\
+Human fetus, third trimester & 2\textperiodcentered{}1?\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}-- & P, E, T1 to T4 \\
+\end{longtable}}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.420\linewidth}>{\raggedright\arraybackslash}p{0.240\linewidth}>{\raggedright\arraybackslash}p{0.260\linewidth}@{}}
+\caption{Firm patterned observers (15) and functions (7).}\label{tab:B3}\\
+\toprule
+\textbf{System} & \textbf{Scores} & \textbf{Verdict} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{System} & \textbf{Scores} & \textbf{Verdict} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sea slug (\emph{Aplysia}) & 2\textperiodcentered{}2\textperiodcentered{}1\textperiodcentered{}1\textperiodcentered{}1\textperiodcentered{}0\textperiodcentered{}0 & Patterned observer \\
+Planarian flatworm & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}--\textperiodcentered{}1\textperiodcentered{}--\textperiodcentered{}0 & Patterned observer \\
+Starlet sea anemone & 2\textperiodcentered{}2\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Patterned observer \\
+Tardigrade & 1?\textperiodcentered{}1?\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Patterned observer \\
+Slime mould & 2\textperiodcentered{}1\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}--\textperiodcentered{}1\textperiodcentered{}1 & Patterned observer \\
+Plant (Mimosa, pea) & 2\textperiodcentered{}1\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}--\textperiodcentered{}0 & Patterned observer \\
+Ant colony as a whole & 2\textperiodcentered{}2\textperiodcentered{}--\textperiodcentered{}0\textperiodcentered{}1\textperiodcentered{}1\textperiodcentered{}0 & Patterned observer \\
+Isolated spinal cord (rat) & 2\textperiodcentered{}2\textperiodcentered{}0\textperiodcentered{}1\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Patterned observer \\
+Knee-jerk circuit & 2\textperiodcentered{}2\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Patterned observer \\
+Heart's own nerve network & 2\textperiodcentered{}1\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Patterned observer \\
+Cultured neurons playing Pong & 2\textperiodcentered{}2\textperiodcentered{}0\textperiodcentered{}1\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Patterned observer \\
+Brain organoid on a chip & 2\textperiodcentered{}1?\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Patterned observer \\
+AI model that learns from its own use & 2\textperiodcentered{}2\textperiodcentered{}0\textperiodcentered{}1\textperiodcentered{}2\textperiodcentered{}1\textperiodcentered{}1 & Patterned observer \\
+Robot with a learned world model & 2\textperiodcentered{}2\textperiodcentered{}0\textperiodcentered{}2\textperiodcentered{}1\textperiodcentered{}1\textperiodcentered{}2 & Patterned observer \\
+Robot that also learns by watching people & 2\textperiodcentered{}2\textperiodcentered{}0\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2\textperiodcentered{}2 & Patterned observer \\
+Bacterial biofilm & 2\textperiodcentered{}--\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Function (provisional) \\
+Sponge & 1\textperiodcentered{}--\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Function (provisional) \\
+Bacterium (\emph{E. coli}) & 1\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}1\textperiodcentered{}0 & Function \\
+Thermostat & 1\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Function \\
+Chatbot with frozen weights & 0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Function \\
+AI agent with saved notes & 0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Function \\
+Robot swarm (Kilobots) & 0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0\textperiodcentered{}0 & Function \\
+\end{longtable}}
+
+\section{Glossary}\label{app:C}\setcounter{table}{0}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.220\linewidth}>{\raggedright\arraybackslash}p{0.720\linewidth}@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning in this paper} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Term} & \textbf{Meaning in this paper} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Dot & One observation at the smallest unit of time \\
+Thread & The path of a system's states through time, joined by memory \\
+Pattern & A stored stretch of the thread, strengthened by recurrence or recall \\
+Observation point & Any point that observes \\
+Zero point & The present state of the thread in a system that meets all four conditions \\
+Recall wiring & The web linking triggers to stored patterns \\
+Action weight & Which move a pattern makes, and how strongly it pulls \\
+Emotion weight & How far a pattern spreads through the whole system \\
+Control & The match between expectation and observation \\
+Real and felt ownership & How far the outcome depends on the system, and how far the system takes it to \\
+Home channel & The nested rings of control around the thread \\
+Self band & The range a system treats as itself at a given moment \\
+Brightness & How conscious the system is at a given moment \\
+Level of self & How deep a system's control over itself goes \\
+Patterned observer & A system that learns patterns without meeting all four conditions \\
+Function & A system that stores no patterns of its own \\
+\end{longtable}}
+
+\end{document}
