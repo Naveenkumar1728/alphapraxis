@@ -13,7 +13,7 @@ Alphapraxis is a hypothesis about consciousness. It names four conditions that a
 | `scoring/rules-v4-frozen/` | The rules as frozen before the machine list and the hold-out test, with SHA-256 hashes |
 | `scoring/holdout/` | The 24-system test: accepted statuses written and hashed before scoring, and the results |
 | `simulation/` | The simulation (Figure 6), the diagrams (Figures 1 to 5 and 7) and the printed checks |
-| `paper/` | LaTeX source and PDF (draft) |
+| `paper/` | LaTeX source and PDF |
 | `demo/` | Interactive demo and video (to come) |
 
 ## Run it
