@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consciousness Thread Demo</title>
+<meta name="claude:search" content="An interactive 3D model of a theory of consciousness drawn as a glowing thread: observations as dots, memory joining them, emotion bending them into learned patterns. A tabbed lab covers sleep and dreams, levels of self, recall wiring, a glow threshold and scored systems; a Life mode shows one invented human life from birth to 80 inside a crowded star field of triggers, in 3D or cut in half. Dark star-chart look with a gold thread.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, explanatory, a lab instrument at night
+   IDEA: a star chart / orrery plate tracing one mind's path
+   PICTURE: a 3D state space with the gold thread, its head the zero point
+   COLOUR and TYPE: deep ink ground both themes, gold thread, one colour per emotion pattern; Manrope
+   LAYOUT: picture first and large, panel beside on wide, below on narrow, toolbar under the picture */
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a33;--ink:#eef1fb;--mute:#9aa5c8;--gold:#ffc857;--teal:#3ddbd9;--red:#ff5c6c;--line:#253058}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button[aria-pressed=true],.pat[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.left{display:flex;flex-direction:column;gap:10px;position:sticky;top:12px}
+.fig{position:relative;min-height:440px;height:min(80vh,640px);flex:none;background:radial-gradient(ellipse at 50% 40%,#16204a 0%,var(--bg) 70%);border-radius:14px;overflow:hidden;cursor:grab;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.tools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.tools label{display:flex;align-items:center;gap:8px;min-height:44px}
+input[type=range]{width:110px;accent-color:var(--gold)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.card{background:var(--panel);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.card[hidden]{display:none}
+.step{color:var(--gold);font-weight:600;font-size:14px}
+.card h2{margin:0;font-size:22px;line-height:1.15}
+.card p{margin:0;color:#d6dbef}
+.term{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.term b{color:var(--teal);font-weight:600}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#1a2448;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--gold)}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{min-width:44px;padding:0}
+.dots button[aria-current=true]{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.pats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pat{padding:0 8px;font-size:14px;border-left:5px solid var(--c)}
+.pat[aria-pressed=true]{border-left-color:var(--c)}
+.pi{display:flex;gap:6px;align-items:center}.pi .pat{flex:1}
+.ctrl2{display:flex;flex-wrap:wrap;gap:8px}
+#spike:not(:disabled){border-color:var(--red);color:#ffd0d5}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--mute)}
+.readout{font-size:14px;background:#0e1530;border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.readout b{color:var(--ink)}
+.explain{font-size:14px;background:#0e1530;border-radius:10px;padding:12px;display:grid;gap:4px}
+.explain b{color:var(--ink)}
+.status{font-size:14px;color:var(--gold);min-height:1.5em}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.left{position:static}.fig{min-height:360px;height:60vh}}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.top h1{font-size:clamp(26px,3.2vw,38px);margin:0 0 4px}
+.top .sub{margin:0;font-size:15px}
+.tabs{margin:0}
+.tabs .tour{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.band{padding:clamp(14px,2vw,24px) max(3vw,16px)}
+.stage{--h:min(calc(100vh - 196px),680px)}
+.fig{height:var(--h);min-height:400px}
+.card.lab{height:calc(var(--h) + 54px);min-height:454px;padding:0;gap:0;overflow:hidden}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;padding:12px 12px 10px;border-bottom:1px solid var(--line)}
+.ptabs button{min-height:36px;font-size:13px;padding:0 10px}
+.ptabs button[aria-pressed=true]{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+#labStatus{padding:8px 14px 0;font-size:13px;min-height:3.2em}
+.panes{flex:1;overflow:auto;padding:6px 14px 14px}
+.pane{display:flex;flex-direction:column;gap:10px}.pane[hidden]{display:none}
+.pane h3{margin:8px 0 0;font-size:15px;color:var(--ink)}.pane h3 small{color:var(--mute);font-weight:400;font-size:12px;margin-left:6px}
+.pane .status{min-height:0}
+.hint{font-size:13px;color:var(--mute);margin:0}
+details summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center}
+details[open]{display:flex;flex-direction:column;gap:6px}
+#apply.main{border-color:var(--gold)}
+select#sysSel{font:600 15px Manrope,sans-serif;min-height:44px;background:#1a2448;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 8px;max-width:100%}
+.hud{position:absolute;top:10px;left:10px;max-width:min(44%,300px);font-size:12px;line-height:1.4;background:rgba(8,12,28,.72);border:1px solid rgba(154,165,200,.25);border-radius:10px;padding:8px 10px;pointer-events:none;display:grid;gap:1px;color:var(--mute)}
+.hud b{color:var(--ink);font-weight:600}.hud:empty{display:none}
+.cap{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(88%,980px);background:rgba(8,12,28,.86);border:1px solid rgba(255,200,87,.35);border-radius:12px;padding:12px 18px;font-size:clamp(15px,1.7vw,20px);line-height:1.4;text-align:center;color:#eef1fb;pointer-events:none}
+.cap.title{top:50%;bottom:auto;transform:translate(-50%,-50%);font-size:clamp(18px,2.2vw,26px);padding:26px 30px}
+.cap.title b{display:block;font-size:clamp(28px,4vw,48px);color:var(--gold);margin-bottom:8px}
+.cap .n{display:block;font-size:12px;color:var(--gold);margin-bottom:4px;letter-spacing:.02em}
+body.touring .card,body.touring .tools{display:none}
+body.touring .stage{grid-template-columns:minmax(0,1fr)}
+body.rec .band>*:not(.stage){display:none}body.rec .band{padding:0;max-width:none}body.rec .stage{display:block}body.rec .fig{height:100vh;border-radius:0}body.rec .left{position:static}
+.legendbox{margin-top:10px}
+@media(max-width:760px){.stage{--h:56vh}.card.lab{height:auto;max-height:none;overflow:visible}.panes{overflow:visible}}
+.dive{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:4px 18px 4px 14px;text-align:left;line-height:1.15;color:#fff;border:2px solid transparent;border-radius:14px;background:linear-gradient(100deg,#2a1d5e,#17315f 55%,#4a1f45) padding-box,linear-gradient(100deg,#ffc857,#3ddbd9,#b18cff,#ff5c6c,#ffc857) border-box;background-size:auto,300% 100%;box-shadow:0 0 22px rgba(177,140,255,.45)}
+.dive small{display:block;font-weight:500;font-size:12px;color:#d5dbf5;margin-top:3px}
+.dive svg{color:var(--gold);flex:none}.dive circle{fill:#fff;filter:drop-shadow(0 0 5px #ffc857)}
+.dive:hover{border-color:transparent;box-shadow:0 0 34px rgba(255,200,87,.6)}
+.tabs .dive[aria-pressed=true]{background:linear-gradient(100deg,#4b34a0,#1f5a8c 55%,#8a3270) padding-box,linear-gradient(100deg,#ffc857,#3ddbd9,#b18cff,#ff5c6c,#ffc857) border-box;color:#fff;border-color:transparent}
+@media(prefers-reduced-motion:no-preference){.dive{animation:divebd 6s linear infinite}.dive path{stroke-dasharray:100;animation:divedr 5s ease-in-out infinite}@keyframes divebd{to{background-position:0 0,300% 0}}@keyframes divedr{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}}
+.tabs{align-items:center}
+.tools .seg{gap:0}.tools .seg button{border-radius:0}.tools .seg button:first-child{border-radius:10px 0 0 10px}.tools .seg button:last-child{border-radius:0 10px 10px 0}
+.tourbar{display:none;align-items:center;gap:8px;flex-wrap:wrap}body.touring .tourbar{display:flex}body.rec .tourbar{display:none!important}
+.tourbar .nx{background:var(--gold);color:#1a1400;border-color:var(--gold);min-width:96px}
+.tourbar .pg{flex:1;min-width:140px;font-size:13px;color:var(--mute)}.tourbar .pg i{display:block;height:4px;border-radius:2px;background:#253058;margin-top:5px;overflow:hidden}.tourbar .pg i b{display:block;height:100%;width:0;background:var(--gold)}
+.tools button{font-size:14px;padding:0 11px}.tools input[type=range]{width:clamp(64px,6.2vw,110px)}
+@media(min-width:900px){.top{flex-wrap:nowrap;align-items:center}.top .sub{font-size:14px;line-height:1.4}.tabs{flex-wrap:nowrap;flex:none}.band{max-width:1560px}.tools .seg{flex-wrap:nowrap}.tools{flex-wrap:nowrap;gap:6px 10px;font-size:13px;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="band">
+<header class="top">
+  <div>
+    <h1>The consciousness thread</h1>
+    <p class="sub">Alphapraxis, a hypothesis about consciousness by Naveen kumar Palani. Each observation is a dot, memory joins the dots into a thread, and emotion bends it into learned patterns. Drag to turn the picture, right-drag to move it, scroll to zoom.</p>
+  </div>
+  <div class="tabs" role="group" aria-label="Mode">
+    <button id="tabStory" aria-pressed="false">Story</button>
+    <button id="tabLab" aria-pressed="true">Lab</button>
+    <button id="tourBtn" class="tour">Watch the tour</button>
+    <button id="tabLife" class="dive" aria-pressed="false"><svg viewBox="0 0 64 26" width="64" height="26" aria-hidden="true"><path d="M2 14c5-11 9 9 13 0s2-9 6-3 1 12 6 5 1-13 6-6 2 11 6 5 0-10 5-4 2 8 6 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" pathLength="100"/><circle cx="57" cy="13" r="3.6"/></svg><span>Dive into a whole life<small>birth to age 80</small></span></button>
+  </div>
+</header>
+<div class="stage">
+  <div class="left">
+    <div class="fig" id="fig"><canvas id="cv"></canvas><div class="hud" id="readout"></div><div class="cap" id="cap" hidden></div></div>
+    <div class="tourbar" id="tourBar" role="group" aria-label="Tour controls">
+      <button id="trBack">Back</button><button id="trPause">Pause</button><button id="trNext" class="nx">Next</button>
+      <div class="pg"><span id="trPos"></span><i><b id="trFill"></b></i></div>
+      <button id="trLife">Skip to the life</button><button id="trStop">Stop</button>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="What dragging does"><button id="tlRot" aria-pressed="true">Rotate</button><button id="tlMove" aria-pressed="false">Move</button></div>
+      <button id="stdView">Standard view</button>
+      <label><input type="checkbox" id="axes" checked> Axes</label>
+      <label>Speed <input type="range" id="speed" min="0.1" max="2" step="0.05" value="0.5"> <span id="speedOut">0.5×</span></label>
+      <label>Zoom <input type="range" id="zoom" min="1" max="12" step="0.1" value="1"> <span id="zoomOut">1×</span></label>
+      <button id="play">Pause</button>
+    </div>
+  </div>
+  <div class="card" id="storyCard" aria-live="polite" hidden>
+    <div class="step" id="stepLabel"></div>
+    <h2 id="title"></h2>
+    <p id="body"></p>
+    <div class="term" id="term"></div>
+    <div class="ctrl">
+      <button id="prev" aria-label="Previous scene">Back</button>
+      <button id="next" aria-label="Next scene">Next</button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="card lab" id="lifeCard" hidden>
+    <div class="panes" style="padding-top:14px">
+    <section class="pane">
+      <h3>A whole life <small>invented, compressed, not data</small></h3>
+      <p class="hint">One sample human from birth to age 80, ending in the 60 to 80 range of Level 2. Every stretch of the thread is a pattern being applied. The crowded stars are triggers from the world, the body and the inner mind. Every completed pattern keeps thin white lines, like needles, to the triggers that fired it. The zero point flows slowly through the life. Scroll to zoom in on any part, and use Move (or right-drag) to slide along the thread.</p>
+      <div class="seg" role="group" aria-label="Life view">
+        <button id="lvWhole" aria-pressed="true">Whole channel (3D)</button>
+        <button id="lvCut" aria-pressed="false">Cut in half (side view)</button>
+      </div>
+      <label class="chk">Age <input type="range" id="ageSl" min="0" max="80" step="0.1" value="1.6" style="width:200px"> </label>
+      <div class="ctrl2"><button id="lifePlay">Pause the life</button><button id="lifeRestart">Start again</button></div>
+      <label class="chk"><input type="checkbox" id="lfStars" checked> Triggers (star clusters)</label>
+      <label class="chk"><input type="checkbox" id="lfLinks" checked> Needles (thin lines from each completed pattern to its triggers)</label>
+      <label class="chk"><input type="checkbox" id="lfChaos" checked> Red glow where the thread is outside the self band (chaos)</label>
+      <label class="chk"><input type="checkbox" id="lfAhead" checked> Show the life still ahead (faint)</label>
+      <label class="chk"><input type="checkbox" id="lfFollow"> Follow the zero point (zoomed in)</label>
+      <h3>Moments in this life</h3>
+      <div class="ctrl2" id="lifeEv"></div>
+      <p class="hint">How to read it: inside the gold sleeve = control, outside = chaos. The sleeve always stays centred on the axis. It never follows the zero point; it only shrinks and expands. When life gets too hard it shrinks until the thread no longer fits, and a shock breaks straight through it. Thicker, tighter loops = higher action weight; a wider coloured ring and more links at the zero point = higher emotion weight, spreading further through the rings. The dashed line is recall: a trigger wired back to the last use of the same pattern, which is altered and stored back each time.</p>
+    </section>
+    </div>
+  </div>
+  <div class="card lab" id="labCard">
+    <div class="ptabs" role="tablist" aria-label="Lab sections">
+      <button data-p="thread" aria-pressed="true">Thread</button>
+      <button data-p="states" aria-pressed="false">Sleep and dreams</button>
+      <button data-p="self" aria-pressed="false">Self</button>
+      <button data-p="wiring" aria-pressed="false">Wiring</button>
+      <button data-p="systems" aria-pressed="false">Systems</button>
+      <button data-p="feel" aria-pressed="false">Feeling and brain</button>
+      <button data-p="key" aria-pressed="false">Key</button>
+    </div>
+    <div class="status" id="labStatus" aria-live="polite"></div>
+    <div class="panes">
+    <section class="pane" data-p="thread">
+      <div class="seg" role="group" aria-label="Memory">
+        <button id="memOff" aria-pressed="false">Memory off</button>
+        <button id="memOn" aria-pressed="true">Memory on</button>
+      </div>
+      <h3>Emotional history <small>tick to show, tap a name to pick</small></h3>
+      <div class="pats" id="pats"></div>
+      <div class="seg" role="group" aria-label="Pattern style">
+        <button id="kNoodle" aria-pressed="true">Human: intricate noodle</button>
+        <button id="kArc" aria-pressed="false">Animal: simple arc</button>
+      </div>
+      <div class="ctrl2">
+        <button id="apply" class="main">Apply once</button>
+        <button id="apply10">Apply 10 times</button>
+        <button id="spike" disabled>Sudden spike</button>
+        <button id="calm">Calm stretch</button>
+      </div>
+      <div class="status" id="result" aria-live="polite"></div>
+      <h3>Two dials for the picked pattern <small>#72</small></h3>
+      <label class="chk">Action <input type="range" id="actW" min="0" max="1" step="0.05" value="0.7"> <span id="actOut">0.70</span></label>
+      <label class="chk">Emotion (spread) <input type="range" id="emoW" min="0" max="1" step="0.05" value="0.7"> <span id="emoOut">0.70</span></label>
+      <div class="ctrl2">
+        <button class="dp" data-a="0.9" data-e="0.1">Familiar drive</button>
+        <button class="dp" data-a="0.1" data-e="0.95">Grief while still</button>
+        <button class="dp" data-a="0.95" data-e="0.95">Fleeing a fire</button>
+        <button class="dp" data-a="0.1" data-e="0.1">Boredom</button>
+      </div>
+      <div class="explain" id="explain"></div>
+      <details><summary>More options</summary>
+        <label class="chk"><input type="checkbox" id="pipesOn" checked> Show the home channel rings and self band</label>
+        <label class="chk"><input type="checkbox" id="always"> Patterns apply every moment, quietly</label>
+        <label class="chk">Repetitions a pattern needs <input type="range" id="reps" min="2" max="30" step="1" value="10"> <span id="repsOut">10</span></label>
+        <button id="resetLearn">Reset learning</button>
+      </details>
+    </section>
+    <section class="pane" data-p="states" hidden>
+      <div class="seg" role="group" aria-label="State">
+        <button id="stAwake" aria-pressed="true">Awake</button>
+        <button id="stLucid" aria-pressed="false">Lucid dream (game)</button>
+        <button id="stDream" aria-pressed="false">Normal dream (movie)</button>
+        <button id="stSleep" aria-pressed="false">Deep sleep</button>
+        <button id="stHypo" aria-pressed="false">Deep cooling (glow paused)</button>
+      </div>
+      <div class="ctrl2"><button id="shock" disabled>Pattern shock (fear wakes you)</button><button id="nameBtn">Call their name</button></div>
+      <h3>Anaesthesia <small>state dims the glow</small></h3>
+      <label class="chk">Sharpness of observation <input type="range" id="sharp" min="0.1" max="1" step="0.05" value="1"> <span id="sharpOut">100%</span></label>
+      <p class="hint">Glow scale: awake 3, lucid 2.5, normal dream 2, deep sleep 1. In deep surgical cooling it pauses; it is out for good only when the stored thread and the ability to restart are both lost.</p>
+    </section>
+    <section class="pane" data-p="self" hidden>
+      <h3>Levels of self</h3>
+      <div class="seg" role="group" aria-label="Level of self">
+        <button class="lv" data-l="none" aria-pressed="true">Free</button>
+        <button class="lv" data-l="l1" aria-pressed="false">Level 1 infant</button>
+        <button class="lv" data-l="l2a" aria-pressed="false">Early Level 2</button>
+        <button class="lv" data-l="l2m" aria-pressed="false">Middle of Level 2</button>
+        <button class="lv" data-l="l2t" aria-pressed="false">Top of Level 2</button>
+        <button class="lv" data-l="l3" aria-pressed="false">Level 3</button>
+      </div>
+      <div class="ctrl2">
+        <button id="touch">Carer's touch</button>
+        <button id="mama">"Mama" reward</button>
+        <button id="win">Win in chaos (self band)</button>
+      </div>
+      <div class="status" id="lvStatus" aria-live="polite"></div>
+      <h3>Pattern cube: arcs and noodles <small>16 Dec</small></h3>
+      <label class="chk"><input type="checkbox" id="cubeOn"> Show the cube (action, emotion, time)</label>
+      <label class="chk">Practice <input type="range" id="prac" min="0" max="10" step="1" value="0"> <span id="pracOut">0</span></label>
+      <div class="ctrl2"><button id="pracBtn">Practise once (applies the pattern)</button></div>
+      <div class="status" id="cubeStatus" aria-live="polite"></div>
+    </section>
+    <section class="pane" data-p="wiring" hidden>
+      <h3>Recall wiring</h3>
+      <label class="chk"><input type="checkbox" id="wireOn"> Show the recall wiring at the zero point</label>
+      <div class="ctrl2">
+        <button id="sparkBtn" disabled>Spark a point</button>
+        <button id="autoSpark" aria-pressed="false" disabled>Auto sparks: off</button>
+        <button id="wireLearn" disabled>Wire a new point</button>
+      </div>
+      <div class="status" id="wireStatus" aria-live="polite"></div>
+      <h3>One-shot fear <small>#74</small></h3>
+      <div class="ctrl2">
+        <button id="fearNew">One terrifying event</button>
+        <button id="fearTrig" disabled>Exact trigger appears</button>
+      </div>
+      <div class="status" id="fearStatus" aria-live="polite"></div>
+      <h3>Glow threshold <small>structure dims the glow</small></h3>
+      <label class="chk">Wiring complexity <input type="range" id="wiring" min="0" max="6" step="1" value="6"> <span id="wiringOut">6 of 6</span></label>
+      <div class="status" id="thrStatus" aria-live="polite"></div>
+    </section>
+    <section class="pane" data-p="systems" hidden>
+      <h3>Scoring matrix v4d <small>66 systems: 24 zero points, 35 patterned observers, 7 functions</small></h3>
+      <label class="chk">System <select id="sysSel"></select></label>
+      <div class="explain" id="sysInfo">Pick a system to set the demo to its matrix scores: wiring, emotion gate, level of self and pattern style.</div>
+    </section>
+    <section class="pane" data-p="feel" hidden>
+      <h3>Why it feels like something <small>#84 to #87</small></h3>
+      <label class="chk"><input type="checkbox" id="feelOn"> Two people seeing the same red</label>
+      <div class="ctrl2"><button id="redBtn">Show red</button><button id="missBtn">Expected data missing</button></div>
+      <div class="status" id="feelStatus" aria-live="polite"></div>
+      <h3>Brain map <small>#88 to #95, schematic</small></h3>
+      <label class="chk"><input type="checkbox" id="brainOn"> Light each brain area as its part of the thread acts</label>
+      <div class="status" id="brainStatus" aria-live="polite"></div>
+    </section>
+    <section class="pane" data-p="key" hidden>
+      <div class="legend" id="legend"></div>
+      <p class="note">In the lab the x axis is time (past to the left, future to the right); the other two axes stand in for the many dimensions of action and emotion. Scenarios are illustrative examples, not data.</p>
+    </section>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const SYSTEMS=[{"id":"human","n":"Human adult","g":"Mammal (human)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[6,6],"E":2,"M":4,"a":"Zero point, Level 2, 70-80 everyday"},{"id":"infant12","n":"Human infant, 12-14 months","g":"Mammal (human)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (low)","w":[5,5],"E":2,"M":1,"a":"Level 2 starts at first deliberate 'mama'"},{"id":"newborn","n":"Human newborn (first weeks)","g":"Mammal (human)","v":"Zero point","firm":true,"hi":"Zero point","open":["T4"],"lv":"Level 1","w":[4,6],"E":2,"M":0,"a":"Conscious, Level 1 (6-7 Dec)"},{"id":"fetus","n":"Human fetus, third trimester","g":"Mammal (human)","v":"Patterned observer","firm":false,"hi":"Zero point","open":["P","E","T1","T2","T3","T4"],"lv":"(if zero point) Level 1","w":[0,6],"E":"NT","M":0,"a":"Level 1 starts at the first stored dot"},{"id":"chimp","n":"Chimpanzee","g":"Mammal","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[6,6],"E":2,"M":4,"a":"(old Claude guess: Level 2 approaching 3)"},{"id":"dolphin","n":"Bottlenose dolphin","g":"Mammal","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[5,5],"E":2,"M":4,"a":""},{"id":"dog","n":"Dog","g":"Mammal","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (low)","w":[6,6],"E":2,"M":1,"a":"Zero point, early Level 2 (11 Dec)"},{"id":"rat","n":"Rat","g":"Mammal","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (middle)","w":[6,6],"E":2,"M":2,"a":"Zero point, Level 2, 35-45 (12 Dec)"},{"id":"vampbat","n":"Vampire bat","g":"Mammal","v":"Patterned observer","firm":false,"hi":"Zero point","open":["T1"],"lv":"(if zero point) Level 2 (low)","w":[5,5],"E":2,"M":1,"a":"Zero point, Level 2, 35-45 (12 Dec)"},{"id":"corvid","n":"Crows and jays (corvids)","g":"Bird","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (middle)","w":[6,6],"E":2,"M":3,"a":"Zero point, Level 2, 40-50 (11 Dec)"},{"id":"parrot","n":"African grey parrot","g":"Bird","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (middle)","w":[5,5],"E":2,"M":3,"a":"Zero point, Level 2, 45-55 (up to 60), slightly above crow (17 Dec, #75/#78)"},{"id":"dragon","n":"Bearded dragon","g":"Reptile","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T2","T3","T4"],"lv":"(if zero point) Level 1","w":[0,6],"E":"NT","M":0,"a":"Zero point, late Level 1 (11 Dec, provisional)"},{"id":"tortoise","n":"Red-footed tortoise","g":"Reptile","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1","T3"],"lv":"(if zero point) Level 1","w":[3,5],"E":"NT","M":0,"a":""},{"id":"frog","n":"Poison frog / toad","g":"Amphibian","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1"],"lv":"(if zero point) Level 1","w":[5,5],"E":"NT","M":0,"a":"Parked (#61)"},{"id":"wrasse","n":"Cleaner wrasse","g":"Fish","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 1 (provisional; Level 2 (low) if Sig or Rec test passes)","w":[5,5],"E":2,"M":1,"a":"Zero point; adults upper Level 1, juveniles lower (18 Dec, #80)"},{"id":"archer","n":"Archerfish","g":"Fish","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T3","T4"],"lv":"(if zero point) Level 1","w":[1,5],"E":"NT","M":0,"a":""},{"id":"grouper","n":"Grouper and coral trout","g":"Fish","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1","T2","T4"],"lv":"(if zero point) Level 2 (low)","w":[2,6],"E":"NT","M":1,"a":""},{"id":"octopus","n":"Octopus","g":"Mollusc","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 1","w":[5,5],"E":2,"M":0,"a":"Zero point, Level 1 (19 Dec, #81)"},{"id":"cuttle","n":"Cuttlefish","g":"Mollusc","v":"Patterned observer","firm":false,"hi":"Zero point","open":["T1"],"lv":"(if zero point) Level 1","w":[5,5],"E":2,"M":0,"a":""},{"id":"hermit","n":"Hermit crab","g":"Crustacean","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1","T2","T4"],"lv":"(if zero point) Level 1","w":[1,5],"E":"1?","M":0,"a":""},{"id":"crayfish","n":"Crayfish","g":"Crustacean","v":"Patterned observer","firm":false,"hi":"Zero point","open":["T1","T2","T4"],"lv":"(if zero point) Level 1","w":[1,5],"E":2,"M":0,"a":""},{"id":"bumble","n":"Bumblebee","g":"Insect","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 1","w":[5,5],"E":2,"M":0,"a":"Zero point, Level 1 (19 Dec, #82)"},{"id":"honeybee","n":"Honeybee","g":"Insect","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 1 (provisional; Level 2 (low) if Sig or Rec test passes)","w":[6,6],"E":2,"M":1,"a":""},{"id":"fly","n":"Fruit fly","g":"Insect","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 1","w":[5,5],"E":2,"M":0,"a":""},{"id":"portia","n":"Portia jumping spider","g":"Arachnid","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T2"],"lv":"(if zero point) Level 1","w":[4,6],"E":"NT","M":0,"a":""},{"id":"aplysia","n":"Sea slug (Aplysia)","g":"Mollusc","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[1,1],"E":1,"M":0,"a":""},{"id":"worm","n":"C. elegans worm","g":"Nematode","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1","T4"],"lv":"(if zero point) Level 1","w":[2,4],"E":"1?","M":0,"a":""},{"id":"jelly","n":"Box jellyfish","g":"Cnidarian","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1","T2","T3","T4"],"lv":"(if zero point) Level 1","w":[0,6],"E":"NT","M":0,"a":""},{"id":"physarum","n":"Slime mould (Physarum)","g":"Protist","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":["T2"],"lv":"","w":[2,4],"E":0,"M":0,"a":""},{"id":"plant","n":"Plant (Mimosa, pea)","g":"Plant","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":["T3"],"lv":"","w":[0,2],"E":0,"M":0,"a":""},{"id":"ecoli","n":"Bacterium (E. coli)","g":"Bacterium","v":"Function","firm":true,"hi":"Function","open":[],"lv":"","w":[1,1],"E":0,"M":0,"a":"Conscious, Level 1 (6 Dec); later 'a bacterium cannot do this' (11 Dec)"},{"id":"bsub","n":"Bacterial biofilm (B. subtilis)","g":"Bacterium","v":"Function","firm":false,"hi":"Patterned observer","open":["P"],"lv":"","w":[0,0],"E":0,"M":0,"a":""},{"id":"spinal","n":"Isolated spinal cord (rat)","g":"Body part","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":"Trained spinal reflex = pattern, not conscious (10 Dec)"},{"id":"knee","n":"Knee-jerk circuit","g":"Body part","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":"Patterned observer (11 Dec)"},{"id":"heart","n":"Heart's own nerve network","g":"Body part","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":"Patterned observer (11 Dec)"},{"id":"thermo","n":"Thermostat","g":"Machine","v":"Function","firm":true,"hi":"Function","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":"Function (no storage)"},{"id":"llm","n":"AI chatbot (frozen model, with or without saved notes)","g":"Machine","v":"Function","firm":true,"hi":"Function","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":"(draft prediction: a pure predictor never forms a stable self band)"},{"id":"llmlearn","n":"AI model that keeps learning from its own use","g":"Machine","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[4,4],"E":0,"M":0,"a":""},{"id":"robot","n":"Robot with a learned world model (DayDreamer-type)","g":"Machine","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[4,4],"E":0,"M":0,"a":""},{"id":"robotplus","n":"Robot that also learns by watching people and plans over several goals","g":"Machine","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[6,6],"E":0,"M":1,"a":""},{"id":"dish","n":"Brain cells in a dish playing Pong (DishBrain)","g":"Machine/biological","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":""},{"id":"splitbrain","n":"Split-brain patient","g":"Human (clinical)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[6,6],"E":2,"M":4,"a":"(not yet discussed)"},{"id":"lockedin","n":"Locked-in syndrome","g":"Human (clinical)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[6,6],"E":2,"M":4,"a":"Conscious (6 Dec)"},{"id":"hm","n":"Severe amnesia (patient H.M.)","g":"Human (clinical)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[5,5],"E":2,"M":4,"a":"Amnesia cuts only the newest part (8 Dec)"},{"id":"keller","n":"Deafblind from infancy (Helen Keller)","g":"Human (clinical)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[6,6],"E":2,"M":4,"a":"Conscious, wiring barely drops (11 Dec)"},{"id":"hydran","n":"Child born without cortex (hydranencephaly)","g":"Human (clinical)","v":"Patterned observer","firm":false,"hi":"Zero point","open":["P","T1","T3","T4"],"lv":"(if zero point) Level 2 (low)","w":[1,5],"E":2,"M":0,"a":"Provisional; theory predicts dim zero point, Level 1 (hybrid: thalamus/cortex remnants + brainstem form a small dim loop) (20 Dec, #99)"},{"id":"zebrafish","n":"Zebrafish","g":"Fish","v":"Zero point","firm":true,"hi":"Zero point","open":["T2"],"lv":"Level 1","w":[4,6],"E":2,"M":0,"a":""},{"id":"shark","n":"Lemon shark","g":"Fish (cartilaginous)","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1","T2","T3","T4"],"lv":"(if zero point) Level 1","w":[0,6],"E":"NT","M":0,"a":""},{"id":"mouse","n":"Lab mouse","g":"Mammal","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 1 (provisional; Level 2 (low) if Sig or Rec test passes)","w":[6,6],"E":2,"M":1,"a":""},{"id":"elephant","n":"Asian elephant","g":"Mammal","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 1 (provisional; Level 2 (middle) if Sig or Rec test passes)","w":[6,6],"E":2,"M":2,"a":""},{"id":"greattit","n":"Great tit","g":"Bird","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T2","T4"],"lv":"(if zero point) Level 2 (low)","w":[2,6],"E":"NT","M":1,"a":""},{"id":"pigeon","n":"Pigeon","g":"Bird","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E"],"lv":"(if zero point) Level 1","w":[5,5],"E":"NT","M":0,"a":""},{"id":"chicken","n":"Domestic chicken","g":"Bird","v":"Patterned observer","firm":false,"hi":"Zero point","open":["T1"],"lv":"(if zero point) Level 2 (low)","w":[6,6],"E":2,"M":0,"a":""},{"id":"anole","n":"Anole lizard","g":"Reptile","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1","T2","T4"],"lv":"(if zero point) Level 1","w":[2,6],"E":"NT","M":0,"a":""},{"id":"ant","n":"Ant (individual worker)","g":"Insect","v":"Patterned observer","firm":false,"hi":"Zero point","open":["E","T1"],"lv":"(if zero point) Level 1","w":[4,4],"E":"NT","M":0,"a":""},{"id":"antcolony","n":"Ant colony as a whole","g":"Collective","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":["E"],"lv":"","w":[2,2],"E":"NT","M":0,"a":""},{"id":"planarian","n":"Planarian flatworm","g":"Flatworm","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":["E","T1","T3"],"lv":"","w":[1,3],"E":"NT","M":0,"a":""},{"id":"anemone","n":"Starlet sea anemone","g":"Cnidarian","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":""},{"id":"sponge","n":"Sponge","g":"Sponge","v":"Function","firm":false,"hi":"Patterned observer","open":["P"],"lv":"","w":[0,0],"E":0,"M":0,"a":""},{"id":"tardi","n":"Tardigrade","g":"Tardigrade","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":["S","P"],"lv":"","w":[0,0],"E":0,"M":0,"a":""},{"id":"alz","n":"Late-stage Alzheimer's disease","g":"Human (clinical)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (low)","w":[4,4],"E":2,"M":1,"a":""},{"id":"anton","n":"Anton syndrome (blind, denies it)","g":"Human (clinical)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[6,6],"E":2,"M":4,"a":""},{"id":"blindsight","n":"Blindsight (patient T.N.)","g":"Human (clinical)","v":"Zero point","firm":true,"hi":"Zero point","open":[],"lv":"Level 2 (high)","w":[6,6],"E":2,"M":4,"a":""},{"id":"organoid","n":"Brain organoid on a chip (Brainoware)","g":"Machine/biological","v":"Patterned observer","firm":true,"hi":"Patterned observer","open":["P"],"lv":"","w":[0,0],"E":0,"M":0,"a":""},{"id":"llmagent","n":"AI agent with persistent memory notes","g":"Machine","v":"Function","firm":true,"hi":"Function","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":""},{"id":"swarm","n":"Robot swarm (Kilobots)","g":"Machine/collective","v":"Function","firm":true,"hi":"Function","open":[],"lv":"","w":[0,0],"E":0,"M":0,"a":""}];
+{
+const $=id=>document.getElementById(id);
+let REC=location.hash==='#record',RECt=0;const NOW=()=>REC?RECt*1000:performance.now();
+const cv=$('cv'),fig=$('fig');let ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1,mode='lab',playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=0.5,showAxes=true,autoTurn=false,drag=null;
+let yaw=-0.5,pitch=0.28;
+const STD={yaw:-0.5,pitch:0.28};
+function resize(){dpr=Math.min(2,window.devicePixelRatio||1);W=fig.clientWidth;H=fig.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+const ro=new ResizeObserver(resize);ro.observe(fig);
+let zoom=1,cen={x:0,y:0,z:0};
+// the whole life is long, so at 1x it is sized to fit the width, axes included
+function fit(){const m=Math.min(W,H)*0.42;return mode==='life'?Math.min(m,W*0.3):m}
+let _y=NaN,_p=NaN,CYw=1,SYw=0,CPt=1,SPt=0;
+function trig(){if(yaw!==_y||pitch!==_p){_y=yaw;_p=pitch;CYw=Math.cos(yaw);SYw=Math.sin(yaw);CPt=Math.cos(pitch);SPt=Math.sin(pitch)}}
+function proj(p){trig();const px=p.x-cen.x,py=p.y-cen.y,pz=p.z-cen.z;
+ let x=px*CYw-pz*SYw,z=px*SYw+pz*CYw,y=py*CPt-z*SPt;z=py*SPt+z*CPt;
+ const s=fit()*zoom,f=2.6/(2.6+z);return{x:W/2+x*s*f,y:H/2-y*s*f,f}}
+function line(a,b,col,w){const p=proj(a),q=proj(b);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+function label(pt,txt,col,dx=6,dy=-6){const p=proj(pt);ctx.fillStyle=col;ctx.font='600 13px Manrope,sans-serif';ctx.fillText(txt,p.x+dx,p.y+dy)}
+function rnd(a,b){return a+Math.random()*(b-a)}
+
+/* ---------- STORY MODE (unchanged scenes) ---------- */
+const scenes=[
+ {t:"Bare observation",b:"Data arrives as single dots at the present moment. Nothing joins them, so each one passes and is gone: a channel letting data through, nothing more.",k:"<b>State update</b>: incoming data that changes the state right now. Bare relay changes nothing."},
+ {t:"Memory joins the dots",b:"Memory keeps the earlier dots and joins them into a line. Up close it looks straight, but emotion is already there, too small to see: like light passing a black hole, which to itself seems to travel straight. Zoom in to see the line of dots.",k:"<b>History-dependence</b>: memory is how much past inputs shape the present response."},
+ {t:"Emotion bends the thread",b:"Learned patterns make the thread bend and wave. Adding emotion lifts it into three dimensions, so it can move in any direction.",k:"<b>Trajectory</b> through <b>state space</b>: the path the whole state traces over time."},
+ {t:"Patterns pull the thread",b:"When the thread comes near the start of a learned pattern (the teal zone), it is pulled along a familiar loop, slightly different each time. That loop is an emotion, applied before it is felt.",k:"<b>Learned attractor</b>: a region that pulls the trajectory along a stored path, re-tuned on every visit."},
+ {t:"The zero point",b:"The glowing head is the present: consciousness. Zoomed in, the thread is still dots, finer than anyone can observe in themselves, so 'this is me' is always assembled a moment late.",k:"<b>Present state</b> of the system; the moving self."},
+ {t:"Amnesia cuts the newest part",b:"In cases like H.M., the newest stretch keeps getting cut (red). The older thread and the learned patterns stay, so the person is still themselves.",k:"Only recent history is lost; attractors and long-held memory remain."}
+];
+let scene=0,sceneT=0,tick=0;
+const SCENE_LEN=9;
+const att=[{x:0.55,y:0.15,z:-0.35,r:0.32},{x:-0.5,y:-0.3,z:0.4,r:0.28}];
+let head={x:0,y:0,z:0},vel={x:0.01,y:0,z:0},trail=[],ghost=[],cuts=[],free=[],target={x:0.3,y:0.2,z:0.1},loop=null;
+function setScene(i){scene=(i+scenes.length)%scenes.length;sceneT=0;const s=scenes[scene];
+ $('stepLabel').textContent=`Scene ${scene+1} of ${scenes.length}`;$('title').textContent=s.t;$('body').textContent=s.b;$('term').innerHTML=s.k;
+ [...$('dots').children].forEach((b,j)=>b.setAttribute('aria-current',j===scene));
+ if(scene<=1){trail=[];free=[];ghost=[];cuts=[]}
+ if(scene===5){ghost=trail.slice(0,Math.max(0,trail.length-60));trail=trail.slice(-60)}}
+$('dots').innerHTML=scenes.map((s,i)=>`<button aria-label="Scene ${i+1}: ${s.t}">${i+1}</button>`).join('');
+[...$('dots').children].forEach((b,i)=>b.onclick=()=>setScene(i));
+$('prev').onclick=()=>setScene(scene-1);$('next').onclick=()=>setScene(scene+1);
+function stepHead(){
+ const wavy=scene>=2,useAtt=scene>=3;
+ if(loop){loop.a+=0.07;const A=loop.at,j=loop.j;
+  head={x:A.x+Math.cos(loop.a)*A.r*(1+j),y:A.y+Math.sin(loop.a*2)*A.r*0.5,z:A.z+Math.sin(loop.a)*A.r*(1-j)};
+  if(loop.a>loop.end){loop=null;target={x:rnd(-.8,.8),y:rnd(-.6,.6),z:rnd(-.8,.8)};vel={x:rnd(-.02,.02),y:rnd(-.02,.02),z:rnd(-.02,.02)}}
+  return}
+ const dx=target.x-head.x,dy=target.y-head.y,dz=target.z-head.z,d=Math.hypot(dx,dy,dz);
+ if(d<0.12)target={x:rnd(-.85,.85),y:rnd(-.65,.65),z:rnd(-.85,.85)};
+ vel.x=vel.x*0.94+dx*0.004;vel.y=vel.y*0.94+dy*0.004;vel.z=vel.z*0.94+dz*0.004;
+ if(wavy){vel.y+=Math.sin(tick*0.12)*0.0016;vel.z+=Math.cos(tick*0.09)*0.0012}
+ head.x+=vel.x;head.y+=vel.y;head.z+=vel.z;
+ if(useAtt)for(const A of att){if(Math.hypot(head.x-A.x,head.y-A.y,head.z-A.z)<A.r*1.25){loop={at:A,a:Math.atan2(head.y-A.y,head.x-A.x),end:0,j:rnd(-.12,.12)};loop.end=loop.a+Math.PI*2;break}}
+}
+function storyStep(){tick++;sceneT+=1/60;stepHead();
+ if(scene===0){if(tick%6===0)free.push({...head,life:1});free.forEach(d=>d.life-=0.012);free=free.filter(d=>d.life>0)}
+ else{trail.push({...head});if(trail.length>(scene===5?60:420))trail.shift()}
+ if(scene===5&&tick%240===0&&trail.length>10){cuts.push({...trail[0],life:1});ghost=ghost.concat(trail.slice(0,20)).slice(-700);trail=trail.slice(-8)}
+ cuts.forEach(c=>c.life-=0.01);cuts=cuts.filter(c=>c.life>0);
+ if(sceneT>SCENE_LEN)setScene(scene+1)}
+function drawStory(){
+ if(showAxes){const c='rgba(154,165,200,.16)';line({x:-1,y:0,z:0},{x:1,y:0,z:0},c,1);line({x:0,y:-1,z:0},{x:0,y:1,z:0},c,1);line({x:0,y:0,z:-1},{x:0,y:0,z:1},c,1)}
+ if(scene>=3)for(const A of att){const p=proj(A);const r=A.r*Math.min(W,H)*0.42*p.f;const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*1.3);g.addColorStop(0,'rgba(61,219,217,.28)');g.addColorStop(1,'rgba(61,219,217,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r*1.3,0,7);ctx.fill();ctx.strokeStyle='rgba(61,219,217,.6)';ctx.setLineDash([4,5]);ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.stroke();ctx.setLineDash([])}
+ if(ghost.length>1){ctx.strokeStyle='rgba(255,200,87,.35)';ctx.lineWidth=2;ctx.beginPath();ghost.forEach((pt,i)=>{const p=proj(pt);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke()}
+ for(const d of free){const p=proj(d);ctx.fillStyle=`rgba(255,255,255,${d.life})`;ctx.beginPath();ctx.arc(p.x,p.y,2.6*p.f,0,7);ctx.fill()}
+ if(scene>=1&&trail.length>1){for(let i=1;i<trail.length;i++){const a=proj(trail[i-1]),b=proj(trail[i]);const al=0.25+0.75*i/trail.length;ctx.strokeStyle=`rgba(255,200,87,${al})`;ctx.lineWidth=(scene>=2?3:2)*b.f;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+  if(scene===1||scene===4){const step=scene===4?2:5;for(let i=trail.length-1;i>=0&&i>trail.length-(scene===4?40:200);i-=step){const p=proj(trail[i]);ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(p.x,p.y,(scene===4?2.2:1.6)*p.f,0,7);ctx.fill()}}}
+ for(const c of cuts){const p=proj(c);ctx.strokeStyle=`rgba(255,92,108,${c.life})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,14*p.f,0,7);ctx.stroke()}
+ glow(head,scene===4?'zero point: now':'now');
+ if(scene>=3)for(const A of att)label({x:A.x,y:A.y+A.r+.08,z:A.z},'learned pattern','#3ddbd9',-46,0);
+}
+function glow(pt,txt){const h=proj(pt),pulse=1+0.2*Math.sin(NOW()/300);const g=ctx.createRadialGradient(h.x,h.y,0,h.x,h.y,22*h.f*pulse);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(255,200,87,.9)');g.addColorStop(1,'rgba(255,200,87,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(h.x,h.y,22*h.f*pulse,0,7);ctx.fill();
+ ctx.fillStyle='#eef1fb';ctx.font='600 13px Manrope,sans-serif';ctx.fillText(txt,h.x+14,h.y-12)}
+
+/* ---------- LAB MODE ---------- */
+// u runs 0..1 over one episode; each returns [emotion A, emotion B]
+const S=u=>Math.sin(Math.PI*u),G=(u,c,w)=>Math.exp(-(((u-c)/w)**2));
+const N=40;
+const pats=[
+ {n:'Fear',c:'#a78bfa',f:u=>[-0.55*S(u),0.85*G(u,.22,.12)+0.35*S(u)*(1-u)],learned:'As a small child, a dog barked and lunged at you.',trigger:'Now a loud bark comes from behind a gate.',react:'A jump and a freeze, the heart races, then you slowly settle.'},
+ {n:'Joy',c:'#9be15d',f:u=>[0.65*S(u),0.3*Math.sin(2*Math.PI*u)],learned:'Your family cheered the first time you rode a bike alone.',trigger:'Now a friend cheers when you finish a hard task.',react:'A rising warm wave, a smile, then a gentle glow afterwards.'},
+ {n:'Anger',c:'#ff6b4a',f:u=>[-0.45*S(u),0.6*S(u)+0.14*Math.sin(12*Math.PI*u)*S(u)],learned:'A classmate kept taking your things and laughing.',trigger:'Now someone takes your seat and smirks.',react:'Jagged rising heat and tension that shakes before it drops.'},
+ {n:'Sadness',c:'#5aa9ff',f:u=>[-0.6*Math.sqrt(S(u)),-0.45*S(u)],learned:'A close pet died when you were young.',trigger:'Now you see a similar pet in the street.',react:'A slow sinking, low energy, a long tail before you recover.'},
+ {n:'Surprise',c:'#ff7ad9',f:u=>[0.25*S(u),0.95*G(u,.12,.06)+0.15*S(u)],learned:'Friends jumped out at your birthday party.',trigger:'Now a door opens suddenly and people shout your name.',react:'A sharp spike right at the start, then a quick return.'},
+ {n:'Comfort',c:'#3ddbd9',f:u=>[0.32*Math.sin(2*Math.PI*u)+0.2*S(u),0.15*(1-Math.cos(2*Math.PI*u))-0.15*S(u)],learned:'Being held by your mother after a fall.',trigger:'Now a friend puts a hand on your shoulder on a bad day.',react:'A soft loop: you dip, are gathered back, and settle lower than before.'}
+];
+function resetPat(P){P.mean=Array.from({length:N+1},(_,k)=>P.f(k/N));P.uses=1;P.traces=[]}
+pats.forEach(P=>{resetPat(P);P.show=true});
+// two dials per pattern (#72): action weight = which move and how strongly; emotion weight = how far it spreads through the whole system
+const DIALS=[[0.8,0.9],[0.6,0.7],[0.8,0.8],[0.3,0.8],[0.7,0.5],[0.4,0.6]];
+pats.forEach((P,i)=>{P.act=DIALS[i][0];P.emo=DIALS[i][1]});
+function nz(u,ph){if(L.kind!=='noodle')return[0,0];const e=S(u);return[0.11*e*Math.sin(2*Math.PI*5*u+ph)+0.04*e*Math.sin(2*Math.PI*13*u+ph),0.11*e*Math.cos(2*Math.PI*6*u+ph)+0.04*e*Math.cos(2*Math.PI*11*u)]}
+function shp(P){return[0.35+0.9*P.act,Math.min(1,P.emo*2)]}
+const VX=0.3,D=4,PAST=3.3,FUT=1.5,OFF=0.85,SC=0.55,LX=-1.7;
+const PIPES=[{n:'inner mind',r:0.22,c:'80,220,120'},{n:'body',r:0.45,c:'255,230,90'},{n:'variables',r:0.7,c:'255,150,50'},{n:'cosmic',r:1.0,c:'255,70,70'}];
+let showPipes=true;
+const LV={none:{k:1,max:0.98,name:'free'},l1:{k:2.2,max:0.33,name:'Level 1 infant'},l2a:{k:1.5,max:0.5,name:'early Level 2'},l2t:{k:1,max:0.7,name:'top of Level 2'},l3:{k:1,max:0.75,name:'Level 3'},l2m:{k:1.25,max:0.6,name:'middle of Level 2'},l1s:{k:2.2,max:0.33,name:'Level 1'}};
+let L={brain:false,dopaT:-99,hipT:-99,feel2:false,redT:-99,missT:-99,cube:false,kind:'noodle',prac:0,wiring:6,always:false,dreamRun:null,lastDream:0,chain:null,replayT:0,spread:0,state:'awake',sharp:1,lv:'none',lvMax:0.98,swingK:1,touchUntil:-1,overT:-99,reps:10,dream:[],shockT:-99,lucidX:0,recallUntil:-1,deepT:0,band:0.4,calmUntil:-1,calmK:1,feel:'control',t:0,hist:[],acc:0,mem:true,emoT:0,sel:0,run:null,dots:[],lastDot:0,queue:0,batch:0,nextAt:null};
+function wp(x,y,z){return{x:(x+OFF)*SC,y:y*0.75,z:z*0.75}}
+// one glow scale (#41, #49-51, #67, #76): awake 3 > lucid 2.5 > normal dream 2 > deep sleep 1 > deep hypothermia paused (#106); out for good only when the thread and the ability to restart are both lost
+const GL={awake:3,lucid:2.5,dream:2,sleep:1,hypo:0.02};
+function isZP(){return L.wiring>=4&&pats.some(P=>P.show&&P.emo>=0.5)}
+function glowK(){return GL[L.state]/3*L.sharp*(isZP()?1:0.25)}
+function busy(){return L.run&&!L.run.done&&!L.run.bg}
+function samp(arr,u){const k=Math.max(0,Math.min(N,u*N)),i=Math.min(N-1,Math.floor(k)),f=k-i;return[arr[i][0]*(1-f)+arr[i+1][0]*f,arr[i][1]*(1-f)+arr[i+1][1]*f]}
+function base(t){return[0.16*Math.sin(0.7*t)+0.08*Math.sin(1.9*t+1),0.13*Math.sin(0.5*t+2)+0.07*Math.sin(2.3*t)]}
+function emoAmp(){return L.mem?Math.min(1,(L.t-L.emoT)/4):0}
+function present(t){const a=emoAmp()*L.calmK*L.swingK*(L.t<L.touchUntil?0.35:1),b=base(t);let y=b[0]*a,z=b[1]*a,pid=-1;
+ const r=L.run;if(r&&!r.done){const u=(t-r.t0)/D;if(u>=0&&u<=1){const v=samp(r.path,u),sh=shp(pats[r.pid]);const q=nz(u,r.pid);y+=v[0]*sh[0]+q[0]+0.02*Math.sin(9*t+r.ph);z+=(v[1]*sh[0]+q[1])*sh[1]+0.02*Math.cos(7*t+r.ph);pid=r.pid}}
+ return{y,z,pid}}
+function startRun(force,amp){const pid=force!=null?force:L.batch?L.batchPid:L.sel,P=pats[pid];const s=(P.fresh?1:rnd(.88,1.12))*(amp||1),th=rnd(0,6.28),a=P.fresh?0.01:rnd(.05,.14);
+ const path=P.mean.map((v,k)=>{const b=a*S(k/N);return[v[0]*s+b*Math.cos(th),v[1]*s+b*Math.sin(th)]});
+ L.run={pid,t0:L.t,ph:rnd(0,6),path,before:P.mean.map(v=>v.slice()),spiked:false,done:false,bg:!!amp};
+ if(amp)return;
+ $('spike').disabled=false;setBusy(true);
+ $('result').textContent=(L.batch?`Run ${L.batch-L.queue} of ${L.batch}. `:'')+`Applying ${P.n}: the dashed line ahead is the prediction from the stored thread.`}
+function setBusy(b){$('apply').disabled=$('apply10').disabled=$('resetLearn').disabled=b||!L.mem}
+function spike(){const r=L.run;if(!r||r.done||r.spiked)return;const us=Math.max(0,(L.t-r.t0)/D),k0=Math.min(N,Math.ceil(us*N)),th=rnd(0,6.28);
+ for(let k=k0;k<=N;k++){const u=k/N,w=Math.min(1,(k-k0)/4),v=r.path[k],g=0.9*G(u,us+0.12,0.1);
+  const rx=-v[0]*0.7+g*Math.cos(th)+0.3*Math.sin(3*Math.PI*u)*Math.sin(th),rz=-v[1]*0.5+g*Math.sin(th);r.path[k]=[v[0]*(1-w)+rx*w,v[1]*(1-w)+rz*w]}
+ r.spiked=true;$('spike').disabled=true;$('result').textContent='Sudden spike: something changed halfway through, and the pattern breaks.'}
+function finish(r){const P=pats[r.pid];let err=0,mag=0;r.path.forEach((v,k)=>{const m=r.before[k];err+=Math.hypot(v[0]-m[0],v[1]-m[1]);mag+=Math.hypot(m[0],m[1])});
+ const sim=Math.max(0,Math.min(99,Math.round(100*(1-err/Math.max(mag,1e-6)))));let w=r.spiked?0.7:Math.min(0.6,2/L.reps);if(P.fresh&&!r.spiked)w=0.5;if(r.chaos&&!r.spiked)w=Math.min(0.85,w*1.8);if(r.bg)w*=0.3;
+ P.mean=P.mean.map((m,k)=>[m[0]*(1-w)+r.path[k][0]*w,m[1]*(1-w)+r.path[k][1]*w]);
+ P.traces.push({path:r.path,spiked:r.spiked});if(P.traces.length>14)P.traces.shift();P.uses++;
+ if(r.bg){explain();return}
+ freshAfterRecall(P);
+ if(sim>=80&&!r.spiked)L.dopaT=L.t;L.hipT=L.t;
+ $('result').textContent=(sim>=80&&!r.spiked?'It went as predicted, so control is restored: control itself is the reward (#82, #83). ':'')+(r.chaos&&!r.spiked?'It ran while the thread was outside the self band (unstable), which widens the thread, so this bond formed stronger. ':'')+`${P.n} used ${P.uses} times. This time it was about ${sim}% like the stored thread. `+(r.spiked?'The spike reshaped the stored thread drastically: a retuned pattern settles in.':'The stored thread got a little thicker and shifted slightly toward this experience.');
+ $('spike').disabled=true;explain();
+ if(L.queue>0){L.queue--;L.nextAt=L.t+0.6}else{L.batch=0;setBusy(false)}}
+function labStep(dt){L.t+=dt;
+ if(!L.mem){if(L.t-L.lastDot>0.5){L.lastDot=L.t;L.dots.push({y:rnd(-.15,.15),z:rnd(-.15,.15),life:1})}L.dots.forEach(d=>d.life-=dt*1.4);L.dots=L.dots.filter(d=>d.life>0);return}
+ if(L.nextAt!==null&&L.t>=L.nextAt){L.nextAt=null;startRun()}
+ wireStep(dt);
+ const awake=L.state==='awake';
+ if(L.always&&awake&&!(L.run&&!L.run.done)&&L.nextAt===null&&!L.batch){const sh=pats.map((P,i)=>i).filter(i=>pats[i].show);if(sh.length)startRun(sh[Math.floor(rnd(0,sh.length))],0.5)}
+ spreadStep();
+ if(!awake){stateStep(dt)}
+ L.acc+=dt;while(L.acc>1/30){L.acc-=1/30;if(awake)L.hist.push({t:L.t,band:L.band,j:[rnd(-1,1),rnd(-1,1)],...present(L.t),mix:L.kind==='noodle'});else if(L.state!=='hypo'&&Math.random()<0.06)L.hist.push({t:L.t,band:L.band,j:[0,0],y:rnd(-.05,.05),z:rnd(-.05,.05),pid:-1,dim:true})}
+ while(L.hist.length&&(L.hist[0].t-L.t)*VX<-PAST)L.hist.shift();
+ L.calmK+=((L.t<L.calmUntil?0.12:1)-L.calmK)*Math.min(1,dt*1.5);
+ {const pr=present(L.t),r=Math.hypot(pr.y,pr.z),home=PIPES[0].r;let sw=0,old=0;
+  for(const h of L.hist){const m=Math.hypot(h.y,h.z),age=L.t-h.t;if(age<6)sw=Math.max(sw,m);if(age>=6&&age<10)old=Math.max(old,m)}
+  const over=L.t-L.overT<7;if(L.run&&!L.run.done&&r>L.band)L.run.chaos=true;
+  if(!awake){}else if(over)L.band=Math.max(L.band-dt*0.09,Math.min(L.band,L.lvMax));
+  else if(r>L.band)L.band=Math.max(home*0.6,L.band-dt*(0.15+2*(r-L.band)));else L.band=Math.min(L.lvMax,L.band+dt*(0.004+0.025*(1-L.band)**2)*(L.t<L.touchUntil?6:1));
+  if(L.lv==='l3'&&awake&&L.t>L.deepT){L.deepT=L.t+10;L.band=Math.max(home,L.band*0.6);$('lvStatus').textContent='Level 3: a deep question reshapes the self band, which then regrows.'}
+  const zone=PIPES.find(P=>r<=P.r)||{n:'beyond the cosmic ring'};
+  L.feel=L.state==='hypo'?'deep hypothermia: glow paused, thread kept':L.state==='sleep'?'deep sleep: dim, thresholds raised':L.state==='dream'?'normal dream: a movie, patterns steer':L.state==='lucid'?'lucid: a game, high control in a fragile state':!isZP()?'patterned observer: no zero point':over?'overconfidence: band swelled after a win in chaos':r>L.band+0.05?'chaos: outside the self band':sw<0.25&&old>0.45?'calm: flat after chaos':sw<0.3&&L.band>0.65?'boredom: flat too long, band widening':'control: inside the self band';
+  $('readout').innerHTML=`<div><b>Zone:</b> ${zone.n}</div><div><b>Self band:</b> ${isZP()?'reaches the '+(PIPES.find(P=>L.band<=P.r)||PIPES[3]).n:'none (no zero point)'}</div><div><b>Feeling:</b> ${L.feel}</div><div><b>Glow:</b> ${consc()}</div><div><b>Level of self:</b> ${LV[L.lv].name}</div>`}
+ const r=L.run;if(r&&!r.done&&(L.t-r.t0)/D>1){r.done=true;finish(r)}
+ const a=emoAmp();if(!awake||L.t<(L.msgUntil||0))return;$('labStatus').textContent=L.t<L.calmUntil?'Calm stretch: outside factors are almost still, so the thread goes flat.':a<1?`Memory on: dots are kept and join into a line. Emotion is there from the first dot, just too small to see yet (${Math.round(a*100)}% grown).`:'Memory on: the thread carries its past, and emotion bends it in 3D.';
+}
+function consc(){const g=GL[L.state],nm={awake:'awake',lucid:'lucid dream',dream:'normal dream',sleep:'deep sleep',hypo:'deep hypothermia'}[L.state];
+ if(!isZP())return `dim, patterned observer (wiring ${L.wiring} of 6${pats.some(P=>P.show&&P.emo>=0.5)?'':', no spread'})`;
+ return `glow ${g===0.02?'paused (thread kept)':g+' of 3'} (${nm})${L.sharp<0.999?`, ${Math.round(L.sharp*100)}% sharp`:''}`}
+function avgBand(){if(!L.hist.length)return '-';const m=L.hist.reduce((s,h)=>s+h.band,0)/L.hist.length;return (PIPES.find(P=>m<=P.r)||PIPES[3]).n}
+function stateStep(dt){
+ // consolidation: past uses of each pattern drift toward its stored thread (very slow when cooled)
+ const kc=L.state==='hypo'?0.02:0.15;
+ for(const P of pats)for(const tr of P.traces)tr.path=tr.path.map((v,j)=>[v[0]+(P.mean[j][0]-v[0])*dt*kc,v[1]+(P.mean[j][1]-v[1])*dt*kc]);
+ L.lucidX=0; // #76: no step back
+ const dr=L.state==='dream'||L.state==='lucid',lucid=L.state==='lucid';
+ if(dr){let R=L.dreamRun;if(!R||L.t-R.t0>D){const sh=pats.map((P,i)=>i).filter(i=>pats[i].show);R=L.dreamRun={pid:sh.length?sh[Math.floor(rnd(0,sh.length))]:0,t0:L.t}}
+  if(L.t-L.lastDream>0.12){L.lastDream=L.t;const P=pats[R.pid],v=samp(P.mean,Math.min(1,(L.t-R.t0)/D)),j=lucid?0.03:0.14,a=lucid?0.6:1;
+   let y=v[0]*a+rnd(-j,j),z=v[1]*a+rnd(-j,j);if(lucid){const m=Math.hypot(y,z),c=Math.max(0.12,L.band);if(m>c){y*=c/m;z*=c/m}}
+   L.dream.push({t:L.t,y,z,pid:R.pid,strong:P.emo>=0.6,life:1})}}
+ for(const d of L.dream)d.life-=dt*(d.strong?0.03:0.09)*(lucid?0.5:1);
+ L.dream=L.dream.filter(d=>d.life>0&&(L.t-d.t)*VX<PAST);
+ if(lucid){L.band=Math.min(0.3,Math.max(0.12,L.band+dt*0.01));
+  if(!TR.on&&Math.random()<dt*0.025)setState('dream','Lucidity lost: high control in a fragile state. The game slipped back into a movie.');
+  else if(!TR.on&&Math.random()<dt*0.015)setState('awake','The fragile lucid dream collapsed and woke you.')}
+ // sleep replay of fresh lines counts as recall (#74)
+ if((L.state==='sleep'||dr)&&L.t>L.replayT){L.replayT=L.t+3;pats.forEach(P=>{if(P.fresh){P.uses++;P.traces.push({path:P.mean.map(v=>v.slice()),spiked:false});if(P.trig!=null)WIRE.nodes[P.trig].g=1;freshAfterRecall(P,true)}})}
+}
+function spreadStep(){const r=L.run;if(!r||r.done){L.spread=0;return}const P=pats[r.pid],u=Math.min(1,(L.t-r.t0)/1.5);L.spread=P.emo*u*(isZP()?1:0.15);
+ if(WIRE.on)for(const n of WIRE.nodes){if(!n.hide&&n.pid>=0&&n.pid!==r.pid&&Math.hypot(n.y,n.z)<=L.spread&&n.g<0.35)n.g=0.35}}
+function rewire(pi){const P=pats[pi];if(P.fresh||P.oneShot)return;const want=1+Math.round(P.emo*2),mine=WIRE.nodes.filter(n=>n.pid===pi);
+ if(mine.length>want)mine.slice(want).forEach(n=>n.pid=-1);
+ else for(let k=mine.length;k<want;k++){const b=mine[0]||WIRE.nodes[0];const free=WIRE.nodes.filter(n=>n.pid<0&&!n.hide).sort((x,y)=>Math.hypot(x.y-b.y,x.z-b.z)-Math.hypot(y.y-b.y,y.z-b.z));if(!free.length)break;free[0].pid=pi;mine.push(free[0])}}
+function applyWiring(){const ns=WIRE.nodes,keep=Math.round(ns.length*(0.12+0.88*L.wiring/6));ns.slice().sort((a,b)=>a.ring-b.ring||a.i-b.i).forEach((n,k)=>n.hide=k>=keep&&n.pid<0);
+ $('wiringOut').textContent=`${L.wiring} of 6`;
+ $('thrStatus').textContent=isZP()?`Wiring ${L.wiring} of 6, at or above the cut of 4, with patterns that spread (emotion weight): a zero point, so conscious.`:L.wiring<4?`Wiring ${L.wiring} of 6, below the cut of 4: a patterned observer. It observes and keeps patterns and glows dimly, but there is no zero point and no self band.`:'Wiring is above the cut, but no visible pattern spreads (emotion weight under 0.5). Only 2D patterns, so a patterned observer.'}
+function freshAfterRecall(P,replay){if(!P.fresh)return;const fs=$('fearStatus');
+ if(P.uses>=3){const t=WIRE.nodes[P.trig],c=nbrs(t.i).map(j=>WIRE.nodes[j]).filter(n=>n.pid<0&&!n.hide);if(c.length){c[0].pid=pats.indexOf(P);c[0].g=1}}
+ if(P.uses>=6){P.fresh=false;fs.textContent=`Recalled ${P.uses-1} times${replay?' (sleep replay counts)':''}: the fresh line is now a pattern, and it has spread to similar triggers nearby.`;return}
+ fs.textContent=replay?`Sleep replay: the brain re-runs the fresh line. That counts as a recall, so it solidifies (used ${P.uses}×).`:`The exact trigger recalled the fresh line almost perfectly, and applying it solidified it (used ${P.uses}×).${P.uses>=3?' It starts to spread to similar triggers.':''}`}
+// pattern intricacy (16 Dec): each pattern sits in a cube of action, emotion and time
+const CB={x0:-3.2,x1:-2.3,y0:0.95,y1:1.6,z0:-0.35,z1:0.35};
+function cubeCurve(kind){const K=kind==='arc'?60:260,pts=[];for(let k=0;k<=K;k++){const u=k/K;let t,a,e;
+ if(kind==='arc'){t=u;a=0.15+0.7*Math.sin(Math.PI*u);e=0.5+0.3*Math.sin(Math.PI*u)}
+ else{t=u+0.06*Math.sin(12*Math.PI*u);a=0.5+0.33*Math.sin(6*Math.PI*u)+0.12*Math.sin(17*Math.PI*u);e=0.5+0.33*Math.cos(6*Math.PI*u+0.5)+0.12*Math.sin(23*Math.PI*u)}
+ pts.push([Math.max(0,Math.min(1,t)),Math.max(0,Math.min(1,a)),Math.max(0,Math.min(1,e))])}return pts}
+function cw(t,a,e){return wp(CB.x0+t*(CB.x1-CB.x0),CB.y0+a*(CB.y1-CB.y0),CB.z0+e*(CB.z1-CB.z0))}
+function drawCube(){const c='rgba(200,210,255,.35)';
+ for(const a of [0,1])for(const e of [0,1])line(cw(0,a,e),cw(1,a,e),c,1);
+ for(const t of [0,1])for(const e of [0,1])line(cw(t,0,e),cw(t,1,e),c,1);
+ for(const t of [0,1])for(const a of [0,1])line(cw(t,a,0),cw(t,a,1),c,1);
+ label(cw(0.5,0,0),'time','#9aa5c8',-10,16);label(cw(0,1,0),'action','#9aa5c8',-50,0);label(cw(0,0,1),'emotion','#9aa5c8',-56,10);
+ const pts=cubeCurve(L.kind),jit=(1-L.prac/10)*0.07,noodle=L.kind==='noodle';
+ for(let i=1;i<pts.length;i++){const A=pts[i-1],B=pts[i],j=()=>rnd(-jit,jit);
+  const col=noodle?pats[Math.floor(i/pts.length*6)%6].c:'#ffc857';
+  line(cw(A[0],A[1]+j(),A[2]+j()),cw(B[0],B[1]+j(),B[2]+j()),col,(1.2+0.25*L.prac)*proj(cw(B[0],B[1],B[2])).f)}
+ const nAtt=noodle?14:3;for(let k=0;k<nAtt;k++){const P=pts[Math.round((k+0.5)/nAtt*(pts.length-1))],q=proj(cw(P[0],P[1],P[2]));ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(q.x,q.y,2.6*q.f,0,7);ctx.fill()}
+ label(cw(0.5,1,1),noodle?'human: intricate noodle, fills much of the cube':'animal: simple arc, fills little of the cube',noodle?'#ffd0f0':'#ffc857',-80,-8)}
+// why it feels like something: the same trigger (red) runs through a shared channel, then into each person's own pattern web
+const FEELW=[0,1].map(pp=>{const ns=[];for(let k=0;k<9;k++){const a=k/9*6.2832+pp*0.35+rnd(-.2,.2),r=rnd(0.45,0.95);ns.push({a,r,pid:Math.floor(rnd(0,6)),w:rnd(0.2,1)})}return ns});
+function drawFeel(){const w=Math.min(380,W*0.5),h=150,x0=W-w-12,y0=H-h-12-capPad(),age=L.t-L.redT,on=age>=0&&age<5;
+ ctx.fillStyle='rgba(8,12,28,.85)';ctx.strokeStyle='rgba(154,165,200,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x0,y0,w,h,10);ctx.fill();ctx.stroke();
+ const cx=[x0+w*0.27,x0+w*0.73],cy=y0+h*0.55,R=h*0.36;
+ const rx=x0+w/2,ry=y0+20;ctx.fillStyle=on?'#ff3b3b':'rgba(255,59,59,.4)';ctx.beginPath();ctx.arc(rx,ry,7,0,7);ctx.fill();
+ ctx.fillStyle='#eef1fb';ctx.font='600 12px Manrope,sans-serif';ctx.fillText('red',rx+10,ry+4);
+ FEELW.forEach((ns,pp)=>{const X=cx[pp];ctx.strokeStyle=on?'rgba(255,90,90,.9)':'rgba(255,90,90,.3)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(X,cy);ctx.stroke();
+  ns.forEach((n,k)=>{const px=X+Math.cos(n.a)*R*n.r,py=cy+Math.sin(n.a)*R*n.r*0.8,lit=on&&age>0.3+k*0.12,a=lit?Math.min(1,(age-0.3-k*0.12)*2)*n.w*(1-Math.max(0,age-3.5)/1.5):0.12;
+   ctx.strokeStyle=pats[n.pid].c;ctx.globalAlpha=Math.max(0.08,a);ctx.lineWidth=1+2*n.w;ctx.beginPath();ctx.moveTo(X,cy);ctx.lineTo(px,py);ctx.stroke();ctx.fillStyle=pats[n.pid].c;ctx.beginPath();ctx.arc(px,py,3+2*n.w,0,7);ctx.fill();ctx.globalAlpha=1});
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X,cy,4,0,7);ctx.fill();ctx.fillStyle='#9aa5c8';ctx.fillText(pp?'person B':'person A',X-24,y0+h-6)})
+ ctx.fillStyle='#9aa5c8';ctx.fillText('shared channel, personal web',x0+8,y0+16)}
+// brain map (#88-95): schematic side view, front to the right; each area lights when its thread part is active
+const BR=[
+ {k:'tc',n:'thalamus-cortex loop: zero point',x:.48,y:.45,r:.09},
+ {k:'bs',n:'brainstem: brightness dial',x:.47,y:.86,r:.07},
+ {k:'hip',n:'hippocampus: binds new lines',x:.45,y:.63,r:.06},
+ {k:'bg',n:'basal ganglia: skills',x:.6,y:.55,r:.06},
+ {k:'cb',n:'cerebellum: self-loop prediction',x:.22,y:.75,r:.09},
+ {k:'amy',n:'amygdala: emotion spread',x:.62,y:.66,r:.05},
+ {k:'da',n:'dopamine: control, hope margin',x:.55,y:.76,r:.04},
+ {k:'dmn',n:'default mode network: inner mind',x:.33,y:.3,r:.09},
+ {k:'ins',n:'insula: body ring',x:.66,y:.4,r:.06},
+ {k:'apf',n:'anterior prefrontal: Level 3',x:.88,y:.42,r:.06}];
+function brainAct(){const r=L.run&&!L.run.done?L.run:null,aw=L.state==='awake',pr=present(L.t),m=Math.hypot(pr.y,pr.z),pred=r&&!r.bg;
+ return{tc:glowK(),bs:GL[L.state]/3,hip:L.state==='sleep'||L.state==='dream'?0.8:(L.t-L.hipT<2?1:aw&&L.mem?0.25:0),bg:r?0.9:0.1,cb:pred?0.9:(aw?0.2:0),amy:Math.min(1,L.spread*1.2),da:L.t-L.dopaT<2?1:0.15,dmn:aw&&m<=PIPES[0].r?0.8:(L.state==='dream'?0.6:0.15),ins:aw&&m>PIPES[0].r&&m<=PIPES[1].r||L.spread>PIPES[0].r?0.8:0.1,apf:L.lv==='l3'?0.9:0.05}}
+function drawBrain(){const w=Math.min(300,W*0.42),h=w*0.72,x0=12,y0=H-h-12-capPad(),A=brainAct();
+ ctx.fillStyle='rgba(8,12,28,.88)';ctx.strokeStyle='rgba(154,165,200,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x0,y0,w,h,10);ctx.fill();ctx.stroke();
+ ctx.strokeStyle='rgba(220,200,210,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x0+w*.52,y0+h*.45,w*.42,h*.33,0,0,7);ctx.stroke();
+ ctx.beginPath();ctx.ellipse(x0+w*.24,y0+h*.75,w*.13,h*.11,0,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(x0+w*.45,y0+h*.72);ctx.lineTo(x0+w*.48,y0+h*.97);ctx.stroke();
+ let best=null;
+ for(const b of BR){const a=Math.max(0,Math.min(1,A[b.k]||0)),X=x0+b.x*w,Y=y0+b.y*h,rr=b.r*w;
+  const g=ctx.createRadialGradient(X,Y,0,X,Y,rr*1.6);g.addColorStop(0,`rgba(255,200,87,${0.15+0.8*a})`);g.addColorStop(1,'rgba(255,200,87,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(X,Y,rr*1.6,0,7);ctx.fill();
+  ctx.fillStyle=a>0.5?'#fff':'rgba(200,210,255,.5)';ctx.beginPath();ctx.arc(X,Y,2.5,0,7);ctx.fill();ctx.font='600 10px Manrope,sans-serif';ctx.fillStyle=a>0.5?'#eef1fb':'rgba(154,165,200,.7)';ctx.fillText(b.n.split(':')[0].replace('thalamus-cortex loop','thalamus-cortex').replace('default mode network','DMN').replace('anterior prefrontal','ant. PFC'),b.k==='tc'?X-70:X+4,Y-4);if(b.k!=='tc'&&b.k!=='bs'&&(!best||a>best.a))best={b,a}}
+ ctx.font='600 11px Manrope,sans-serif';ctx.fillStyle='#9aa5c8';ctx.fillText('brain map (schematic, front to the right)',x0+8,y0+14);
+ ctx.fillStyle='#eef1fb';ctx.fillText(`zero point: ${BR[0].n.split(':')[0]}, glow ${Math.round(A.tc*100)}%`,x0+8,y0+h-20);
+ if(best&&best.a>0.4){ctx.fillStyle='#ffc857';ctx.fillText('most active: '+best.b.n,x0+8,y0+h-6)}}
+function capPad(){const c=$('cap');return c.hidden||c.classList.contains('title')?0:c.offsetHeight+22}
+function glowAt(pt,k,txt){const h=proj(pt),R=(6+16*k)*h.f;const g=ctx.createRadialGradient(h.x,h.y,0,h.x,h.y,R);g.addColorStop(0,`rgba(255,255,255,${0.1+0.85*k})`);g.addColorStop(.4,`rgba(255,200,87,${0.06+0.7*k})`);g.addColorStop(1,'rgba(255,200,87,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(h.x,h.y,R,0,7);ctx.fill();ctx.strokeStyle='rgba(154,165,200,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(h.x,h.y,7*h.f,0,7);ctx.stroke();ctx.fillStyle='#eef1fb';ctx.font='600 13px Manrope,sans-serif';ctx.fillText(txt,h.x+14,h.y-12)}
+function setState(s,msg){const was=L.state;L.state=s;L.msgUntil=L.t+6;['Awake','Sleep','Dream','Lucid','Hypo'].forEach(n=>$('st'+n).setAttribute('aria-pressed',n.toLowerCase()===s));
+ $('shock').disabled=!(s==='dream'||s==='lucid');setBusy(s!=='awake');
+ if(s==='sleep'){L.dream=[];$('labStatus').textContent=msg||'Deep sleep: the zero point is dim, not dark (glow 1 of 3). The senses stay open but thresholds are raised, so only a few faint dots of minimal data get in. Behind it, consolidation pulls past uses of each pattern together.'}
+ if(s==='hypo'){L.dream=[];$('labStatus').textContent=msg||'Deep hypothermia (brain cooled, flat EEG): the glow pauses while the person is still alive (#106). The stored thread is still there, and so is the ability to restart, so warming brings the glow back. It is out for good only when the thread and the ability to restart are both lost.'}
+ if(s==='dream')$('labStatus').textContent=msg||'Normal dream: a first-person movie (glow 2 of 3). Dim dream dots pass through the zero point while patterns steer your character; you watch but do not steer. They are stored weakly and fade fast, so most is reached later through chain recall.';
+ if(s==='lucid'){L.band=0.14;$('labStatus').textContent=msg||'Lucid dream: the game (glow 2.5 of 3, just below awake). No step back: the zero point stays at now, bright enough to observe yourself, so you take the controls. High control in a fragile state: it flickers and can slip back into a movie or wake you.'}
+ if(s==='awake'){L.lucidX=0;if(was==='dream'||was==='lucid'){const list=L.dream.filter(d=>d.strong&&d.life>0.15).sort((a,b)=>b.t-a.t);L.chain={t0:L.t,list};$('labStatus').textContent=msg||(list.length?'Awake: a strong dream pattern was still right there, so it comes back as a chain, one piece pulling the next. Not the whole picture.':'Awake: the dream was stored too weakly, so nothing is recalled.')}
+  else $('labStatus').textContent=msg||`Awake: the zero point glows at full brightness again.${was==='hypo'?' Warmed up: the stored thread was intact all along.':''} The gap in the thread marks the ${was==='hypo'?'cooling':'sleep'}.`}}
+function pathOn(arr,x0,col,w,alpha,dash){ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(dash||[]);ctx.beginPath();
+ arr.forEach((v,k)=>{const p=proj(wp(x0+k/N*D*VX,v[0],v[1]));k?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}
+function dimGlow(pt,k,txt){const h=proj(pt),R=(10+14*k)*h.f;const g=ctx.createRadialGradient(h.x,h.y,0,h.x,h.y,R);g.addColorStop(0,`rgba(255,255,255,${0.35+0.6*k})`);g.addColorStop(.4,`rgba(255,200,87,${0.25+0.6*k})`);g.addColorStop(1,'rgba(255,200,87,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(h.x,h.y,R,0,7);ctx.fill();ctx.fillStyle='#eef1fb';ctx.font='600 13px Manrope,sans-serif';ctx.fillText(txt,h.x+14,h.y-12)}
+function ring(x,r,col,w){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();for(let i=0;i<=32;i++){const a=i/32*6.2832,p=proj(wp(x,r*Math.cos(a),r*Math.sin(a)));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.stroke()}
+/* recall wiring: a random web in the present (x = 0) across all four rings. Points are wired to past patterns.
+   A spark at a point, observed by the zero point, recalls and applies the pattern wired to it. */
+const WIRE={on:false,auto:false,nodes:[],edges:[],pend:[],nextAuto:0,obs:null};
+(function(){const counts=[3,6,9,12];let id=0;
+ PIPES.forEach((P,ri)=>{const r0=ri?PIPES[ri-1].r:0;for(let k=0;k<counts[ri];k++){const a=rnd(0,6.2832),r=r0+rnd(0.15,0.9)*(P.r-r0);WIRE.nodes.push({i:id++,y:r*Math.cos(a),z:r*Math.sin(a),ring:ri,pid:-1,g:0})}});
+ const ns=WIRE.nodes,seen=new Set();
+ ns.forEach(a=>{ns.map(b=>[b,Math.hypot(a.y-b.y,a.z-b.z)]).filter(x=>x[0]!==a).sort((x,y)=>x[1]-y[1]).slice(0,2).forEach(([b])=>{const k=Math.min(a.i,b.i)+'-'+Math.max(a.i,b.i);if(!seen.has(k)){seen.add(k);WIRE.edges.push([a.i,b.i])}})});
+ for(let k=0;k<10;k++){const a=ns[Math.floor(rnd(0,ns.length))],b=ns[Math.floor(rnd(0,ns.length))];if(a!==b)WIRE.edges.push([a.i,b.i])}
+ // starting wires: where each example trigger lives (bark = variables, cheer = variables, seat taken = variables, similar pet = cosmic, door shout = variables, hand on shoulder = body)
+ const want=[2,2,2,3,2,1];pats.forEach((P,pi)=>{const c=ns.filter(n=>n.ring===want[pi]&&n.pid<0);if(c.length)c[Math.floor(rnd(0,c.length))].pid=pi})})();
+pats.forEach((P,i)=>rewire(i)); // more emotion weight = wired to more trigger points
+function nbrs(i){return WIRE.edges.filter(e=>e[0]===i||e[1]===i).map(e=>e[0]===i?e[1]:e[0]).filter(j=>!WIRE.nodes[j].hide)}
+function wireMsg(t){$('wireStatus').textContent=t}
+function spark(i){const vis=WIRE.nodes.filter(q=>!q.hide),n=i!=null?WIRE.nodes[i]:vis[Math.floor(rnd(0,vis.length))];n.g=1;
+ nbrs(n.i).forEach(j=>WIRE.pend.push({i:j,at:L.t+0.25,g:0.55}));
+ const ring=PIPES[n.ring].n;
+ if(L.state!=='awake'){wireMsg(`A spark in the ${ring}, but the zero point is dim and thresholds are raised, so it passes unobserved and nothing is recalled. Only a strongly learned trigger, like your own name, gets through.`);return}
+ if(n.pid<0){wireMsg(`A spark in the ${ring}. No past pattern is wired to that point, so nothing is recalled.`);return}
+ const P=pats[n.pid];
+ if(busy()){wireMsg(`A spark in the ${ring} wired to ${P.n}, but another pattern is already being applied, so this one waits its turn.`);return}
+ if(!isZP()){if(L.run&&!L.run.done)L.run.done=true;startRun(n.pid);wireMsg(`A spark in the ${ring} wired to ${P.n} fires the pattern, but there is no zero point to observe it: a patterned response, not a conscious recall.`);return}
+ WIRE.obs={i:n.i,pid:n.pid,at:L.t+0.6,t0:L.t};
+ wireMsg(`A spark in the ${ring} at a point wired to ${P.n}. The zero point observes it, so the ${P.n} pattern is recalled from the past and applied: you feel it, recall the data, and act as before.`)}
+function wireStep(dt){if(!WIRE.on)return;
+ WIRE.nodes.forEach(n=>n.g=Math.max(0,n.g-dt*0.9));
+ WIRE.pend=WIRE.pend.filter(q=>{if(L.t>=q.at){const n=WIRE.nodes[q.i];n.g=Math.max(n.g,q.g);return false}return true});
+ if(WIRE.auto&&L.t>=WIRE.nextAuto){WIRE.nextAuto=L.t+rnd(2.5,5);spark()}
+ const o=WIRE.obs;if(o&&L.t>=o.at&&!o.fired){o.fired=true;if(L.state==='awake'&&L.mem&&!busy()){if(L.run&&!L.run.done)L.run.done=true;L.sel=o.pid;pats[o.pid].show=true;startRun(o.pid);explain();[...$('pats').querySelectorAll('.pat')].forEach((x,j)=>x.setAttribute('aria-pressed',j===o.pid))}}
+ if(o&&L.t>o.t0+D+1)WIRE.obs=null}
+function drawWire(p){if(!WIRE.on)return;const ns=WIRE.nodes;
+ for(const [a,b] of WIRE.edges){const A=ns[a],B=ns[b];if(A.hide||B.hide)continue;const g=Math.max(A.g,B.g);line(wp(0,A.y,A.z),wp(0,B.y,B.z),`rgba(190,200,255,${0.25+0.6*g})`,1+1.5*g)}
+ for(const n of ns){if(n.hide)continue;if(n.pid>=0&&pats[n.pid].show){const P=pats[n.pid],w=Math.min(4,0.5+P.uses*3/L.reps),v=P.mean[Math.round(N*0.35)],tg=wp(LX+0.35*D*VX,v[0],v[1]),hot=n.g>0.2||(WIRE.obs&&WIRE.obs.i===n.i);
+   ctx.globalAlpha=hot?0.9:0.3;ctx.setLineDash(hot?[]:[3,5]);line(wp(0,n.y,n.z),tg,P.c,w);ctx.setLineDash([]);ctx.globalAlpha=1}
+  const q=proj(wp(0,n.y,n.z)),col=n.pid>=0?pats[n.pid].c:'#c8d0ff';ctx.fillStyle=col;ctx.globalAlpha=0.65+0.35*n.g;ctx.beginPath();ctx.arc(q.x,q.y,(n.pid>=0?4.5:3)*q.f*(1+1.2*n.g),0,7);ctx.fill();ctx.globalAlpha=1;
+  if(n.g>0.3){ctx.strokeStyle=`rgba(255,255,255,${n.g})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(q.x,q.y,(6+10*(1-n.g))*q.f,0,7);ctx.stroke()}}
+ const o=WIRE.obs;if(o&&L.t<o.t0+2.5){const n=ns[o.i];ctx.setLineDash([2,4]);line(wp(0,p.y,p.z),wp(0,n.y,n.z),'rgba(255,255,255,.9)',1.5);ctx.setLineDash([]);label(wp(0,n.y,n.z),'observed → recall','#fff',8,14)}}
+function drawLab(){
+ const ax='rgba(154,165,200,.2)';
+ if(showAxes){line(wp(-PAST,0,0),wp(FUT,0,0),ax,1);line(wp(0,-1,0),wp(0,1,0),ax,1);line(wp(0,0,-1),wp(0,0,1),ax,1);
+  for(let s=-10;s<=5;s++){const x=s*VX;if(x<-PAST||x>FUT||!s)continue;line(wp(x,-.04,0),wp(x,.04,0),ax,1)}
+  label(wp(-PAST,0,0),'past','#9aa5c8',-8,16);label(wp(FUT,0,0),'future','#9aa5c8',-20,16);label(wp(0,1.14,0),'state A','#9aa5c8',6,0);label(wp(0,0,1),'state B','#9aa5c8',6,0)}
+ if(!L.mem){for(const d of L.dots){const p=proj(wp(0,d.y,d.z));ctx.fillStyle=`rgba(255,255,255,${d.life})`;ctx.beginPath();ctx.arc(p.x,p.y,4*p.f,0,7);ctx.fill()}
+  label(wp(0,.35,0),'0 = now: each dot vanishes','#eef1fb',-60,0);return}
+ // emotional history: each learned pattern is a thread that thickens with use, just behind zero
+ const zf=proj(wp(LX+0.6,0,0)).f;
+ pats.forEach((P,i)=>{if(!P.show)return;const on=i===L.sel,al=on?1:0.4,sh=shp(P),fz=a=>a.map((v,k)=>{const q=nz(k/N,i);return[v[0]*sh[0]+q[0],(v[1]*sh[0]+q[1])*sh[1]]}),fm=fz(P.mean);
+  if(on){for(const tr of P.traces)pathOn(fz(tr.path),LX,tr.spiked?'#ff5c6c':P.c,1,0.3);
+   pathOn(fm,LX,P.c,(2+1.6*Math.min(P.uses*10/L.reps,18))*zf,0.25)}
+  pathOn(fm,LX,P.c,(on?2.5:1.5)*zf,on?0.95:0.35);
+  let km=0,best=-1;fm.forEach((v,k)=>{const m=Math.hypot(v[0],v[1]);if(m>best){best=m;km=k}});
+  const v=fm[km];label(wp(LX+km/N*D*VX,v[0],v[1]),`${P.n} · used ${P.uses}×`,on?P.c:'rgba(154,165,200,.7)',8,-8)});
+ if(showPipes){
+  for(const P of PIPES){for(let x=-3;x<=FUT+1e-6;x+=0.75)ring(x,P.r,`rgba(${P.c},.13)`,1);
+   for(const [y,z] of [[P.r,0],[-P.r,0],[0,P.r],[0,-P.r]])line(wp(-PAST,y,z),wp(FUT,y,z),`rgba(${P.c},.09)`,1);
+   label(wp(-0.12,P.r,0),P.n,`rgba(${P.c},.95)`,-8,-4)}
+  // the self sleeve: one ring per dot, sliding back with it, joined by thin memory threads
+  const hs=L.hist,st=3;
+  for(let i=0;i<hs.length;i+=st){const h=hs[i],al=0.04+0.12*i/hs.length;ring((h.t-L.t)*VX,h.band,`rgba(255,210,90,${al})`,1)}
+  for(let k=0;k<8;k++){const a=k/8*6.2832,ca=Math.cos(a),sa=Math.sin(a);ctx.strokeStyle='rgba(255,210,90,.28)';ctx.lineWidth=0.8;ctx.beginPath();
+   hs.forEach((h,i)=>{const p=proj(wp((h.t-L.t)*VX,h.band*ca,h.band*sa));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});
+   const p0=proj(wp(0,L.band*ca,L.band*sa));ctx.lineTo(p0.x,p0.y);ctx.stroke()}
+  if(L.state==='sleep'||L.state==='dream'||L.state==='hypo'||!isZP()){}else{ring(L.lucidX,L.band,'rgba(255,210,90,.95)',2.5);label(wp(L.lucidX,-L.band-.06,0),'self band','#ffd25a',-26,14)}}
+ drawWire(present(L.t));
+ if(L.cube)drawCube();
+ if(L.feel2)drawFeel();
+ if(L.brain)drawBrain();
+ if(L.t-L.missT<3){const q=proj(wp(0.45,0.25,0.1));ctx.setLineDash([3,4]);ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(q.x,q.y,9*q.f,0,7);ctx.stroke();ctx.setLineDash([]);label(wp(0.45,0.25,0.1),'expected dot, missing: still observed','#fff',-90,-16)}
+ if(L.spread>0.02&&L.run){const P=pats[L.run.pid];ctx.globalAlpha=0.55;ring(0,L.spread,P.c,3);ctx.globalAlpha=0.2;ring(0,L.spread*0.8,P.c,6);ctx.globalAlpha=1;const zn=PIPES.find(Q=>L.spread<=Q.r+0.001)||PIPES[3];label(wp(0,-L.spread-.05,0),`${P.n} spreads to the ${zn.n}`,P.c,-30,16)}
+ // dreams pass through the zero point: a movie (dim, dashed) or the game (lucid, steady)
+ if(L.dream.length&&(L.state==='dream'||L.state==='lucid')){const lucid=L.state==='lucid';
+  ctx.setLineDash(lucid?[]:[2,6]);ctx.strokeStyle=lucid?'rgba(61,219,217,.6)':'rgba(200,170,255,.3)';ctx.lineWidth=lucid?1.6:1;ctx.beginPath();let f=true;
+  for(const d of L.dream){const p=proj(wp((d.t-L.t)*VX,d.y,d.z));f?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);f=false}ctx.stroke();ctx.setLineDash([]);
+  for(const d of L.dream){const p=proj(wp((d.t-L.t)*VX,d.y,d.z));ctx.fillStyle=lucid?`rgba(160,240,235,${0.7*d.life})`:`rgba(210,190,255,${0.5*d.life})`;ctx.beginPath();ctx.arc(p.x,p.y,2.4*p.f,0,7);ctx.fill()}
+  label(wp(-0.6,0.95,0),lucid?'lucid dream: the game, you take the controls':'normal dream: a first-person movie, patterns steer','rgba(210,190,255,.9)',-60,0)}
+ // waking: chain recall, one piece pulling the next
+ if(L.chain&&L.state==='awake'&&L.chain.list.length&&L.t<L.chain.t0+L.chain.list.length*0.18+5){const C=L.chain,lit=C.list.filter((d,i)=>L.t>=C.t0+i*0.18),fade=Math.max(0,Math.min(1,(C.t0+C.list.length*0.18+5-L.t)/2));
+  ctx.strokeStyle=`rgba(210,190,255,${0.8*fade})`;ctx.lineWidth=1.5;ctx.beginPath();lit.forEach((d,i)=>{const p=proj(wp((d.t-L.t)*VX,d.y,d.z));i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke();
+  for(const d of lit){const p=proj(wp((d.t-L.t)*VX,d.y,d.z));ctx.fillStyle=`rgba(230,215,255,${fade})`;ctx.beginPath();ctx.arc(p.x,p.y,3*p.f,0,7);ctx.fill()}
+  if(lit.length){const e=lit[lit.length-1];label(wp((e.t-L.t)*VX,e.y+.12,e.z),'chain recall: one piece pulls the next',`rgba(230,215,255,${fade})`,-40,0)}}
+ // the lived thread, as dots, sliding back from zero
+ const n=L.hist.length,every=zoom>2.5?1:3,bl=(1-L.sharp)*0.12;
+ for(let i=1;i<n;i++){const a=L.hist[i-1],b=L.hist[i];if(b.dim){const pd=proj(wp((b.t-L.t)*VX,b.y,b.z));ctx.fillStyle='rgba(255,255,255,.3)';ctx.beginPath();ctx.arc(pd.x,pd.y,1.4*pd.f,0,7);ctx.fill();continue}if(b.t-a.t>0.2||a.dim)continue;const ja=a.j||[0,0],jb=b.j||[0,0];const pa=proj(wp((a.t-L.t)*VX,a.y+ja[0]*bl,a.z+ja[1]*bl)),pb=proj(wp((b.t-L.t)*VX,b.y+jb[0]*bl,b.z+jb[1]*bl));const al=(0.2+0.6*i/n)*(0.3+0.7*L.sharp);
+  ctx.strokeStyle=b.pid>=0?(b.mix&&!pats[b.pid].oneShot?pats[(b.pid+Math.floor(b.t*2.5))%6].c:pats[b.pid].c):`rgba(255,200,87,${al})`;ctx.globalAlpha=b.pid>=0?.6:1;ctx.lineWidth=(b.pid>=0?2:1.5)*pb.f;ctx.setLineDash(L.sharp<0.5?[2,5]:[]);ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+  if(i%every===0){ctx.fillStyle=`rgba(255,255,255,${al})`;ctx.beginPath();ctx.arc(pb.x,pb.y,1.8*pb.f,0,7);ctx.fill()}}
+ // prediction ahead of zero, from the stored thread
+ const r=L.run;if(r&&!r.done&&!r.bg){const Q=pats[r.pid],amp=emoAmp(),sh=shp(Q);ctx.setLineDash([6,6]);ctx.strokeStyle=Q.c;ctx.lineWidth=2.5;ctx.beginPath();let first=true;
+  for(let i=0;i<=60;i++){const u=i/60,t=r.t0+u*D;if(t<L.t)continue;const v=samp(r.before,u),b=base(t),p=proj(wp((t-L.t)*VX,b[0]*amp+v[0]*sh[0]+nz(u,r.pid)[0],b[1]*amp+(v[1]*sh[0]+nz(u,r.pid)[1])*sh[1]));first?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);first=false}
+  ctx.stroke();ctx.setLineDash([]);label(wp(FUT*.6,.75,0),'predicted from the stored thread',Q.c,-60,0)}
+ const p=present(L.t);
+ const zk=glowK();
+ if(L.state!=='awake'){const d=(L.state==='dream'||L.state==='lucid')&&L.dream.length?L.dream[L.dream.length-1]:{y:0,z:0},tn=NOW();
+  const fl=L.state==='lucid'?0.86+0.14*Math.sin(tn/90)*Math.sin(tn/37):L.state==='dream'?0.9+0.1*Math.sin(tn/400):1;
+  glowAt(wp(0,d.y,d.z),zk*fl,{sleep:'0 = now · deep sleep: dim, not dark',dream:'0 = now · normal dream: watching (dim)',lucid:'0 = now · lucid: bright, flickering',hypo:'0 = now · paused, thread kept'}[L.state])}
+ else if(!isZP())glowAt(wp(0,p.y,p.z),zk,'observation point · patterned observer')
+ else if(L.sharp<0.999)dimGlow(wp(0,p.y,p.z),L.sharp,'0 = now · blurry');
+ else glow(wp(0,p.y,p.z),'0 = now · '+L.feel.split(':')[0]);
+}
+// lab controls
+function renderPats(){$('pats').innerHTML=pats.map((p,i)=>`<div class="pi"><input type="checkbox" ${p.show?'checked':''} aria-label="Show ${p.n}"><button class="pat" style="--c:${p.c}" aria-pressed="${i===L.sel}">${p.n}</button></div>`).join('');
+[...$('pats').children].forEach((el,i)=>{el.querySelector('input').onchange=e=>{pats[i].show=e.target.checked;applyWiring()};
+ el.querySelector('button').onclick=()=>{L.sel=i;pats[i].show=true;el.querySelector('input').checked=true;[...$('pats').querySelectorAll('.pat')].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));explain()}})}
+renderPats();
+function explain(){const P=pats[L.sel],th=P.uses<3?'thin':P.uses<8?'thickening':'thick';
+ $('actW').value=P.act;$('emoW').value=P.emo;$('actOut').textContent=P.act.toFixed(2);$('emoOut').textContent=P.emo.toFixed(2);
+ const wn=WIRE.nodes.filter(n=>n.pid===L.sel).length,zn=(PIPES.find(Q=>P.emo<=Q.r+0.001)||PIPES[3]).n;
+ $('explain').innerHTML=`<div><b>Two dials:</b> action ${P.act.toFixed(2)} (which move, how strongly) · emotion ${P.emo.toFixed(2)} (spreads out to the ${zn}; wired to ${wn} trigger point${wn===1?'':'s'})${P.emo<0.05?'. No emotion weight: a flat 2D pattern. It fires its move, but nothing spreads (like a reflex, or a robot\'s reward-shaped move)':''}.</div>${P.fresh?'<div><b>Fresh line:</b> one specific line, one exact trigger. Not a pattern yet.</div>':''}<div><b>Learned earlier:</b> ${P.learned}</div><div><b>Trigger now:</b> ${P.trigger}</div><div><b>Reaction:</b> ${P.react}</div><div style="color:#9aa5c8">Used ${P.uses} time${P.uses>1?'s':''}, so its thread is ${th}. Each use is shaped by the moment and stored back, so the thread thickens and slowly shifts. Faint lines are past uses; red ones were broken by a spike.</div>`}
+function setMem(on){if(L.state!=='awake'){L.state='awake';L.lucidX=0;L.dream=[];['Awake','Sleep','Dream','Lucid','Hypo'].forEach(n=>$('st'+n).setAttribute('aria-pressed',n==='Awake'));$('shock').disabled=true}L.mem=on;L.hist=[];L.dots=[];L.run=null;L.queue=0;L.batch=0;L.nextAt=null;L.emoT=L.t;$('memOn').setAttribute('aria-pressed',on);$('memOff').setAttribute('aria-pressed',!on);
+ setBusy(false);$('spike').disabled=true;$('result').textContent='';
+ if(!on)$('readout').innerHTML='<div><b>Memory off:</b> no storage, so no thread, no patterns, no self band. A function, not an observer with a past.</div>';
+ if(!on)$('labStatus').textContent='Memory off: each observation appears at zero and is gone. No memory, so no thread and no emotional history.'}
+$('memOn').onclick=()=>{setMem(true);wireUI()};$('memOff').onclick=()=>{setMem(false);wireUI()};
+$('apply').onclick=()=>{if(L.mem&&!busy()){if(L.run)L.run.done=true;L.batch=0;startRun()}};
+$('apply10').onclick=()=>{if(L.mem&&!busy()){if(L.run)L.run.done=true;L.batch=10;L.batchPid=L.sel;L.queue=9;startRun()}};
+$('spike').onclick=spike;
+$('calm').onclick=()=>{if(L.mem)L.calmUntil=L.t+15};
+$('pipesOn').onchange=e=>showPipes=e.target.checked;
+$('stAwake').onclick=()=>setState('awake');$('stSleep').onclick=()=>{if(L.mem)setState('sleep')};$('stDream').onclick=()=>{if(L.mem){if(L.state==='awake')L.dream=[];setState('dream')}};$('stLucid').onclick=()=>{if(L.mem){if(L.state==='awake')L.dream=[];setState('lucid')}};$('stHypo').onclick=()=>{if(L.mem)setState('hypo')};
+$('nameBtn').onclick=()=>{if(L.state==='hypo'){$('labStatus').textContent='No response: the glow is paused, so even your name cannot get through. The stored thread is still there; warming restarts the glow.';L.msgUntil=L.t+6;return}
+ if(L.state!=='awake'){setState('awake','Your own name: a strongly learned trigger gets through the raised thresholds and wakes you. (Proposed test: a stranger\'s name, called every night until it wakes you, should become such a trigger.)');return}
+ $('labStatus').textContent='Your name, while awake: a strongly learned trigger, so the zero point turns to it at once.';L.msgUntil=L.t+5};
+function setDials(a,e){const P=pats[L.sel];if(a!=null)P.act=a;if(e!=null){P.emo=e;rewire(L.sel)}explain();applyWiring()}
+$('actW').oninput=e=>setDials(+e.target.value,null);$('emoW').oninput=e=>setDials(null,+e.target.value);
+document.querySelectorAll('.dp').forEach(b=>b.onclick=()=>{setDials(+b.dataset.a,+b.dataset.e);$('result').textContent=`${pats[L.sel].n} set to "${b.textContent}": action ${b.dataset.a}, emotion ${b.dataset.e}. Apply it to see the move and the spread.`});
+$('always').onchange=e=>{L.always=e.target.checked;$('result').textContent=L.always?'Every moment a pattern is being applied, quietly: the thread is never pattern-free.':''};
+function cubeMsg(){const n=L.kind==='noodle';$('cubeStatus').textContent=(n?'Human pattern: wide and intricate, like tangled noodles. Mixed emotions at once (colours), precise actions, and many attachment points (white dots), so triggers sit close and recall and adjustment are easier.':'Animal pattern: a fairly simple arc. Even when wide, it fills little of the cube, with few attachment points (white dots).')+(L.prac<4?' Practice is low: the line still shakes.':L.prac<8?' Practice is solidifying it.':' Well practised: solid, and prediction keeps control high.')}
+$('cubeOn').onchange=e=>{L.cube=e.target.checked;cubeMsg()};
+function setKind(k){L.kind=k;$('kArc').setAttribute('aria-pressed',k==='arc');$('kNoodle').setAttribute('aria-pressed',k==='noodle');cubeMsg();$('result').textContent=k==='noodle'?'Human patterns: press Apply to see an intricate, noodle-like pattern run, with mixed emotions (changing colours) at once.':'Animal patterns: press Apply to see a simpler, smoother arc.'}
+[['kArc','arc'],['kNoodle','noodle']].forEach(([id,k])=>$(id).onclick=()=>setKind(k));
+$('prac').oninput=e=>{L.prac=+e.target.value;$('pracOut').textContent=L.prac;cubeMsg()};
+$('pracBtn').onclick=()=>{if(L.mem&&!busy()&&L.state==='awake'){if(L.run)L.run.done=true;L.batch=0;startRun()}L.cube=true;$('cubeOn').checked=true;const was=L.prac;L.prac=Math.min(10,L.prac+1);$('prac').value=L.prac;$('pracOut').textContent=L.prac;
+ if(was<4){L.band=Math.max(PIPES[0].r*0.6,L.band*0.75);$('cubeStatus').textContent='A first try: the new pattern is unfamiliar, so control shakes and the self band shrinks.'}
+ else if(was<8){$('cubeStatus').textContent='Practice: each try solidifies the pattern, and the shaking fades.'}
+ else{L.band=Math.min(L.lvMax,L.band+0.1);$('cubeStatus').textContent='Practised: the pattern now predicts what comes next, so control is restored and the band widens.'}};
+$('brainOn').onchange=e=>{L.brain=e.target.checked;$('brainStatus').textContent=L.brain?'Schematic brain map (#88-95): the zero point is the thalamus-cortex loop echoing richly (its glow is measurable as PCI); the brainstem sets brightness; the hippocampus binds new lines and sleep moves them to cortex; basal ganglia and cerebellum hold skills, the cerebellum predicts self-loops; amygdala, body routes and noradrenaline/dopamine carry emotion spread; dopamine tracks control and the hope margin; default mode network = inner mind; insula = body ring; anterior prefrontal = Level 3. Try Apply, Sleep, Level 3.':''};
+$('feelOn').onchange=e=>{L.feel2=e.target.checked;$('feelStatus').textContent=L.feel2?'Two people, one red. The red arrives through the same channel (the red line), then lights up each person\'s own web of past patterns. The feel of red is those relations: what it triggers and how it shifts the band.':''};
+$('redBtn').onclick=()=>{L.feel2=true;$('feelOn').checked=true;L.redT=L.t;$('feelStatus').textContent='Red appears. The zero point is influenced by the trigger, and through it by past patterns, every moment. Same channel, different webs: each person\'s red feels like their own.'};
+$('missBtn').onclick=()=>{if(L.state!=='awake')return;L.missT=L.t;L.band=Math.max(PIPES[0].r*0.6,L.band*0.85);$('feelStatus').textContent='Expected data did not come. The absence is observed too: the stored thread predicted a dot, nothing arrived, and the band shakes a little.'};
+$('wiring').oninput=e=>{L.wiring=+e.target.value;applyWiring();explain()};
+$('fearNew').onclick=()=>{if(!L.mem){setMem(true);wireUI()}if(L.state!=='awake')setState('awake');let P=pats.find(q=>q.oneShot);
+ if(!P){P={n:'One-shot fear',c:'#f1f5f9',f:u=>[-0.75*S(u),1.05*G(u,.14,.07)+0.3*S(u)*(1-u)],learned:'Once, a dog behind a gate lunged at you. It never happened again.',trigger:'Now: the exact same gate, the same rattle.',react:'An instant freeze and a racing heart, almost a copy of that day.',oneShot:true,act:0.9,emo:0.95,show:true};pats.push(P)}
+ const pi=pats.indexOf(P);resetPat(P);P.fresh=true;P.show=true;WIRE.nodes.forEach(n=>{if(n.pid===pi)n.pid=-1});
+ if(!WIRE.on){WIRE.on=true;$('wireOn').checked=true;wireUI()}
+ const c=WIRE.nodes.filter(n=>n.ring===2&&n.pid<0&&!n.hide),t=c.length?c[Math.floor(rnd(0,c.length))]:WIRE.nodes.find(n=>n.pid<0);t.pid=pi;t.g=1;P.trig=t.i;
+ L.sel=pi;renderPats();explain();$('fearTrig').disabled=false;
+ $('fearStatus').textContent='One terrifying event: a single, specific fresh line (white), wired to one exact trigger point. It is not a pattern yet. Try the exact trigger, or sleep (replay counts as recall).'};
+$('fearTrig').onclick=()=>{const P=pats.find(q=>q.oneShot);if(P&&P.trig!=null){if(L.state!=='awake')setState('awake');if(L.run&&L.run.bg)L.run.done=true;spark(P.trig)}};
+const GRP=[...new Set(SYSTEMS.map(x=>x.g))];
+$('sysSel').innerHTML='<option value="">Choose a system…</option>'+GRP.map(g=>`<optgroup label="${g}">`+SYSTEMS.filter(x=>x.g===g).map(x=>`<option value="${x.id}">${x.n}</option>`).join('')+'</optgroup>').join('');
+$('sysSel').onchange=e=>{const x=SYSTEMS.find(q=>q.id===e.target.value);if(!x)return;
+ if(L.state!=='awake')setState('awake');
+ if(x.v==='Function'){setMem(false);wireUI()}else if(!L.mem){setMem(true);wireUI()}
+ L.wiring=x.w[0];$('wiring').value=L.wiring;
+ const em=x.E===2?null:(x.E===1||x.E==='1?')?0.3:0;
+ pats.forEach((P,i)=>{if(em===null){if(P.emo<0.5)P.emo=DIALS[i]?DIALS[i][1]:0.95}else P.emo=em;rewire(i)});
+ const lv=x.v!=='Zero point'?'none':/^Level 2 \(high\)/.test(x.lv)?'l2t':/^Level 2 \(middle\)/.test(x.lv)?'l2m':/^Level 2 \(low\)/.test(x.lv)?'l2a':'l1s';
+ setLevel(lv);setKind(/human/i.test(x.g)?'noodle':'arc');applyWiring();explain();
+ const E=x.E===2?'2 (patterns spread through the whole system)':x.E==='NT'?'not tested (shown low)':x.E;
+ $('sysInfo').innerHTML=`<div><b>${x.n}</b> (${x.g})</div><div><b>Matrix verdict:</b> ${x.v}${x.firm?' (firm)':` (provisional: ${x.hi} if ${x.open.join(', ')} pass)`}</div>${x.lv?`<div><b>Level of self:</b> ${x.lv}</div>`:''}<div><b>Wiring:</b> ${x.w[0]===x.w[1]?x.w[0]:x.w[0]+' to '+x.w[1]} of 6 (cut at 4) · <b>Emotion gate E:</b> ${E}</div>${x.a?`<div><b>Author's call:</b> ${x.a}</div>`:''}<div style="color:#9aa5c8">The demo now shows ${x.v==='Function'?'a function: no storage, so memory is off and each dot vanishes':x.v==='Zero point'?'a zero point at this level of self':'a patterned observer: a dim glow and no zero point'}. Untested criteria are shown at their low value. Anyone can check whether a system meets these conditions; whether meeting them is consciousness can be tested, not proved (#104).</div>`};
+$('shock').onclick=()=>{const P=pats[0];L.dream=L.dream.concat(P.mean.filter((_,k)=>k%3===0).map((v,k)=>({t:L.t-2.2+k*0.15,y:v[0]*1.2,z:v[1]*1.2,pid:0,strong:true,life:1})));setState('awake','Pattern shock: a fear pattern stirred in the dream was unstable and low-control, so it woke the system. It was still right there, so it comes back as a chain.');L.band=Math.max(PIPES[0].r*0.6,L.band*0.5)};
+$('sharp').oninput=e=>{L.sharp=+e.target.value;$('sharpOut').textContent=Math.round(L.sharp*100)+'%'};
+$('reps').oninput=e=>{L.reps=+e.target.value;$('repsOut').textContent=L.reps};
+function setLevel(k){const c=LV[k];L.lv=k;L.swingK=c.k;L.lvMax=c.max;L.band=Math.min(L.band,c.max);L.deepT=L.t+4;
+ document.querySelectorAll('.lv').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===k));
+ $('lvStatus').textContent={l2m:'Middle of Level 2: a steadier band reaching into the variables.',l1s:'Level 1: a small band and big swings.',none:'Free: no level preset.',l1:'Level 1 infant: a small band between inner mind and body, and big swings. Try the carer\'s touch.',l2a:'Early Level 2: steadier. Each "mama" reward widens the band a little for good.',l2t:'Top of Level 2: a steady band reaching the edge of the variables. Mastery: it stays wide.',l3:'Level 3: deep questions keep reshaping the band.'}[k]}
+document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>setLevel(b.dataset.l));
+$('touch').onclick=()=>{L.touchUntil=L.t+8;$('lvStatus').textContent='Carer\'s touch: swings calm down and the band can grow while it lasts.'};
+$('mama').onclick=()=>{L.lvMax=Math.min(0.98,L.lvMax+0.05);L.band=Math.min(L.lvMax,L.band+0.12);$('lvStatus').textContent='"Mama" reward: the band widens and its limit grows a little for good.'};
+$('win').onclick=()=>{if(L.state!=='awake')return;L.overT=L.t;L.band=0.97;$('lvStatus').textContent='Win in chaos: the band swells out to the cosmic ring (overconfidence), then shrinks back. Mastery would stay wide.'};
+function wireUI(){const on=WIRE.on&&L.mem;$('sparkBtn').disabled=$('autoSpark').disabled=$('wireLearn').disabled=!on}
+$('wireOn').onchange=e=>{WIRE.on=e.target.checked;wireUI();wireMsg(WIRE.on?'Recall wiring: a random web of points in the present, across all four rings. Coloured points are wired to a past pattern; grey points are wired to nothing yet. Spark a point to see recall. Drag the picture to look at the web face-on.':'')};
+$('sparkBtn').onclick=()=>spark();
+$('autoSpark').onclick=()=>{WIRE.auto=!WIRE.auto;WIRE.nextAuto=L.t+0.5;$('autoSpark').setAttribute('aria-pressed',WIRE.auto);$('autoSpark').textContent='Auto sparks: '+(WIRE.auto?'on':'off')};
+$('wireLearn').onclick=()=>{const free=WIRE.nodes.filter(n=>n.pid<0);if(!free.length){wireMsg('Every point is already wired.');return}const n=free[Math.floor(rnd(0,free.length))];n.pid=L.sel;n.g=1;wireMsg(`New experience: a point in the ${PIPES[n.ring].n} is now wired to ${pats[L.sel].n}. A spark there will recall it.`)};
+$('resetLearn').onclick=()=>{pats.forEach(resetPat);explain();$('result').textContent='Learning reset: every pattern is back to one thin thread.'};
+/* ---------- shared ---------- */
+function setMode(m){if(m!==mode){PAN={x:0,y:0,z:0};CAM=null;setZoom(m==='life'&&LV2.follow?4:1);LV2.snap=true}mode=m;$('tabStory').setAttribute('aria-pressed',m==='story');$('tabLab').setAttribute('aria-pressed',m==='lab');$('tabLife').setAttribute('aria-pressed',m==='life');
+ $('storyCard').hidden=m!=='story';$('labCard').hidden=m!=='lab';$('lifeCard').hidden=m!=='life';$('readout').style.display=m==='story'?'none':'';
+ if(m==='lab'){yaw=STD.yaw;pitch=STD.pitch;autoTurn=false}else if(m==='life'){lifeView(LV2.view)}else{autoTurn=true;yaw=0.6;pitch=0.35}if(m!=='life')legend()}
+function legend(){$('legend').innerHTML=mode==='story'?'<span style="--c:#fff">Dot: one observation</span><span style="--c:var(--gold)">Thread: memory joining the dots</span><span style="--c:var(--teal)">Zone: a learned emotion pattern</span><span style="--c:var(--red)">Cut: amnesia</span>'
+ :'<span style="--c:#fff">Dot: one observation</span><span style="--c:var(--gold)">Thread: the past, sliding back from zero</span><span style="--c:#9aa5c8">Thick coloured thread: an emotion pattern, thickened by every use</span><span style="--c:var(--red)">Red trace: a use broken by a sudden spike</span><span style="--c:#9aa5c8">Dashed: predicted path ahead</span><span style="--c:#9aa5c8">All four rings together: the home channel (gradient of control)</span><span style="--c:rgb(80,220,120)">Inner mind</span><span style="--c:rgb(255,230,90)">Body</span><span style="--c:rgb(255,150,50)">Variables</span><span style="--c:rgb(255,70,70)">Cosmic</span><span style="--c:#ffd25a">Bright ring and sleeve: self band, the perceived self; thin threads: perceived memory</span><span style="--c:#c8d0ff">Step 5 web at zero: recall wiring; a coloured point is wired back to that pattern</span><span style="--c:rgb(210,190,255)">Dream dots: a movie (dashed) or the game (teal)</span><span style="--c:#f1f5f9">White thread: a one-shot fresh line</span><span style="--c:#9aa5c8">Coloured ring at zero: how far a pattern\'s emotion spreads</span>'}
+$('tabStory').onclick=()=>setMode('story');$('tabLab').onclick=()=>setMode('lab');$('tabLife').onclick=()=>{const fresh=mode!=='life';setMode('life');if(fresh)lifeDive()};
+$('stdView').onclick=()=>{CAM=null;PAN={x:0,y:0,z:0};if(mode==='life'){lifeView(LV2.view);if(LV2.follow)setZoom(4)}else{yaw=STD.yaw;pitch=STD.pitch;setZoom(1)}autoTurn=false};
+$('axes').onchange=e=>showAxes=e.target.checked;
+$('speed').oninput=e=>{speed=+e.target.value;$('speedOut').textContent=speed.toFixed(2).replace(/0$/,'')+'×'};
+$('zoom').oninput=e=>{CAM=null;zoom=+e.target.value;$('zoomOut').textContent=zoom.toFixed(1).replace(/\.0$/,'')+'×'};
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};
+$('play').textContent=playing?'Pause':'Play';
+// moving the picture: PAN is where the camera looks, so turning always happens around the part being looked at
+const NOMO=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let PAN={x:0,y:0,z:0},CAM=null,moveTool=false;const PTS=new Map();let pinch=null;
+function setZoom(z){zoom=Math.max(1,Math.min(12,z));$('zoom').value=zoom;$('zoomOut').textContent=zoom.toFixed(1).replace(/\.0$/,'')+'×'}
+function shiftPan(a,b){trig();const c=(v,m)=>Math.max(-m,Math.min(m,v));PAN={x:c(PAN.x+a*CYw-b*SYw*SPt,1.3),y:c(PAN.y+b*CPt,1),z:c(PAN.z-a*SYw-b*CYw*SPt,1)}}
+function panBy(dx,dy){const s=fit()*zoom;shiftPan(-dx/s,dy/s)}
+function zoomAt(mx,my,z){const s0=fit()*zoom;setZoom(z);const s1=fit()*zoom,k=1/s0-1/s1;shiftPan((mx-W/2)*k,-(my-H/2)*k)}
+function camTo(o,d){const to={yaw,pitch,zoom,pan:{...PAN},...o};if(NOMO||!d){yaw=to.yaw;pitch=to.pitch;setZoom(to.zoom);PAN={...to.pan};CAM=null;return}CAM={a:{yaw,pitch,zoom,pan:{...PAN}},b:to,t:0,d}}
+function camStep(dt){if(!CAM)return;CAM.t+=dt;const u=Math.min(1,CAM.t/CAM.d),e=u*u*(3-2*u),a=CAM.a,b=CAM.b,m=(p,q)=>p+(q-p)*e;yaw=m(a.yaw,b.yaw);pitch=m(a.pitch,b.pitch);setZoom(a.zoom*Math.pow(b.zoom/a.zoom,e));PAN={x:m(a.pan.x,b.pan.x),y:m(a.pan.y,b.pan.y),z:m(a.pan.z,b.pan.z)};if(u>=1)CAM=null}
+const curs=()=>fig.style.cursor=drag?'grabbing':moveTool?'move':'grab';
+function setTool(m){moveTool=m;$('tlRot').setAttribute('aria-pressed',!m);$('tlMove').setAttribute('aria-pressed',m);curs()}
+$('tlRot').onclick=()=>setTool(false);$('tlMove').onclick=()=>setTool(true);
+const mid=()=>{const [a,b]=[...PTS.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1}};
+fig.addEventListener('pointerdown',e=>{CAM=null;PTS.set(e.pointerId,{x:e.clientX,y:e.clientY});try{fig.setPointerCapture(e.pointerId)}catch(_){}
+ if(PTS.size===2){pinch=mid();drag=null;return}
+ drag={x:e.clientX,y:e.clientY,yaw,pitch,move:moveTool!==(e.shiftKey||e.button===2||e.button===1)};if(e.button===2||e.button===1)drag.move=true;if(e.button===1)e.preventDefault();curs()});
+fig.addEventListener('pointermove',e=>{if(!PTS.has(e.pointerId))return;PTS.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(PTS.size===2&&pinch){const m=mid(),r=fig.getBoundingClientRect();panBy(m.x-pinch.x,m.y-pinch.y);zoomAt(m.x-r.left,m.y-r.top,zoom*m.d/pinch.d);pinch=m;return}
+ if(!drag)return;if(drag.move){panBy(e.clientX-drag.x,e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;return}
+ yaw=drag.yaw+(e.clientX-drag.x)*0.01;pitch=Math.max(-1.2,Math.min(1.2,drag.pitch+(e.clientY-drag.y)*0.01))});
+const drop=e=>{PTS.delete(e.pointerId);pinch=null;drag=null;curs()};fig.addEventListener('pointerup',drop);fig.addEventListener('pointercancel',drop);
+fig.addEventListener('contextmenu',e=>e.preventDefault());
+fig.addEventListener('wheel',e=>{e.preventDefault();CAM=null;const r=fig.getBoundingClientRect(),dy=e.deltaMode?e.deltaY*32:e.deltaY;zoomAt(e.clientX-r.left,e.clientY-r.top,zoom*Math.exp(-Math.max(-240,Math.min(240,dy))*0.0016))},{passive:false});
+window.addEventListener('keydown',e=>{if(TR.on){if(e.key==='ArrowRight')tourJump(TR.i+1);else if(e.key==='ArrowLeft')tourJump(TR.i-1);else if(e.key==='Escape')tourStop();return}if(mode!=='story')return;if(e.key==='ArrowRight')setScene(scene+1);if(e.key==='ArrowLeft')setScene(scene-1)});
+let sAcc=0,last=NOW();
+let FT=16;const LCAM={x:0,y:0,z:0};
+function step(dt){
+ if(playing){if(autoTurn&&!drag)yaw+=0.0025*speed;
+  if(mode==='story'){sAcc+=speed;while(sAcc>=1){sAcc--;storyStep()}}else if(mode==='lab')labStep(dt*(L.batch?Math.max(speed,1.5):speed));else if(LV2.playing)lifeStep(dt*speed)}
+ TRstep(dt);camStep(dt);
+ const k=Math.min(1,(zoom-1)/1.5);let fc={x:0,y:0,z:0};
+ if(mode==='lab'){if(L.mem){const pr=present(L.t);fc=wp(0,pr.y,pr.z)}else fc=wp(0,0,0)}else if(mode==='life'){const q=lifeIdx(),w=LV2.follow?lw(LF.X[q],LF.Y[q],LF.Z[q]):{x:0,y:0,z:0},e=LV2.snap||NOMO?1:1-Math.exp(-dt*5);LV2.snap=false;for(const c of 'xyz'){LCAM[c]+=(w[c]-LCAM[c])*e;if(Math.abs(w[c]-LCAM[c])<2e-4)LCAM[c]=w[c]}fc=LCAM}else fc=head;
+ const kk=mode==='life'?1:k;cen={x:fc.x*kk+PAN.x,y:fc.y*kk+PAN.y,z:fc.z*kk+PAN.z};
+ if(W){ctx.clearRect(0,0,W,H);mode==='story'?drawStory():mode==='lab'?drawLab():drawLife()}
+ if(mode==='life'&&!LV2.playing)lifeHud()}
+function frame(now){const raw=now-last,dt=Math.min(0.05,raw/1000);if(raw<400)FT+=(raw-FT)*0.2;last=now;step(dt);requestAnimationFrame(frame)}
+// ---------- LIFE MODE: one invented, compressed human life (Level 2, ending in the 60-80 range) ----------
+const LF=(()=>{
+ let seed=20261229;const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const rr=(a,b)=>a+R()*(b-a),gs=(x,c,w)=>Math.exp(-(((x-c)/w)**2));
+ const AGE=80,NT=9000,LH=1.6,RS=0.45;
+ // events (age, label, kind) — invented, illustrative
+ const EV=[
+  {a:0,n:'Birth: the first stored dots (the exact start of Level 1 is still open)',k:'start'},
+  {a:1.2,n:'First deliberate "mama": Level 2 begins',k:'mama',pid:1},
+  {a:4,n:'A dog lunges once: a one-shot fear line',k:'chaos',pid:0,s:0.7,w:0.25},
+  {a:7,n:'Learning to read and to ride a bike',k:'joy',pid:1},
+  {a:14.5,n:'Adolescence: fights at home',k:'chaos',pid:2,s:0.75,w:1.2},
+  {a:17,n:'Wins a final against the odds: overconfidence',k:'win',pid:1},
+  {a:24,n:'Heartbreak: grief while still (emotion high, action low)',k:'grief',pid:3,s:0.6,w:0.9},
+  {a:29,n:'Mastering a craft at work: a lasting wide band',k:'mastery',pid:5},
+  {a:33,n:'First child: joy and fear at once',k:'mixed',pid:4},
+  {a:41,n:'Sudden job loss: a spike retunes old patterns',k:'chaos',pid:2,s:0.9,w:0.6},
+  {a:47,n:'Loss of a parent',k:'grief',pid:3,s:0.65,w:1.0},
+  {a:56,n:'A long flat stretch: calm turns to boredom',k:'bored',pid:5},
+  {a:66,n:'Retirement: the old routes change',k:'chaos',pid:4,s:0.6,w:1.0},
+  {a:74,n:'Illness: the body ring takes over',k:'chaos',pid:3,s:0.7,w:1.5},
+  {a:80,n:'Death: the light goes out for good (thread and restart both lost)',k:'end'}];
+ // level-of-self target band (normalized ring radius) across the life
+ const tgt=a=>a<1.2?0.22+0.06*a/1.2:a<6?0.3+0.13*(a-1.2)/4.8:a<12?0.43+0.1*(a-6)/6:a<20?0.53+0.04*(a-12)/8:a<35?0.57+0.1*(a-20)/15:a<60?0.67+0.04*(a-35)/25:0.71-0.08*(a-60)/20;
+ // phase pattern weights [Fear,Joy,Anger,Sadness,Surprise,Comfort]
+ const PW=a=>a<1.2?[2,2,1,2,3,5]:a<12?[2,4,2,1,3,3]:a<20?[2,3,4,2,3,2]:a<60?[1,4,2,2,2,4]:[2,3,1,3,1,4];
+ const NM=['Fear','Joy','Anger','Sadness','Surprise','Comfort'],CL=['#a78bfa','#9be15d','#ff6b4a','#5aa9ff','#ff7ad9','#3ddbd9'],DL=[[0.8,0.9],[0.6,0.7],[0.8,0.8],[0.3,0.8],[0.7,0.5],[0.4,0.6]];
+ const pick=w=>{const t=w.reduce((s,v)=>s+v,0);let r=R()*t;for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i}return 0};
+ // slow wander components
+ const WF=[2,5,11,23,47,97,199].map((f,k)=>({f,a:0.5/(1+k*0.9),py:rr(0,6.3),pz:rr(0,6.3)}));
+ const X=new Float32Array(NT),Y=new Float32Array(NT),Z=new Float32Array(NT),B=new Float32Array(NT),BS=new Float32Array(NT),CY=new Float32Array(NT),CZ=new Float32Array(NT),SEG=new Int32Array(NT);
+ const segs=[];let i=0;
+ while(i<NT){const a=i/NT*AGE;let pid=pick(PW(a));for(const e of EV)if(e.pid!=null&&Math.abs(a-e.a)<0.35)pid=e.pid;
+  const len=Math.round(rr(8,26)),d=DL[pid];let act=Math.min(1,Math.max(0,d[0]+rr(-.15,.15))),emo=Math.min(1,Math.max(0,d[1]+rr(-.15,.15)));
+  for(const e of EV)if(Math.abs(a-e.a)<0.35){if(e.k==='grief'){act=0.12;emo=0.95}if(e.k==='chaos'){emo=Math.max(emo,0.85)}if(e.k==='mastery'){act=0.9}if(e.k==='bored'){act=0.15;emo=0.15}}
+  if(a<1.2){act*=0.5}
+  segs.push({i0:i,i1:Math.min(NT,i+len),pid,act,emo,ph:rr(0,6.3),dir:rr(0,6.3)});i+=len}
+ // how hard life is, pattern by pattern: strong emotion, precise action and unfamiliar patterns are harder; some phases ask more
+ // of a person than others; and ordinary hard situations arrive at irregular times and fade over the next patterns.
+ // (own random stream, so the thread itself stays exactly as it was)
+ let sd2=80917;const R2=()=>{sd2=(Math.imul(sd2,1664525)+1013904223)|0;return(sd2>>>0)/4294967296};
+ const ASK=a=>a<1.2?0.5:a<6?0.42:a<12?0.24:a<20?0.40:a<35?0.34:a<60?0.27:a<72?0.2:0.36;
+ const HM=[[1.2,['hunger with no way to say it','too much noise and light','left alone for a moment']],[6,['a tantrum: the words are not there yet','lost in a crowded shop','a toy taken away','first day away from home']],[12,['called on in class, no answer','a falling-out with a friend','lost and late','a bad test result']],[20,['exam panic','left out by the group','a message that never gets a reply','a fight that goes too far']],[27,['rent due, not enough money','an interview going wrong','moving to a new city alone','an exam that decides everything']],[33,['a deadline that cannot be met','a sleepless week','rent due, not enough money','an argument with a close friend']],[60,['a child ill at night','an argument at home','too much work at once','debt that keeps growing','a friend in trouble']],[72,['a fall on the stairs','a scare at the doctor','a quarrel in the family','a friend dies']],[81,['pain that will not settle','a name that will not come back','getting lost on a known street','a bad night in hospital']]];
+ {let load=0,why='',rough=0.3,rec=0.03;const use=new Array(6).fill(0);for(const g of segs){const a=g.i0/NT*AGE;use[g.pid]++;load*=g.i0%3?0.8:0.6;
+  // rough patches and safe stretches: how likely the next hard situation is drifts slowly, over years
+  rough+=0.10*(0.36-rough)+0.30*(R2()-0.5);rough=Math.max(0,Math.min(1,rough));
+  if(R2()<0.03+1.2*rough*rough*(0.6+ASK(a))){load=Math.max(load,0.15+0.95*Math.pow(R2(),1.2));rec=0.006+0.04*R2()*R2();const L=HM.find(h=>a<h[0])[1];why=L[Math.floor(R2()*L.length)]}
+  let x=load*1.15+ASK(a)*0.5+0.3*(g.emo-0.7)+0.15*(g.act-0.6)+0.12*Math.exp(-use[g.pid]/10)-0.3*(tgt(a)-0.5);
+  for(const ev of EV){if(ev.s)x+=0.8*gs(a,ev.a+0.5*ev.w,ev.w*1.1);if(ev.k==='win'&&a>=ev.a-0.1&&a<ev.a+1.2)x-=1;if(ev.k==='bored'&&a>=ev.a&&a<ev.a+3.2)x-=0.8;if(ev.k==='mastery'&&a>=ev.a-0.4&&a<ev.a+3.5)x-=0.9}
+  const v=Math.max(0,Math.min(1,(x-0.50)/0.34));g.hard=v*v*(3-2*v);g.rec=rec;g.why=load>0.25&&g.hard>0.35?why:''}}
+ let band=0.22,cy=null,cz=0,hd=0;
+ segs.forEach((g,gi)=>{const turns=1+Math.round(g.act*4),amp=0.035+0.05*(1-g.act*0.6);
+  for(let k=g.i0;k<g.i1;k++){const s=k/NT,a=s*AGE,u=(k-g.i0)/Math.max(1,g.i1-g.i0-1);SEG[k]=gi;
+   const sw=(a<1.2?1.5:a<20?1.05:0.8)*Math.max(0.3,tgt(a));let y=0,z=0;for(const w of WF){y+=w.a*Math.sin(2*Math.PI*w.f*s+w.py);z+=w.a*Math.cos(2*Math.PI*w.f*s*1.07+w.pz)}y*=0.42*sw;z*=0.42*sw;
+   // the applied pattern: a tangled human loop, tight when action is high
+   const e=Math.sin(Math.PI*u);y+=amp*e*Math.sin(2*Math.PI*turns*u+g.ph)+0.25*g.emo*0.12*e*Math.cos(g.dir);z+=amp*e*Math.cos(2*Math.PI*(turns+1)*u+g.ph)+0.25*g.emo*0.12*e*Math.sin(g.dir);
+   // how sharply the thread is moving right now (the band flutters with it)
+   if(cy===null){cy=y;cz=z}hd+=(g.hard-hd)*0.4;cy+=(y-cy)*0.55;cz+=(z-cz)*0.55;const late=Math.hypot(y-cy,z-cz);
+   for(const ev of EV)if(ev.s){const b=gs(a,ev.a+ev.w*0.3,ev.w*0.5)*ev.s;y+=b*Math.cos(ev.a*3.1);z+=b*Math.sin(ev.a*3.1)}
+   if(a>79.6){const f=Math.max(0,(80-a)/0.4);y*=f;z*=f}
+   X[k]=-LH+2*LH*s;Y[k]=y;Z[k]=z;
+   // the self band: always centred on the axis (state A = 0, state B = 0). It only shrinks and expands; the zero point can slip out of it.
+   const m=Math.hypot(y,z),T=tgt(a);let win=0;for(const ev of EV)if(ev.k==='win'&&a>=ev.a&&a<ev.a+0.6)win=1;
+   if(win)band=Math.min(0.97,band+0.02);else{const flat=EV.some(v=>v.k==='bored'&&a>v.a&&a<v.a+3),goal=(flat?0.9:T)*(1-hd)+0.06*hd;band+=(goal-band)*(goal<band?0.12:flat?0.012:g.rec*(m>band?0.6:1))}
+   for(const ev of EV)if(ev.k==='bored'&&a>ev.a&&a<ev.a+3)band=Math.min(0.9,band+0.0012);
+   BS[k]=band;CY[k]=0;CZ[k]=0;B[k]=band*(1-0.3*(1-hd)*Math.min(1,late/0.07))}});
+ // triggers: crowded stars across all four rings (outside world, body, inner mind)
+ const ST=[];const RW=[0.15,0.25,0.38,0.22];
+ for(let k=0;k<NT;k+=2){for(let j=0;j<3;j++){const ri=pick(RW),r0=ri?PIPES[ri-1].r:0,r=r0+rr(0.1,0.95)*(PIPES[ri].r-r0),t=rr(0,6.2832);ST.push({x:X[k]+rr(-.006,.006),y:r*Math.cos(t),z:r*Math.sin(t),ri,k})}}
+ // links: present triggers → the pattern applied now; one trigger also wired back to that pattern's last use (recall)
+ const LK=[],last=new Array(6).fill(-1);
+ segs.forEach((g,gi)=>{const k=g.i0,cy=Y[k],cz=Z[k],reach=0.15+g.emo*0.85,n=1+Math.round(g.emo*5);
+  const cand=[];for(let j=Math.max(0,Math.floor(k/2)*3-90);j<Math.min(ST.length,Math.floor(k/2)*3+90);j++){const st=ST[j],d=Math.hypot(st.y-cy,st.z-cz);if(d<=reach)cand.push([j,d])}
+  cand.sort((p,q)=>p[1]-q[1]);const use=[];for(let q=0;q<cand.length&&use.length<n;q+=1+Math.floor(R()*3))use.push(cand[q][0]);
+  g.st=use;g.back=last[g.pid];last[g.pid]=gi;g.uses=0;for(const jj of use)LK.push([jj,gi]);
+  // the needles: thin lines from points along the pattern to triggers that fired it; the wider the emotion spreads, the more of them
+  g.nl=[];const nn=6+Math.round(g.emo*6);for(let q=0;q<nn;q++){const kk=Math.min(NT-1,g.i0+Math.floor((q+R2()*0.8)/nn*(g.i1-g.i0)));let pick1=-1;for(let t=0;t<12&&pick1<0;t++){const j=Math.max(0,Math.min(ST.length-1,Math.floor(kk/2)*3+Math.floor(R2()*31)-15)),st=ST[j];if(Math.hypot(st.y-Y[kk],st.z-Z[kk])<=reach)pick1=j}if(pick1>=0)g.nl.push([pick1,kk])}});
+ const uses=new Array(6).fill(0);segs.forEach(g=>{uses[g.pid]++;g.uses=uses[g.pid]});
+ return{AGE,NT,LH,RS,EV,X,Y,Z,B,BS,CY,CZ,SEG,segs,ST,LK,NM,CL,tgt};
+})();
+window.__LF=()=>({LF,lifeLevel});
+const LV2={now:0.02,view:'whole',stars:true,links:true,follow:false,ahead:true,chaos:true,playing:true,rate:1,snap:true};
+function lw(x,y,z){const q=0.72;return{x:x*q,y:y*LF.RS*q,z:z*LF.RS*q}}
+function lifeStep(dt){if(LV2.now<1)LV2.now=Math.min(1,LV2.now+dt/300*LV2.rate);else LV2.now=1;$('ageSl').value=Math.round(LV2.now*800)/10;lifeHud()}
+function lifeIdx(){return Math.min(LF.NT-1,Math.floor(LV2.now*(LF.NT-1)))}
+function lifeLevel(b,a){if(a<1.2)return'Level 1';return`Level 2 · about ${Math.max(0,Math.min(100,Math.round((LF.tgt(a)-0.3)/0.5*100)))}`}
+function lifeHud(){const k=lifeIdx(),a=LV2.now*LF.AGE,g=LF.segs[LF.SEG[k]],m=Math.hypot(LF.Y[k],LF.Z[k]),b=LF.BS[k],inside=Math.hypot(LF.Y[k]-LF.CY[k],LF.Z[k]-LF.CZ[k])<=LF.B[k],zone=(PIPES.find(P=>m<=P.r)||{n:'beyond the cosmic ring'}).n,reach=(PIPES.find(P=>0.15+g.emo*0.85<=P.r+1e-6)||PIPES[3]).n;
+ const ev=LF.EV.filter(e=>a>=e.a-0.2).pop(),dead=LV2.now>=1;
+ const html=dead?'<div><b>Age 80:</b> the light is out for good. The stored thread and the ability to restart are both lost.</div>':`<div><b>Age:</b> ${a.toFixed(1)} · ${lifeLevel(b,a)}</div><div><b>Zero point:</b> ${!inside?'<span style="color:#ff8a92">outside the sleeve: chaos</span>':b>LF.tgt(a)+0.12&&a>17&&a<18.5?'inside, sleeve swollen: overconfidence':b>LF.tgt(a)+0.07?a>55&&a<61?'inside, sleeve widening: boredom':'inside a wide sleeve: control':b<LF.tgt(a)-0.08?(g.hard>0.3?'inside a shrunken sleeve: low control, ':'inside a narrowed sleeve, calm after chaos: low control, ')+(b<0.4?'but the inner mind is still held':'but the inner mind and body are still held'):'inside the sleeve: control'} (${zone})</div><div><b>Applying:</b> ${LF.NM[g.pid]} (use ${g.uses}) · action ${g.act.toFixed(2)} · emotion ${g.emo.toFixed(2)}, spreads to the ${reach}</div><div><b>Latest event:</b> ${ev?ev.n:''}</div>${g.why?`<div><b>Hard moment:</b> ${g.why}</div>`:''}`;if(html!==hudWas||!$('readout').firstChild){hudWas=html;$('readout').innerHTML=html}}
+let hudWas='';
+function lifeRange(){let a=LF.NT,b=0;for(let k=0;k<LF.NT;k+=40){const x=proj(lw(LF.X[k],0,0)).x;if(x>-160&&x<W+160){a=Math.min(a,k);b=Math.max(b,k)}}return[Math.max(0,a-40),Math.min(LF.NT-1,b+40)]}
+function lifeSeg(g,k0,th=1){const past=g.i0<=k0;if(!past&&!LV2.ahead)return;pjSet();
+ const run=(a,b,on)=>{if(b<=a)return;ctx.strokeStyle=on?LF.CL[g.pid]:'rgba(200,210,255,.18)';ctx.globalAlpha=on?0.85:1;ctx.lineWidth=on?(1.2+1.4*g.act):0.8;ctx.beginPath();pj(WX[a],WY[a],WZ[a]);ctx.moveTo(QX,QY);for(let k=a+th;k<b;k+=th){pj(WX[k],WY[k],WZ[k]);ctx.lineTo(QX,QY)}pj(WX[b],WY[b],WZ[b]);ctx.lineTo(QX,QY);ctx.stroke();ctx.globalAlpha=1};
+ const a=Math.max(0,g.i0-1),e=g.i1-1;if(past){run(a,Math.min(e,k0),true);if(LV2.ahead)run(k0,e,false)}else run(a,e,false)}
+// Detail levels. 0 = everything (used whenever the view is still). 1-4 = lighter versions used only while the view is moving;
+// the level adapts to how fast this computer is. The thread itself keeps every point up to level 3.
+const LOD=[{st:1,rg:1,ln:10,sk:1,th:1,dp:9,nd:1},{st:2,rg:2,ln:10,sk:2,th:1,dp:2,nd:3},{st:3,rg:3,ln:6,sk:4,th:1,dp:1.5,nd:5},{st:5,rg:4,ln:4,sk:6,th:1,dp:1.25,nd:8},{st:9,rg:6,ln:4,sk:9,th:2,dp:1,nd:12}];
+const WX=new Float32Array(LF.NT),WY=new Float32Array(LF.NT),WZ=new Float32Array(LF.NT);for(let k=0;k<LF.NT;k++){const w=lw(LF.X[k],LF.Y[k],LF.Z[k]);WX[k]=w.x;WY[k]=w.y;WZ[k]=w.z}
+let QX=0,QY=0;const KX=0.72,KY=0.72*LF.RS;
+function pj(wx,wy,wz){const px=wx-cen.x,py=wy-cen.y,pz=wz-cen.z,x=px*CYw-pz*SYw,z0=px*SYw+pz*CYw,y=py*CPt-z0*SPt,m=pjS*2.6/(2.6+py*SPt+z0*CPt);QX=W/2+x*m;QY=H/2-y*m}
+let pjS=1;function pjSet(){trig();pjS=fit()*zoom}
+const near=()=>LV2.follow||zoom>2;
+const OUT=new Uint8Array(LF.NT);for(let k=0;k<LF.NT;k++)OUT[k]=Math.hypot(LF.Y[k]-LF.CY[k],LF.Z[k]-LF.CZ[k])>LF.B[k]?1:0;
+// a red glow behind every stretch of thread that is outside the self band
+function lifeChaos(a0,b0,sm=1){if(!LV2.chaos)return;ctx.strokeStyle='rgba(255,50,60,.34)';ctx.lineWidth=near()?8:5;ctx.lineJoin=sm?'round':'bevel';ctx.beginPath();let on=false;for(let k=a0;k<=b0;k++){if(OUT[k]){pj(WX[k],WY[k],WZ[k]);if(!on&&k>0){const x=QX,y=QY;pj(WX[k-1],WY[k-1],WZ[k-1]);ctx.moveTo(QX,QY);QX=x;QY=y}ctx.lineTo(QX,QY);on=true}else if(on){ctx.stroke();ctx.beginPath();on=false}}ctx.stroke();ctx.lineJoin='miter'}
+function lifeAxes(cut){const L0=-LF.LH,L1=LF.LH,b=-1.15,c=cut?0:-1.15,ax='rgba(170,182,220,.6)',gr='rgba(154,165,200,.13)',xa=a=>L0+(L1-L0)*a/80;
+ const st=zoom<1.8?10:zoom<4.5?5:1;
+ if(!cut){for(let a=0;a<=80;a+=10){line(lw(xa(a),b,-1.15),lw(xa(a),b,1.15),gr,1);line(lw(xa(a),b,1.15),lw(xa(a),1.15,1.15),gr,1)}
+  for(const z of [-.575,0,.575,1.15])line(lw(L0,b,z),lw(L1,b,z),gr,1);for(const y of [-.575,0,.575,1.15])line(lw(L0,y,1.15),lw(L1,y,1.15),gr,1);
+  }
+ else for(let a=0;a<=80;a+=10)line(lw(xa(a),b,0),lw(xa(a),1.15,0),gr,1);
+ line(lw(L0,b,c),lw(L1+.05,b,c),ax,1.3);
+ // the age ruler stays on screen at the bottom when its axis is out of view
+ ctx.font='600 12px Manrope,sans-serif';ctx.textAlign='center';const yS=TR.on&&!$('cap').hidden&&!$('cap').classList.contains('title')?$('cap').offsetTop-30:H-46,stick=proj(lw(0,b,c)).y>yS;let lastX=-99;
+ for(let a=0;a<=80;a+=st){const p=proj(stick?lw(xa(a),0,0):lw(xa(a),b,c)),y=stick?yS:p.y;if(p.x<-20||p.x>W+20)continue;ctx.strokeStyle=ax;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(p.x,y-4);ctx.lineTo(p.x,y+4);ctx.stroke();if(Math.abs(p.x-lastX)<(stick?50:26))continue;lastX=p.x;ctx.fillStyle='#c3cbe6';ctx.fillText(a===0?'birth':a===80?'age 80':(stick?'age ':'')+a,p.x,y+18)}
+ ctx.textAlign='left'}
+// the axes cross at the present moment, on the middle line of the home channel. The self band is centred here; the zero point moves around it and can leave the band
+function lifeOrigin(k,cut){const x=LF.X[k],y=0,z=0,L=LF.LH+.12,m=1.25;
+ line(lw(-L,y,z),lw(L,y,z),'rgba(255,200,87,.5)',1.2);line(lw(x,y-m,z),lw(x,y+m,z),'rgba(61,219,217,.6)',1.2);
+ label(lw(x,y+m,z),'state A','#7fe9e7',6,2);if(!cut){line(lw(x,y,z-m),lw(x,y,z+m),'rgba(177,140,255,.65)',1.2);label(lw(x,y,z-m),'state B','#cdb5ff',6,10)}
+ const p=proj(lw(-L,y,z)),q=proj(lw(L,y,z));ctx.fillStyle='#ffd98c';ctx.font='600 13px Manrope,sans-serif';if(p.x>0)ctx.fillText('past',p.x-10,p.y+20);if(q.x<W)ctx.fillText('future',Math.min(W-46,q.x-20),q.y+20)}
+function lifeSleeve(a0,b0,past,cut,D){if(b0<=a0)return;const nr=near();
+ if(cut){const al=past?1:.4,A=[],B=[],sk=D.sk>4?3:1;for(let k=a0;k<=b0;k+=sk){pj(KX*LF.X[k],KY*(LF.CY[k]+LF.B[k]),0);A.push(QX,QY);pj(KX*LF.X[k],KY*(LF.CY[k]-LF.B[k]),0);B.push(QX,QY)}
+  const n=A.length;ctx.fillStyle=`rgba(255,210,90,${0.1*al})`;ctx.beginPath();for(let i=0;i<n;i+=2)i?ctx.lineTo(A[i],A[i+1]):ctx.moveTo(A[0],A[1]);for(let i=n-2;i>=0;i-=2)ctx.lineTo(B[i],B[i+1]);ctx.fill();
+  ctx.strokeStyle=`rgba(255,210,90,${0.8*al})`;ctx.lineWidth=nr?1.4:0.9;for(const V of[A,B]){ctx.beginPath();for(let i=0;i<n;i+=2)i?ctx.lineTo(V[i],V[i+1]):ctx.moveTo(V[0],V[1]);ctx.stroke()}return}
+ const rs=(nr?9:36)*D.rg,qs=D.rg>1?16:24;ctx.strokeStyle=`rgba(255,210,90,${past?.17:.06})`;ctx.lineWidth=1;
+ for(let k=Math.ceil(a0/rs)*rs;k<=b0;k+=rs){const b=LF.B[k];ctx.beginPath();for(let q=0;q<=qs;q++){const t=q/qs*6.2832;pj(KX*LF.X[k],KY*(LF.CY[k]+b*Math.cos(t)),KY*(LF.CZ[k]+b*Math.sin(t)));q?ctx.lineTo(QX,QY):ctx.moveTo(QX,QY)}ctx.stroke()}
+ ctx.strokeStyle=`rgba(255,210,90,${past?(nr?.2:.1):.05})`;ctx.lineWidth=nr?1:0.7;
+ for(let q=0;q<D.ln;q++){const c=Math.cos(q/D.ln*6.2832),d=Math.sin(q/D.ln*6.2832);ctx.beginPath();for(let k=a0;k<=b0;k+=D.sk){pj(KX*LF.X[k],KY*(LF.CY[k]+LF.B[k]*c),KY*(LF.CZ[k]+LF.B[k]*d));k>a0?ctx.lineTo(QX,QY):ctx.moveTo(QX,QY)}ctx.stroke()}}
+function lifeNeedles(g0,g1,cut,ka,kb,sk=1){const nr=near(),L=[];let c=0;for(let gi=g0;gi<g1;gi++)for(const [j,k] of LF.segs[gi].nl){if(k<ka||k>kb)continue;const s=LF.ST[j];if(cut&&s.z>0.0001)continue;if(c++%sk)continue;pj(KX*s.x,KY*s.y,KY*s.z);const x=QX,y=QY;pj(WX[k],WY[k],WZ[k]);L.push(x,y,QX,QY)}
+ ctx.strokeStyle=`rgba(255,255,255,${nr?.42:.3})`;ctx.lineWidth=nr?0.5:0.35;for(let i=0;i<L.length;i+=4){if(i%240===0){if(i)ctx.stroke();ctx.beginPath()}ctx.moveTo(L[i],L[i+1]);ctx.lineTo(L[i+2],L[i+3])}ctx.stroke();
+ const r=nr?1.8:0.9;ctx.fillStyle=`rgba(255,255,255,${nr?.8:.5})`;for(let i=0;i<L.length;i+=4){ctx.fillRect(L[i]-r/2,L[i+1]-r/2,r,r);if(nr)ctx.fillRect(L[i+2]-r/2,L[i+3]-r/2,r,r)}}
+// the finished picture, drawn in small pieces (each yield is a point where the page may show a frame)
+function* lifeBack(k0,cut,D){pjSet();const gN=LF.SEG[k0],kP=LF.segs[gN].i0,[ka,kb]=lifeRange();
+ if(showAxes)lifeAxes(cut);
+ for(const P of PIPES){for(let x=-LF.LH;x<=LF.LH+1e-6;x+=0.2){if(cut){line(lw(x,-P.r,0),lw(x,P.r,0),`rgba(${P.c},.05)`,1);continue}ctx.strokeStyle=`rgba(${P.c},.12)`;ctx.lineWidth=1;ctx.beginPath();for(let q=0;q<=32;q++){const t=q/32*6.2832;pj(KX*x,KY*P.r*Math.cos(t),KY*P.r*Math.sin(t));q?ctx.lineTo(QX,QY):ctx.moveTo(QX,QY)}ctx.stroke()}
+  for(const [y,z] of cut?[[P.r,0],[-P.r,0]]:[[P.r,0],[-P.r,0],[0,P.r],[0,-P.r]])line(lw(-LF.LH,y,z),lw(LF.LH,y,z),`rgba(${P.c},${cut?.35:.1})`,1);
+  label(lw(-LF.LH-0.02,P.r,0),P.n,`rgba(${P.c},.9)`,-62,cut?4:-2)}
+ yield;
+ const C=D.st>1?1e9:900;
+ for(let a=ka,e;a<Math.min(kP,kb);a=e){e=Math.min(a+C,kP,kb);lifeSleeve(a,e,true,cut,D);yield}
+ if(LV2.ahead)for(let a=Math.max(ka,kP),e;a<kb;a=e){e=Math.min(a+C,kb);lifeSleeve(a,e,false,cut,D);yield}
+ if(cut&&!LV2.follow)label(lw(LF.X[Math.floor(LF.NT*0.4)],0.86,0),'the sleeve: your perceived self over a lifetime','#ffd25a',-80,-6);
+ if(LV2.stars){const cols=['80,220,120','255,230,90','255,150,50','255,70,70'],sz=D.st>1?2:1.6,up=D.st>1?1.35:1;for(let ri=0;ri<4;ri++){ctx.fillStyle=`rgb(${cols[ri]})`;let n=0,was=-1;for(const s of LF.ST){if(s.ri!==ri||s.k<ka||s.k>kb||(cut&&s.z>0.0001))continue;const past=s.k<=k0;if(!past&&!LV2.ahead)break;if(n++%D.st)continue;if(past!==was){ctx.globalAlpha=(past?0.45:0.12)*up;was=past}pj(KX*s.x,KY*s.y,KY*s.z);ctx.fillRect(QX-sz/2,QY-sz/2,sz,sz)}ctx.globalAlpha=1;yield;ctx.globalAlpha=1}}
+ lifeChaos(ka,Math.min(kb,kP),D.st===1);
+ for(let gi=0;gi<LF.segs.length;gi++){const g=LF.segs[gi];if(gi!==gN&&g.i1>=ka&&g.i0<=kb)lifeSeg(g,k0,D.th);if(D.st===1&&gi%60===59)yield}
+ if(LV2.links)lifeNeedles(0,gN,cut,ka,kb,D.nd)}
+// LC.c = the picture on show; LC.d = a full-detail picture being prepared while the view is still
+const mkc=()=>document.createElement('canvas');const LC={c:mkc(),d:mkc(),key:'',gN:-1,full:false,job:null,still:0,lod:2,n:0};
+function onto(c,f){const m=ctx;ctx=c.getContext('2d');try{return f()}finally{ctx=m}}
+function sizeTo(c,r){const w=Math.round(W*r),h=Math.round(H*r);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.setLineDash([]);g.clearRect(0,0,w,h);g.setTransform(w/W,0,0,h/H,0,0)}
+function lifeAdd(c,a,b,cut){onto(c,()=>{pjSet();const [ka,kb]=lifeRange();for(let gi=a;gi<b;gi++){const g=LF.segs[gi];if(g.i1<ka||g.i0>kb)continue;lifeSleeve(Math.max(ka,g.i0),Math.min(kb,g.i1),true,cut,LOD[0]);lifeChaos(g.i0,g.i1-1);lifeSeg(g,g.i1,1);if(LV2.links)lifeNeedles(gi,gi+1,cut,ka,kb)}})}
+function lifePicture(k0,cut){const gN=LF.SEG[k0],key=[yaw,pitch,zoom,cen.x,cen.y,cen.z,W,H,dpr,cut,LV2.follow,LV2.stars,LV2.links,LV2.ahead,LV2.chaos,showAxes].join(),t=performance.now();
+ const jump=gN<LC.gN||gN>LC.gN+8;
+ if(REC){if(key!==LC.key||jump||gN!==LC.gN){sizeTo(LC.c,dpr);onto(LC.c,()=>{for(const _ of lifeBack(k0,cut,LOD[0]));});LC.key=key;LC.gN=gN}return}
+ if(key!==LC.key||jump){ // the view is moving: draw a lighter picture now
+  if(FT>24&&LC.n++>6){LC.lod=Math.min(4,LC.lod+1);LC.n=0}else if(FT<17.5&&LC.n++>60){LC.lod=Math.max(1,LC.lod-1);LC.n=0}
+  const D=LOD[LC.lod];sizeTo(LC.c,Math.min(dpr,D.dp));onto(LC.c,()=>{for(const _ of lifeBack(k0,cut,D));});
+  LC.key=key;LC.gN=gN;LC.full=false;LC.job=null;LC.still=t;return}
+ if(gN!==LC.gN){lifeAdd(LC.c,LC.gN,gN,cut);LC.gN=gN} // a pattern was completed: add only that pattern
+ if(!LC.full&&t-LC.still>140){ // the view is still: prepare the full picture a few milliseconds at a time, then swap it in
+  if(!LC.job){sizeTo(LC.d,dpr);LC.job={g:lifeBack(k0,cut,LOD[0]),gN}}
+  const done=onto(LC.d,()=>{const t0=performance.now();let r;do{r=LC.job.g.next()}while(!r.done&&performance.now()-t0<7);return r.done});
+  if(done){if(LC.job.gN!==gN)lifeAdd(LC.d,LC.job.gN,gN,cut);[LC.c,LC.d]=[LC.d,LC.c];LC.full=true;LC.job=null}}}
+function lifeGizmo(cut){trig();const x=W-62,y=66,r=30;ctx.font='600 11px Manrope,sans-serif';ctx.fillStyle='rgba(8,12,28,.6)';ctx.beginPath();ctx.arc(x,y,50,0,7);ctx.fill();
+ for(const [n,c,dx,dy] of [['age','#ffc857',CYw,-SYw*SPt],['A','#3ddbd9',0,CPt],['B','#b18cff',-SYw,-CYw*SPt]]){const ex=x+dx*r,ey=y-dy*r;ctx.strokeStyle=ctx.fillStyle=c;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(ex,ey);ctx.stroke();ctx.beginPath();ctx.arc(ex,ey,2.5,0,7);ctx.fill();const l=Math.hypot(dx,dy)||1;ctx.fillText(n,x+dx*r+dx/l*9-(n==='age'?6:3),l<0.2?y+16:y-dy*r-dy/l*9+4)}}
+function drawLife(){const NT=LF.NT,k0=lifeIdx(),cut=LV2.view==='cut',T=NOW(),gN=LF.SEG[k0];
+ lifePicture(k0,cut);ctx.drawImage(LC.c,0,0,W,H);
+ if(showAxes)lifeOrigin(k0,cut);pjSet();lifeChaos(LF.segs[gN].i0,k0);lifeSeg(LF.segs[gN],k0);
+ // event markers
+ for(const ev of LF.EV){const k=Math.min(NT-1,Math.round(ev.a/LF.AGE*(NT-1)));const p=proj(lw(LF.X[k],LF.Y[k],LF.Z[k]));ctx.fillStyle=k<=k0?'#fff':'rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,7);ctx.fill()}
+ // now: the zero point, its current pattern's spread and its live trigger constellation
+ if(LV2.now<1){const g=LF.segs[gN],k=k0,P0=lw(LF.X[k],LF.Y[k],LF.Z[k]),pz=proj(P0);
+  for(const j of g.st){const s=LF.ST[j];const q=proj(lw(s.x,s.y,s.z));ctx.strokeStyle=LF.CL[g.pid];ctx.globalAlpha=0.9;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(pz.x,pz.y);ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(q.x-1.5,q.y-1.5,3,3)}
+  if(g.back>=0&&g.st.length){const b=LF.segs[g.back],s=LF.ST[g.st[0]],q=proj(lw(s.x,s.y,s.z)),pb=proj(lw(LF.X[b.i0],LF.Y[b.i0],LF.Z[b.i0]));ctx.setLineDash([3,4]);ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.quadraticCurveTo((q.x+pb.x)/2,Math.min(q.y,pb.y)-40,pb.x,pb.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='600 11px Manrope,sans-serif';ctx.fillText(`recall: last use of ${LF.NM[g.pid]}`,pb.x+6,Math.abs(pb.x-pz.x)<170?pz.y+34:pb.y-6)}
+  ctx.globalAlpha=0.5;const reach=0.15+g.emo*0.85;ctx.strokeStyle=LF.CL[g.pid];ctx.lineWidth=2;ctx.beginPath();for(let q=0;q<=32;q++){const t=q/32*6.2832,p=proj(lw(LF.X[k],reach*Math.cos(t),cut?reach*Math.sin(t)*0.0001:reach*Math.sin(t)));q?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.stroke();ctx.globalAlpha=1;
+  const b=LF.B[k];ctx.strokeStyle='rgba(255,210,90,.95)';ctx.lineWidth=2;ctx.beginPath();for(let q=0;q<=32;q++){const t=q/32*6.2832,p=proj(lw(LF.X[k],LF.CY[k]+b*Math.cos(t),cut?0:LF.CZ[k]+b*Math.sin(t)));q?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)}ctx.stroke();
+  const day=(T/1000/3)%1,asleep=day>0.68,gk=asleep?0.33:1;glowAt(P0,gk,`0 = now · age ${(LV2.now*LF.AGE).toFixed(1)}${asleep?' · asleep (dim)':''}`)}
+ if(showAxes&&!TR.on)lifeGizmo(cut);else if(!showAxes){label(lw(-LF.LH,-1.08,0),'birth','#9aa5c8',-10,16);label(lw(LF.LH,-1.08,0),'age 80','#9aa5c8',-60,16)}
+ ctx.fillStyle='#9aa5c8';ctx.font='600 11px Manrope,sans-serif';ctx.font='600 10px Manrope,sans-serif';ctx.fillText('Invented, compressed life, not data. Each stretch stands for days; a real thread has a zero point at every smallest unit of time.',12,H-10)}
+
+function lifeView(v){LV2.view=v;$('lvWhole').setAttribute('aria-pressed',v==='whole');$('lvCut').setAttribute('aria-pressed',v==='cut');autoTurn=false;
+ camTo({yaw:v==='cut'?0:-0.22,pitch:v==='cut'?0:0.3,zoom:LV2.follow?zoom:1,pan:{x:0,y:0,z:0}},mode==='life'&&LV2.seen?0.7:0);LV2.seen=true;
+ $('legend').innerHTML=''}
+$('lvWhole').onclick=()=>lifeView('whole');$('lvCut').onclick=()=>lifeView('cut');
+$('ageSl').oninput=e=>{LV2.snap=true;LV2.now=+e.target.value/80;lifeHud()};
+$('lifePlay').onclick=()=>{LV2.playing=!LV2.playing;$('lifePlay').textContent=LV2.playing?'Pause the life':'Play the life'};
+$('lifeRestart').onclick=()=>{LV2.now=0.002;LV2.playing=true;$('lifePlay').textContent='Pause the life'};
+$('lfStars').onchange=e=>LV2.stars=e.target.checked;$('lfLinks').onchange=e=>LV2.links=e.target.checked;$('lfChaos').onchange=e=>LV2.chaos=e.target.checked;$('lfAhead').onchange=e=>LV2.ahead=e.target.checked;
+$('lfFollow').onchange=e=>{LV2.follow=e.target.checked;camTo({zoom:LV2.follow?4:1,pan:{x:0,y:0,z:0}},0.7)};
+// diving in: start close to the zero point, then fly out to the whole life
+function lifeDive(){if(NOMO||LV2.follow||LV2.view==='cut')return;const q=lifeIdx(),w=lw(LF.X[q],LF.Y[q],LF.Z[q]);yaw=-1.1;pitch=0.12;setZoom(9);PAN=w;camTo({yaw:-0.22,pitch:0.3,zoom:1,pan:{x:0,y:0,z:0}},2.4)}
+$('lifeEv').innerHTML=LF.EV.map((e,i)=>`<button data-i="${i}" title="${e.n}">${e.a<1?'Birth':e.a>=80?'End':'Age '+Math.floor(e.a)}</button>`).join('');
+[...$('lifeEv').children].forEach(b=>b.onclick=()=>{LV2.snap=true;const e=LF.EV[+b.dataset.i];LV2.now=Math.min(1,Math.max(0.002,(e.a-0.15)/80));lifeHud()});
+// ---------- guided tour (also used to film the demo video) ----------
+function setPane(p){document.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.hidden=x.dataset.p!==p)}
+document.querySelectorAll('.ptabs button').forEach(b=>b.onclick=()=>setPane(b.dataset.p));
+const TR={paused:false,on:false,i:-1,t:0,te:0,subs:[],done:false};
+const ck=(id,v)=>{const e=$(id);if(e.checked!==v){e.checked=v;e.dispatchEvent(new Event('change'))}};
+const clk=id=>$(id).click();
+function selPat(i){L.sel=i;pats[i].show=true;renderPats();explain()}
+function tApply(i){if(L.state!=='awake')setState('awake');if(i!=null)selPat(i);if(L.run)L.run.done=true;L.batch=0;L.queue=0;L.nextAt=null;startRun()}
+function setSys(id){$('sysSel').value=id;$('sysSel').dispatchEvent(new Event('change'))}
+function resetAll(){L.overT=-99;if(!L.mem){setMem(true);wireUI()}if(L.state!=='awake')setState('awake');setLevel('none');
+ pats.forEach((P,i)=>{resetPat(P);if(DIALS[i]){P.act=DIALS[i][0];P.emo=DIALS[i][1];P.show=true}else{P.show=false;P.fresh=false}});
+ L.wiring=6;$('wiring').value=6;['wireOn','cubeOn','feelOn','brainOn','always'].forEach(id=>ck(id,false));ck('pipesOn',true);
+ L.sharp=1;$('sharp').value=1;$('sharpOut').textContent='100%';zoom=1;$('zoom').value=1;$('zoomOut').textContent='1×';L.prac=0;$('prac').value=0;$('pracOut').textContent='0';
+ L.sel=0;pats.forEach((P,i)=>rewire(i));renderPats();setKind('noodle');applyWiring();explain();L.band=0.4;L.chain=null;$('sysSel').value=''}
+const TOUR=[
+ {d:6,title:'The consciousness thread',cap:'Alphapraxis, a theory of consciousness by Naveen kumar Palani.<br>A visual model of the hypothesis, not data.'},
+ {d:8,n:'1 · Observation',cap:'Observation alone: each dot arrives at the present, the zero point, and is gone. Without memory there is no thread.',go:()=>clk('memOff')},
+ {d:8,n:'2 · Memory',cap:'Memory joins the dots into a thread. The past slides back to the left; the glowing head is the zero point, the present moment.',go:()=>{clk('memOn');wireUI()}},
+ {d:9,n:'3 · Emotional history',cap:'A learned pattern (here, fear) is applied. The dashed line ahead is its prediction. Each use is stored back, so the pattern thickens and slowly drifts.',go:()=>{setKind('arc');tApply(0)}},
+ {d:10,n:'4 · Human patterns',cap:'In a human, patterns are intricate, like tangled noodles: mixed emotions at once, precise actions, and many points where triggers attach.',go:()=>{setKind('noodle');ck('cubeOn',true);tApply(1)}},
+ {d:7,n:'5 · Animal patterns',cap:'An animal\'s pattern is a simpler arc. Even when it is wide, it fills little of the space.',go:()=>{setKind('arc');tApply(1)},at:[[6.5,()=>{ck('cubeOn',false);setKind('noodle')}]]},
+ {d:9,n:'6 · Control and the self',cap:'The rings are the home channel, a gradient of control: inner mind, body, variables, cosmic. The gold ring is the self band, the perceived self. A win in chaos swells it, then it shrinks back.',go:()=>clk('win')},
+ {d:9,n:'7 · Two dials',cap:'Every pattern has an action weight (which move, how strongly) and an emotion weight (how far it spreads through the whole system). Fleeing a fire: both high, and the spread reaches the outer rings.',go:()=>{selPat(0);setDials(0.95,0.95);tApply(0)}},
+ {d:7,n:'7 · Two dials',cap:'With no emotion weight, the pattern is flat (2D). It makes its move, but nothing spreads, like a reflex or a robot\'s reward-shaped move.',go:()=>{setDials(0.9,0);tApply(0)},at:[[6.8,()=>setDials(0.8,0.9)]]},
+ {d:9,n:'8 · Recall wiring',cap:'At the present sits a web of trigger points. When the zero point observes a spark at a wired point, the pattern wired to it is recalled and applied.',go:()=>{ck('wireOn',true);const n=WIRE.nodes.find(q=>q.pid===2&&!q.hide)||WIRE.nodes.find(q=>q.pid>=0);spark(n.i)}},
+ {d:10,n:'9 · One-shot fear',cap:'One terrifying event leaves one specific fresh line (white) with one exact trigger. That trigger recalls it almost perfectly, and each recall, including sleep replay, makes it firmer.',go:()=>clk('fearNew'),at:[[3,()=>clk('fearTrig')]]},
+ {d:7,n:'10 · Deep sleep',cap:'In deep sleep the zero point dims but does not go dark. The senses stay open with raised thresholds, so your own name can still wake you.',go:()=>{ck('wireOn',false);pats.forEach(P=>{if(P.oneShot)P.show=false});L.sel=0;renderPats();explain();setState('sleep')}},
+ {d:8,n:'11 · Normal dream',cap:'A normal dream is a first-person movie: dim dream dots pass through the zero point while patterns steer your character.',go:()=>setState('dream')},
+ {d:7,n:'12 · Lucid dream',cap:'A lucid dream is a game: the glow is just below awake, so you can observe yourself and take the controls. High control in a fragile state.',go:()=>setState('lucid')},
+ {d:6,n:'13 · Waking',cap:'On waking, a strong dream pattern that is still right there comes back as a chain, one piece pulling the next.',go:()=>setState('awake')},
+ {d:6,n:'14 · Deep surgical cooling',cap:'With the brain cooled and the EEG flat, the glow pauses. The stored thread is kept, so warming restarts it.',go:()=>setState('hypo')},
+ {d:6,n:'15 · Many systems, one set of rules',cap:'The same fixed rules score 66 systems. A dog: a zero point, early Level 2.',go:()=>{setState('awake');setSys('dog')}},
+ {d:5,n:'15 · Many systems, one set of rules',cap:'A honeybee: a zero point, Level 1, a prediction for a weaker-evidence group.',go:()=>setSys('honeybee')},
+ {d:6,n:'15 · Many systems, one set of rules',cap:'A robot with a learned world model: its wiring passes, but its patterns do not spread. A patterned observer, with a dim glow and no zero point.',go:()=>setSys('robot')},
+ {d:5,n:'15 · Many systems, one set of rules',cap:'A bacterium keeps no lasting memory. It is a function, not an observer with a past.',go:()=>setSys('ecoli')},
+ {d:9,n:'16 · Why it feels like something',cap:'The same red reaches two people through a shared channel, then lights up each person\'s own web of past patterns. The feel of red is those relations.',go:()=>{setSys('human');ck('feelOn',true);L.redT=L.t+0.5}},
+ {d:9,n:'17 · A brain map',cap:'Schematic: the zero point as the thalamus-cortex loop, the brainstem as the brightness dial, the hippocampus binding new lines, the amygdala carrying the spread, and dopamine tracking control.',go:()=>{ck('feelOn',false);ck('brainOn',true);tApply(0)}},
+ {d:14,life:1,n:'18 · A whole life',cap:'Now one whole life, from birth to age 80. Every stretch of the thread is a pattern being applied, and the stars are triggers. This life is invented and compressed, not data.',go:()=>lifeTour({now:0.003,view:'whole',rate:27},{yaw:-0.22,pitch:0.3,zoom:1.1}),at:[[10.8,()=>{LV2.playing=false;camTo({yaw:-0.8,pitch:0.36,zoom:1.35},3)}]]},
+ {d:13,life:1,n:'19 · Up close: control and chaos',cap:'Age 14, up close. The gold sleeve is the self band. Inside it is control. When life gets too hard, the band shrinks and the thread no longer fits inside it. That is chaos, shown in red.',go:()=>lifeTour({now:14/80,view:'whole',follow:true,rate:1},{yaw:-0.35,pitch:0.22,zoom:4.5})},
+ {d:10,life:1,n:'20 · What each pattern leaves behind',cap:'Every completed pattern keeps thin white lines, like needles, to the triggers that fired it. Any of them can recall the pattern later.',go:()=>{lifeTour({now:17.5/80,view:'whole',follow:true,playing:false},{yaw:-0.35,pitch:0.22,zoom:5});camTo({yaw:0.25,pitch:0.3,zoom:6.5},8)}},
+ {d:14,life:1,n:'21 · Cut in half',cap:'The same life cut in half, like a brain seen from the side. The sleeve runs through all of it: narrower after chaos, wider in long flat stretches.',go:()=>lifeTour({now:0.985,view:'cut',playing:false},{yaw:0,pitch:0,zoom:1.05}),at:[[5,()=>camTo({zoom:3,pan:{x:-0.75,y:-0.02,z:0}},3)],[8.5,()=>camTo({pan:{x:0.6,y:-0.02,z:0}},5)]]},
+ {d:9,life:1,n:'22 · The end of the thread',cap:'At death the glow goes out for good, because the stored thread and the ability to restart are both lost.',go:()=>lifeTour({now:79.3/80,view:'whole',follow:true,rate:0.9},{yaw:-0.3,pitch:0.25,zoom:4})},
+ {d:7,title:'Alphapraxis',cap:'A hypothesis paper by Naveen kumar Palani.<br>doi.org/10.5281/zenodo.25638112<br>Try every part yourself in the interactive demo.',go:()=>{ck('brainOn',false);if(mode==='life'){lifeTour({now:1,view:'whole',playing:false},{});camTo({yaw:-0.22,pitch:0.3,zoom:1,pan:{x:0,y:0,z:0}},3)}}}
+];
+function capShow(html,title){const c=$('cap');c.hidden=!html;c.className='cap'+(title?' title':'');c.innerHTML=html||''}
+const LVKEEP=['now','view','stars','links','follow','ahead','chaos','playing','rate'];
+function lifeTour(o,cam){Object.assign(LV2,{stars:true,links:true,ahead:true,chaos:true,follow:false,playing:true,rate:1},o);LV2.seen=false;const z=cam.zoom,c={yaw,pitch,zoom,pan:{...PAN}};if(mode!=='life')setMode('life');else lifeView(LV2.view);LV2.snap=true;PAN={x:0,y:0,z:0};camTo({...c,...cam,pan:{x:0,y:0,z:0}},0);lifeHud()}
+function tourStart(){if(TR.on)return;TR.keep={mode,playing,speed,lv:Object.fromEntries(LVKEEP.map(k=>[k,LV2[k]])),axes:showAxes};playing=true;showAxes=true;TR.on=true;TR.i=-1;TR.t=0;TR.te=0;TR.done=false;speed=1;setPause(false);document.body.classList.add('touring');$('tourBtn').textContent='Stop the tour';setMode('lab');PAN={x:0,y:0,z:0};CAM=null;resetAll();tourNext()}
+function tourStop(){const K=TR.keep;TR.on=false;speed=K.speed;playing=K.playing;showAxes=K.axes;document.body.classList.remove('touring');capShow('');$('tourBtn').textContent='Watch the tour';
+ Object.assign(LV2,K.lv);for(const [i,k] of [['lfStars','stars'],['lfLinks','links'],['lfAhead','ahead'],['lfChaos','chaos'],['lfFollow','follow']])$(i).checked=LV2[k];$('ageSl').value=LV2.now*80;LV2.seen=false;PAN={x:0,y:0,z:0};CAM=null;resetAll();$('labStatus').textContent='';setMode(K.mode);if(K.mode==='life')setZoom(LV2.follow?4:1)}
+function setPause(p){TR.paused=p;playing=!p;$('trPause').textContent=p?'Resume':'Pause'}
+function tourNext(){TR.i++;if(TR.i>=TOUR.length){if(REC){TR.done=true;TR.on=false;return}tourStop();return}const x=TOUR[TR.i];TR.t0=TR.t;TR.te=TR.t+x.d;TR.subs=(x.at||[]).slice();if(x.go)x.go();
+ $('trPos').textContent=`Part ${TR.i+1} of ${TOUR.length}`;$('trBack').disabled=TR.i===0;$('trNext').textContent=TR.i===TOUR.length-1?'Finish':'Next';$('trLife').disabled=!!x.life;
+ capShow(x.title?`<b>${x.title}</b>${x.cap}`:`<span class="n">${x.n}</span>${x.cap}`,!!x.title)}
+// jump to any part: the lab parts build on each other, so the ones before it are replayed instantly
+function tourJump(i){if(!TR.on||i<0)return;setPause(false);const run=x=>{if(x.life)return;if(x.go)x.go();(x.at||[]).forEach(a=>a[1]())};
+ if(i<=TR.i){if(mode!=='lab')setMode('lab');resetAll();for(let j=0;j<i&&j<TOUR.length-1;j++)run(TOUR[j])}else{TR.subs.forEach(a=>TOUR[TR.i].life||a[1]());for(let j=TR.i+1;j<i&&j<TOUR.length;j++)run(TOUR[j])}
+ TR.subs=[];TR.i=i-1;tourNext()}
+$('trNext').onclick=()=>tourJump(TR.i+1);$('trBack').onclick=()=>tourJump(TR.i-1);$('trStop').onclick=()=>tourStop();$('trPause').onclick=()=>setPause(!TR.paused);$('trLife').onclick=()=>tourJump(TOUR.findIndex(x=>x.life));
+function TRstep(dt){if(!TR.on||TR.paused)return;TR.t+=dt;TR.subs=TR.subs.filter(([t,f])=>{if(TR.t>=TR.t0+t){f();return false}return true});
+ if(mode!=='life'){yaw=STD.yaw+0.22*Math.sin(TR.t/8);pitch=STD.pitch+0.05*Math.sin(TR.t/11)}$('trFill').style.width=Math.min(100,(TR.i+(TR.t-TR.t0)/TOUR[TR.i].d)/TOUR.length*100).toFixed(1)+'%';if(TR.t>=TR.te)tourNext()}
+$('tourBtn').onclick=()=>TR.on?tourStop():tourStart();
+setScene(0);for(let i=0;i<200;i++)stepHead();
+explain();setMem(true);L.emoT=-10;setMode('lab');applyWiring();resize();
+if(REC){document.body.classList.add('rec');playing=true;resize();window.__tick=n=>{for(let i=0;i<n;i++){RECt+=1/30;step(1/30)}};window.__tour=()=>tourStart();window.__done=()=>!!TR.done}else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
