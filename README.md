@@ -4,11 +4,11 @@
 
 Naveen kumar Palani · Preprint, version 1, December 2026 · not peer reviewed
 
-**[Read the paper (PDF)](paper/Alphapraxis-paper.pdf)** · [Zenodo record](https://doi.org/10.5281/zenodo.25638112) · [Demo video (2:53)](demo/S5-demo-video.mp4) · [Interactive demo](demo/interactive-demo-v8.html)
+**[Read the paper (PDF)](paper/Alphapraxis-paper.pdf)** · [Zenodo record](https://doi.org/10.5281/zenodo.25638112) · [Demo video (2:53)](demo/S5-demo-video.mp4) · **[Open the interactive demo](https://naveenkumar1728.github.io/alphapraxis/demo/interactive-demo-v8.html)**
 
 [![Clips from the demo video: a glowing thread of past moments, with patterns, rings of control and recall wiring](demo/demo-preview.gif)](demo/S5-demo-video.mp4)
 
-*Clips from the demo video. It is a visual model of the hypothesis, not data. To use the interactive demo, download [the HTML file](demo/interactive-demo-v8.html) and open it in any browser.*
+*Clips from the demo video. It is a visual model of the hypothesis, not data. [Open the interactive demo](https://naveenkumar1728.github.io/alphapraxis/demo/interactive-demo-v8.html) in your browser, or download [the HTML file](demo/interactive-demo-v8.html) to use it offline.*
 
 Alphapraxis is a hypothesis about consciousness. It pictures a system's life as a thread: single observations joined by memory, with recurring stretches stored as patterns that carry an action and an emotion. Consciousness is the zero point, the present moment of that thread. Four conditions must be met together: learned storage, whole-system emotion, a self-loop that re-adapts when it is changed, and rich recall wiring.
 
@@ -16,9 +16,9 @@ Alphapraxis is a hypothesis about consciousness. It pictures a system's life as 
 
 ### A whole life as one thread
 
-[![One invented life from birth to 80, shown as a thread inside its rings of control, and the same life cut in half](demo/whole-life.png)](demo/interactive-demo-v8.html)
+[![One invented life from birth to 80, shown as a thread inside its rings of control, and the same life cut in half](demo/whole-life.png)](https://naveenkumar1728.github.io/alphapraxis/demo/interactive-demo-v8.html)
 
-*New in the demo (29 December 2026): one invented human life, from birth to age 80. Top: the whole thread among its triggers. Bottom: the same life cut in half. The gold sleeve is the self band. Where the thread is inside it there is control, and where it slips out there is chaos. The life is made up to illustrate the theory. It is not data.*
+*New in the demo (29 December 2026): one invented human life, from birth to age 80. Top: the whole thread among its triggers. Bottom: the same life cut in half. The gold sleeve is the self band. Where the thread is inside it there is control, and where it slips out there is chaos. In the demo, choose "Dive into a whole life". The life is made up to illustrate the theory. It is not data.*
 
 This repository lets you check every score, change one and see what happens, and re-run the rules and the simulation.
 
