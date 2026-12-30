@@ -4,7 +4,7 @@
 
 Naveen kumar Palani · Preprint, version 1, December 2026 · not peer reviewed
 
-**[Read the paper (PDF)](paper/Alphapraxis-paper.pdf)** · [Zenodo record](https://doi.org/10.5281/zenodo.25638112) · [Demo video (2:53)](demo/S5-demo-video.mp4) · **[Open the interactive demo](https://naveenkumar1728.github.io/alphapraxis/demo/interactive-demo-v8.html)**
+**[Paper page](https://naveenkumar1728.github.io/alphapraxis/paper/)** · **[Read the paper (PDF)](paper/Alphapraxis-paper.pdf)** · [Zenodo record](https://doi.org/10.5281/zenodo.25638112) · [Demo video (2:53)](demo/S5-demo-video.mp4) · **[Open the interactive demo](https://naveenkumar1728.github.io/alphapraxis/demo/interactive-demo-v8.html)**
 
 [![Clips from the demo video: a glowing thread of past moments, with patterns, rings of control and recall wiring](demo/demo-preview.gif)](demo/S5-demo-video.mp4)
 
